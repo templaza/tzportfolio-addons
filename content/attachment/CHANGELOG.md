@@ -11,6 +11,7 @@
 **Fixed bugs:**
 
 - The file to replace or delete was named by a field of the form
+- A file kept in the folder of TZ Portfolio Plus is never removed
 - Uploads of files that a server or a browser could run are refused, whatever the allowed file types say
 
 ## 1.0.6 (2024-01-26)

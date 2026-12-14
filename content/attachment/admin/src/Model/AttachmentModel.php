@@ -225,6 +225,13 @@ class AttachmentModel extends AttachModel
             return;
         }
 
+        // The files of TZ Portfolio Plus belong to that component: they are never removed
+        $legacy = realpath(JPATH_ROOT . '/' . AttachmentHelper::LEGACY_FOLDER);
+
+        if($legacy !== false && strpos($file, $legacy . DIRECTORY_SEPARATOR) === 0){
+            return;
+        }
+
         $db         = $this -> getDatabase();
         $addonId    = (int) $addon -> id;
         $element    = AttachmentHelper::ELEMENT;

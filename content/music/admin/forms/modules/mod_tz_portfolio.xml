@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form>
+    <fields name="params">
+        <fieldset name="content_music" label="PLG_CONTENT_MUSIC_TITLE">
+            <field type="radio" name="music_show_cat_countsong"
+                   default="1" class="btn-group" layout="joomla.form.field.radio.switcher"
+                   label="PLG_CONTENT_MUSIC_SHOW_COUNT_SONG_LABEL">
+                <option value="0">JHIDE</option>
+                <option value="1">JSHOW</option>
+            </field>
+        </fieldset>
+    </fields>
+</form>
