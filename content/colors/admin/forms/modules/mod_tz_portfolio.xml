@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form>
+    <fields name="params">
+        <fieldset name="content_colors" label="PLG_CONTENT_COLORS_TITLE">
+            <field type="radio" name="show_cat_colors"
+                   default="0" class="btn-group" layout="joomla.form.field.radio.switcher"
+                   label="PLG_CONTENT_COLORS_SHOW_COLORS_LABEL"
+                   description="PLG_CONTENT_COLORS_SHOW_COLORS_DESC">
+                <option value="0">JHIDE</option>
+                <option value="1">JSHOW</option>
+            </field>
+            <field type="radio" name="show_cat_aco"
+                   default="0" class="btn-group" layout="joomla.form.field.radio.switcher"
+                   label="PLG_CONTENT_COLORS_SHOW_ACO_LABEL"
+                   description="PLG_CONTENT_COLORS_SHOW_ACO_DESC">
+                <option value="0">JHIDE</option>
+                <option value="1">JSHOW</option>
+            </field>
+        </fieldset>
+    </fields>
+</form>
