@@ -21,20 +21,18 @@
 defined('_JEXEC') or die;
 
 $item   = $this -> item;
-$slider = $this->image_gallery;
+$slider = $this -> image_gallery;
 $params = $this -> params;
 
-if($item && $slider && isset($slider -> url) && !empty($slider -> url)):
+if(!$item || !$slider || !$params -> get('mt_img_gallery_related_show_image', 1)){
+    return;
+}
 
-    if($params -> get('mt_img_gallery_related_show_image',1)):
-        ?>
-        <a<?php echo $params -> get('tz_use_lightbox', 1)?' class="fancybox fancybox.iframe"':'';?>
-            href="<?php echo $this -> item -> link; ?>">
-            <img src="<?php echo $slider -> url[0]; ?>"
-                 alt="<?php echo ($slider -> caption[0]) ? ($slider -> caption[0]) : ($this->item->title); ?>"
-                 title="<?php echo ($slider -> caption[0]) ? ($slider -> caption[0]) : ($this->item->title); ?>"
-                 itemprop="thumbnailUrl"/>
-        </a>
-    <?php
-    endif;
-endif;
+$alt    = $slider -> caption[0] !== '' ? $slider -> caption[0] : $item -> title;
+?>
+<a<?php echo $params -> get('tz_use_lightbox', 1) ? ' class="fancybox fancybox.iframe"' : ''; ?>
+    href="<?php echo htmlspecialchars((string) $item -> link, ENT_QUOTES, 'UTF-8'); ?>">
+    <img src="<?php echo htmlspecialchars($slider -> url[0], ENT_QUOTES, 'UTF-8'); ?>"
+         alt="<?php echo htmlspecialchars((string) $alt, ENT_QUOTES, 'UTF-8'); ?>"
+         itemprop="thumbnailUrl"/>
+</a>

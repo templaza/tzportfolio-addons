@@ -20,7 +20,6 @@
 # Family Support: Forum - https://www.templaza.com/Forums.html
 
 -------------------------------------------------------------------------*/
-
 namespace TemPlaza\Component\TZ_Portfolio\AddOn\Mediatype\Image_gallery\Administrator\Model;
 
 // No direct access
@@ -30,141 +29,137 @@ use Joomla\CMS\Factory;
 use Joomla\Filesystem\File;
 use Joomla\Filesystem\Folder;
 use TemPlaza\Component\TZ_Portfolio\Administrator\Library\AddOn\AddOnAdminModel;
-use TemPlaza\Component\TZ_Portfolio\Site\Helper\TZ_PortfolioHelper as TZ_PortfolioFrontHelper;
+use TemPlaza\Component\TZ_Portfolio\AddOn\Mediatype\Image_gallery\Site\Helper\GalleryHelper;
 
 class Image_galleryModel extends AddOnAdminModel {
 
-    // This function to upload and save data with data saved in com
+    /**
+     * The prefixes of the resized copies, from the "Image Size" option of the add-on.
+     */
+    protected function getSizePrefixes(){
+        $params     = $this -> getState('params');
+        $sizes      = $params ? $params -> get('image_gallery_size') : null;
+        $prefixes   = array();
+
+        if($sizes && !is_array($sizes) && preg_match_all('/(\{.*?\})/', (string) $sizes, $match)){
+            $sizes  = $match[1];
+        }
+
+        foreach((array) $sizes as $size){
+            $size   = is_string($size) ? json_decode($size) : (object) $size;
+            if(isset($size -> image_name_prefix) && preg_match('/^[A-Za-z0-9_-]{1,40}$/D', (string) $size -> image_name_prefix)){
+                $prefixes[] = (string) $size -> image_name_prefix;
+            }
+        }
+
+        return $prefixes;
+    }
+
+    // Moves the uploaded images next to the article's other images, then saves the gallery with the article's media
     public function save($data){
-        $app            =   Factory::getApplication();
-        $input          =   $app -> input;
+        $input      = Factory::getApplication() -> input;
+        $articleId  = (int) ($data -> id ?? 0);
 
-        // Get params
-        $params         =   $this -> getState('params');
+        if(!$articleId){
+            return;
+        }
 
-        $tmp_folder     =   $input -> get('image_gallery_folder','');
-        $gallery_images=   $input -> get('image_gallery_image',array(),'RAW');
-        $gallery_source=   $input -> get('image_gallery_source',array());
-        $gallery_title =   $input -> get('image_gallery_image_title',array(),'RAW');
-        $featured_image =   $input -> get('image_featured','','RAW');
-        $config         =   Factory::getApplication()->getConfig();
-        $tmp_part       =   $config->get('tmp_path') . '/' .$tmp_folder ;
+        // The temporary folder is the one the form made up: nothing else is ever read or removed
+        $tmpFolder  = $input -> getString('image_gallery_folder', '');
+        $tmpPath    = preg_match('/^gallery_[a-z0-9]{6,40}$/D', $tmpFolder)
+            ? Factory::getApplication() -> getConfig() -> get('tmp_path') . '/' . $tmpFolder : '';
 
-        $tmp_dest       =   JPATH_ROOT.DIRECTORY_SEPARATOR.'images'.DIRECTORY_SEPARATOR
-            .'tz_portfolio'.DIRECTORY_SEPARATOR.'image_gallery';
-        $arr_server     =   array();
-        $arr_client     =   array();
-        for ($i = 0; $i<count($gallery_source); $i++) {
-            $gallery_data              =   new \stdClass();
-            $gallery_data -> image     =   $gallery_images[$i];
-            $gallery_data -> title     =   $gallery_title[$i];
-            switch ($gallery_source[$i]) {
-                case 'server':
-                    $arr_server[]   =   $gallery_data;
-                    break;
-                case 'client':
-                    $arr_client[]   =   $gallery_data;
-                    break;
+        $images     = array_values((array) $input -> get('image_gallery_image', array(), 'array'));
+        $sources    = array_values((array) $input -> get('image_gallery_source', array(), 'array'));
+        $titles     = array_values((array) $input -> get('image_gallery_image_title', array(), 'array'));
+
+        $root       = JPATH_ROOT . '/' . GalleryHelper::IMAGE_FOLDER;
+        $dest       = $root . '/' . $articleId;
+        $prefixes   = $this -> getSizePrefixes();
+        $resized    = static function($image, $prefix){
+            return File::stripExt($image) . '_' . $prefix . '.' . File::getExt($image);
+        };
+
+        // "Save as Copy": the new article starts with the images of the one it was copied from
+        $sourceId   = $input -> getInt('id');
+        if($input -> getCmd('task') == 'save2copy' && $sourceId && $sourceId != $articleId
+            && is_dir($root . '/' . $sourceId) && !is_dir($dest)){
+            Folder::copy($root . '/' . $sourceId, $dest, '', true);
+        }
+
+        $keep       = array();
+        $keepTitles = array();
+
+        foreach($images as $i => $image){
+            $image  = GalleryHelper::cleanImage($image);
+            $source = isset($sources[$i]) ? (string) $sources[$i] : 'server';
+            $legacy = strpos($image, '/') !== false;
+
+            if($image === ''){
+                continue;
             }
-        }
 
-        if ($params && $image_size = $params->get('image_gallery_size')) {
-            if($image_size && !is_array($image_size) && preg_match_all('/(\{.*?\})/',$image_size,$match)) {
-                $image_size = $match[1];
-            }
-        }
-
-        if (count($arr_client) && !is_dir($tmp_dest.DIRECTORY_SEPARATOR.$data->id)) {
-            Folder::create($tmp_dest.DIRECTORY_SEPARATOR.$data->id);
-        }
-        if($input -> getCmd('task') == 'save2copy' && $input -> getInt('id')){
-            if (is_dir($tmp_dest.DIRECTORY_SEPARATOR. $input -> getInt('id'))) {
-                Folder::copy($input -> getInt('id'), $data->id, $tmp_dest, true);
-            }
-        }
-
-        // Delete all unnecessary image
-        if (is_dir($tmp_dest.DIRECTORY_SEPARATOR.$data->id)) {
-            $img_server     =   Folder::files($tmp_dest.DIRECTORY_SEPARATOR.$data->id, '.', false, false);
-            if (count($img_server)) {
-                foreach ($img_server as $img) {
-                    $img_flag   =   false;
-                    for($i = 0; $i<count($arr_server); $i++) {
-                        if ($arr_server[$i] -> image == $img) {
-                            $img_flag   =   true;
-                            break;
-                        }
+            if($source == 'client'){
+                // Just uploaded: move it, and its resized copies, out of the temporary folder
+                if($legacy || $tmpPath === '' || !is_file($tmpPath . '/' . $image)){
+                    continue;
+                }
+                if(!is_dir($dest . '/resize')){
+                    Folder::create($dest . '/resize');
+                }
+                if(!File::move($tmpPath . '/' . $image, $dest . '/' . $image)){
+                    continue;
+                }
+                foreach($prefixes as $prefix){
+                    if(is_file($tmpPath . '/resize/' . $resized($image, $prefix))){
+                        File::move($tmpPath . '/resize/' . $resized($image, $prefix), $dest . '/resize/' . $resized($image, $prefix));
                     }
-                    if (!$img_flag) {
-                        File::delete($tmp_dest.DIRECTORY_SEPARATOR.$data->id.DIRECTORY_SEPARATOR.$img);
+                }
+            }elseif(!is_file(JPATH_ROOT . '/' . GalleryHelper::path($image, $articleId))){
+                continue;
+            }
 
-                        //Delete resize file
-                        if (isset($image_size) && count($image_size)) {
-                            foreach ($image_size as $_size) {
-                                $size = json_decode($_size);
+            if(!in_array($image, $keep, true)){
+                $keep[]         = $image;
+                $keepTitles[]   = isset($titles[$i]) && is_scalar($titles[$i]) ? trim(strip_tags((string) $titles[$i])) : '';
+            }
+        }
 
-                                $resizePath = $tmp_dest.DIRECTORY_SEPARATOR.$data->id.DIRECTORY_SEPARATOR
-                                    .'resize' . DIRECTORY_SEPARATOR
-                                    . File::stripExt($img)
-                                    . '_' . $size->image_name_prefix . '.' . File::getExt($img);
-                                if (file_exists($resizePath)) {
-                                    File::delete($resizePath);
-                                }
-                            }
-                        }
+        // Remove the images the editor took out of the gallery
+        if(is_dir($dest)){
+            foreach(Folder::files($dest, '.', false, false) as $file){
+                if(in_array($file, $keep, true) || GalleryHelper::cleanImage($file) === ''){
+                    continue;
+                }
+                File::delete($dest . '/' . $file);
+                foreach($prefixes as $prefix){
+                    if(is_file($dest . '/resize/' . $resized($file, $prefix))){
+                        File::delete($dest . '/resize/' . $resized($file, $prefix));
                     }
                 }
             }
         }
 
-        // Move upload image from tmp to images folder
-        for ($i = 0; $i<count($arr_client); $i++) {
-            if (file_exists($tmp_part. '/' . $arr_client[$i] -> image)) {
-                File::move($tmp_part. '/' . $arr_client[$i] -> image, $tmp_dest.DIRECTORY_SEPARATOR.$data->id.DIRECTORY_SEPARATOR.basename($arr_client[$i] -> image));
-            }
-
-            if (!is_dir($tmp_dest.DIRECTORY_SEPARATOR.$data->id.DIRECTORY_SEPARATOR.'resize')) {
-                Folder::create($tmp_dest.DIRECTORY_SEPARATOR.$data->id.DIRECTORY_SEPARATOR.'resize');
-            }
-
-            if (isset($image_size) && count($image_size)) {
-                foreach ($image_size as $_size) {
-                    $size = json_decode($_size);
-                    $tmpresizePath = $tmp_part.DIRECTORY_SEPARATOR.'resize' . DIRECTORY_SEPARATOR
-                        . File::stripExt($arr_client[$i] -> image)
-                        . '_' . $size->image_name_prefix . '.' . File::getExt($arr_client[$i] -> image);
-                    $resizePath = $tmp_dest.DIRECTORY_SEPARATOR.$data->id.DIRECTORY_SEPARATOR.'resize' . DIRECTORY_SEPARATOR
-                        . File::stripExt($arr_client[$i] -> image)
-                        . '_' . $size->image_name_prefix . '.' . File::getExt($arr_client[$i] -> image);
-                    if (file_exists($tmpresizePath)) {
-                        File::move($tmpresizePath, $resizePath);
-                    }
-                }
-            }
-        }
-        if (is_dir($tmp_part)) {
-            Folder::delete($tmp_part);
+        if($tmpPath !== '' && is_dir($tmpPath)){
+            Folder::delete($tmpPath);
         }
 
-        $image_data             =   array();
-        $image_data['url']     =   $gallery_images;
-        $image_data['caption']    =   $gallery_title;
-        $image_data['featured'] =   $featured_image;
+        $featured   = GalleryHelper::cleanImage($input -> getString('image_featured', ''));
 
-        $this -> __save($data,$image_data);
+        // __save() merges with what is stored, so every key is always written
+        $this -> __save($data, array(
+            'url'       => $keep,
+            'caption'   => $keepTitles,
+            'featured'  => in_array($featured, $keep, true) ? $featured : ($keep[0] ?? ''),
+        ));
     }
 
     public function delete(&$article){
-        if($article){
-            if(is_object($article)){
-                if($article -> id && !empty($article -> id)) {
-                    $tmp_dest       =   JPATH_ROOT.DIRECTORY_SEPARATOR.'images'.DIRECTORY_SEPARATOR
-                        .'tz_portfolio'.DIRECTORY_SEPARATOR.'image_gallery';
+        if(is_object($article) && !empty($article -> id) && (int) $article -> id > 0){
+            $folder = JPATH_ROOT . '/' . GalleryHelper::IMAGE_FOLDER . '/' . (int) $article -> id;
 
-                    if (is_dir($tmp_dest.DIRECTORY_SEPARATOR.$article->id)) {
-                        Folder::delete($tmp_dest.DIRECTORY_SEPARATOR.$article->id);
-                    }
-                }
+            if(is_dir($folder)){
+                Folder::delete($folder);
             }
         }
     }

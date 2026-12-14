@@ -15,7 +15,7 @@
                    param_text="title"
                    param_value="image_name_prefix"
                    label="PLG_MEDIATYPE_IMAGE_GALLERY_SIZE_LABEL">
-                <option value="">COM_TZ_PORTFOLIO_PLUS_OPTION_INHERIT_FROM_CATEGORY</option>
+                <option value="">COM_TZ_PORTFOLIO_OPTION_INHERIT_FROM_CATEGORY</option>
                 <option value="o">PLG_MEDIATYPE_IMAGE_GALLERY_ORIGINAL</option>
             </field>
         </fieldset>
@@ -34,7 +34,7 @@
                    param_text="title"
                    param_value="image_name_prefix"
                    label="PLG_MEDIATYPE_IMAGE_GALLERY_SIZE_LABEL">
-                <option value="">COM_TZ_PORTFOLIO_PLUS_OPTION_INHERIT_FROM_CATEGORY</option>
+                <option value="">COM_TZ_PORTFOLIO_OPTION_INHERIT_FROM_CATEGORY</option>
                 <option value="o">PLG_MEDIATYPE_IMAGE_GALLERY_ORIGINAL</option>
             </field>
             <field type="tzimagesizelist" name="mt_img_gallery_thumb_size"
@@ -44,14 +44,14 @@
                    param_text="title"
                    param_value="image_name_prefix"
                    label="PLG_MEDIATYPE_IMAGE_GALLERY_THUMBNAIL_SIZE_LABEL">
-                <option value="">COM_TZ_PORTFOLIO_PLUS_OPTION_INHERIT_FROM_CATEGORY</option>
+                <option value="">COM_TZ_PORTFOLIO_OPTION_INHERIT_FROM_CATEGORY</option>
                 <option value="o">PLG_MEDIATYPE_IMAGE_GALLERY_ORIGINAL</option>
             </field>
 
             <!-- Start related options -->
             <field type="list" name="mt_img_gallery_related_show_image"
                    label="PLG_MEDIATYPE_IMAGE_GALLERY_RELATED_SHOW_IMAGE_LABEL">
-                <option value="">COM_TZ_PORTFOLIO_PLUS_OPTION_INHERIT_FROM_CATEGORY</option>
+                <option value="">COM_TZ_PORTFOLIO_OPTION_INHERIT_FROM_CATEGORY</option>
                 <option value="0">JHIDE</option>
                 <option value="1">JSHOW</option>
             </field>
@@ -63,7 +63,7 @@
                    param_value="image_name_prefix"
                    label="PLG_MEDIATYPE_IMAGE_GALLERY_RELATED_SIZE_LABEL"
                    description="PLG_MEDIATYPE_IMAGE_GALLERY_RELATED_SIZE_DESC">
-                <option value="">COM_TZ_PORTFOLIO_PLUS_OPTION_INHERIT_FROM_CATEGORY</option>
+                <option value="">COM_TZ_PORTFOLIO_OPTION_INHERIT_FROM_CATEGORY</option>
                 <option value="o">PLG_MEDIATYPE_IMAGE_GALLERY_ORIGINAL</option>
             </field>
             <!-- End related options -->

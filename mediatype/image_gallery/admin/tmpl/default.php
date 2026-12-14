@@ -27,8 +27,10 @@ defined('_JEXEC') or die;
 use Joomla\CMS\Factory;
 use Joomla\Filesystem\File;
 use Joomla\CMS\Language\Text;
+use Joomla\CMS\Session\Session;
 use Joomla\CMS\Uri\Uri;
-use TemPlaza\Component\TZ_Portfolio\Administrator\Library\Helper\AddonHelper;
+use TemPlaza\Component\TZ_Portfolio\Administrator\Library\TZ_PortfolioUri;
+use TemPlaza\Component\TZ_Portfolio\AddOn\Mediatype\Image_gallery\Site\Helper\GalleryHelper;
 
 $image_gallery   = null;
 if($this -> item && isset($this -> item -> media)){
@@ -39,46 +41,38 @@ if($this -> item && isset($this -> item -> media)){
 		$image_gallery   = null;
 	}
 }
-$image_gallery_tmp       =   uniqid('image_gallery_');
-$addon                  =   AddonHelper::getPlugin($this->_type,$this->_name);
-$params                 =   $this->params;
-$image_gallery_file_type =   $params->get('image_gallery_file_type','bmp,gif,jpg,jpeg,png');
-$image_gallery_file_type =   explode(',', $image_gallery_file_type);
-for ($i = 0 ; $i< count($image_gallery_file_type); $i++) {
-	$image_gallery_file_type[$i]  =   '"'.trim($image_gallery_file_type[$i]).'"';
-}
-$image_gallery_file_type=   is_array($image_gallery_file_type) ? implode(',', $image_gallery_file_type) : '';
-$article_id             =   $this->item->id ? $this->item->id : 0;
-$japp = Factory::getApplication();
-$doc            = Factory::getApplication()->getDocument();
+$esc    = static function($value){
+    return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
+};
 
-$wa = $doc -> getWebAssetManager();
+// The component's upload task only accepts a folder named gallery_<id>
+$image_gallery_tmp  = uniqid('gallery_');
+$params             = $this -> params;
+$file_types         = array_values(array_intersect(GalleryHelper::IMAGE_TYPES,
+    array_map('trim', explode(',', strtolower((string) $params -> get('image_gallery_file_type', 'bmp,gif,jpg,jpeg,png'))))));
+$article_id         = $this -> item && $this -> item -> id ? (int) $this -> item -> id : 0;
+$root               = TZ_PortfolioUri::root() . '/add-ons/mediatype/image_gallery/admin';
+
+$wa = Factory::getApplication() -> getDocument() -> getWebAssetManager();
 
 $wa -> useStyle('com_tz_portfolio.dm-uploader');
 $wa -> useScript('com_tz_portfolio.dm-uploader');
-$wa -> useStyle('com_tz_portfolio.addon.mediatype.image_gallery.admin-style');
+$wa -> registerAndUseStyle('tzportfolio.mediatype.image_gallery.admin', $root . '/css/style.css', array('version' => 'auto'));
 
-if ($japp->isClient('administrator')) {
-//	$ajaxUrl    =   'index.php?option=com_tz_portfolio&view=addondatas&addon_id='.$addon->id.'&addon_task=gallery.ajax&folder='.$image_gallery_tmp;
-	$ajaxUrl    =   'index.php?option=com_tz_portfolio&task=addon.exec&addon_id='.$addon->id.'&addon_task=ajax&folder='.$image_gallery_tmp;
-} else {
-	$input      =   $japp->input;
-	$id         =   $input  -> get('a_id',0);
-	$editUrl    =   $id ? '&layout=edit&id='.$id : '';
-	$ajaxUrl    =   'index.php?option=com_tz_portfolio&view=addon&addon_task=gallery.ajax&addon_id='.$addon -> id.'&folder='.$image_gallery_tmp.$editUrl;
-}
-
+// Uploads go through the component: it checks the token, the permissions and that the file is an image
 $wa -> addInlineScript('
 var ImageGallery = window.ImageGallery || {};
-jQuery.extend(ImageGallery, {
-ajaxUrl                : "'.$ajaxUrl.'",
-maxFileSize            : '.$params->get('image_gallery_file_size',10).',
-extFilter              : ['.$image_gallery_file_type.']
-});
+jQuery.extend(ImageGallery, ' . json_encode(array(
+    'ajaxUrl'       => 'index.php?option=com_tz_portfolio&task=ajax.gallery_upload&type=' . $this -> _type
+        . '&name=' . $this -> _name . '&folder=' . $image_gallery_tmp . '&' . Session::getFormToken() . '=1',
+    'maxFileSize'   => max(1, min(100, (int) $params -> get('image_gallery_file_size', 10))),
+    'extFilter'     => $file_types,
+)) . ');
 ');
-$wa -> useScript('com_tz_portfolio.addon.mediatype.image_gallery.style_ui');
-$wa -> useScript('com_tz_portfolio.addon.mediatype.image_gallery.image_gallery_uploader');
-
+$wa -> registerAndUseScript('tzportfolio.mediatype.image_gallery.style_ui', $root . '/js/style-ui.js',
+    array('version' => 'auto'), array(), array('jquery'));
+$wa -> registerAndUseScript('tzportfolio.mediatype.image_gallery.uploader', $root . '/js/image_gallery_uploader.js',
+    array('version' => 'auto'), array(), array('jquery', 'com_tz_portfolio.dm-uploader', 'tzportfolio.mediatype.image_gallery.style_ui'));
 ?>
 
 <div id="tp-add-on__<?php echo $this -> _type.'-'.$this -> _name; ?>" class="addon-tab">
@@ -104,27 +98,24 @@ $wa -> useScript('com_tz_portfolio.addon.mediatype.image_gallery.image_gallery_u
                     </div>
 
                     <ul class="list-unstyled p-2 d-flex flex-column col" id="image_gallery_files">
-						<?php if (isset($image_gallery['url']) && count($image_gallery['url'])) : ?>
-							<?php for ($i=0; $i<count($image_gallery['url']); $i++) :
-								$image_item     =   $image_gallery['url'][$i];
-								$image_title     =   $image_gallery['caption'][$i];
-								if (preg_match('/media\/tz_portfolio_plus\/article\/cache/i', $image_item)) {
-                                    $image_url  =   Uri::root().str_replace('.'
-		                                    .File::getExt($image_item),'_o'
-		                                    .'.'.File::getExt($image_item),$image_item);
-                                } else {
-								    $image_url  =   Uri::root().'/images/tz_portfolio/image_gallery/'.$this -> item ->id.'/'.$image_item;
-                                }
+						<?php if (!empty($image_gallery['url']) && is_array($image_gallery['url'])) : ?>
+							<?php foreach (array_values((array) $image_gallery['url']) as $i => $image_item) :
+								if (GalleryHelper::cleanImage($image_item) === '') {
+									continue;
+								}
+								$image_url      =   Uri::root() . GalleryHelper::path(GalleryHelper::cleanImage($image_item), $article_id);
+								$image_title    =   $esc($image_gallery['caption'][$i] ?? '');
+								$image_item     =   $esc($image_item);
 								?>
                                 <li class="media" data-name="<?php echo $image_item; ?>" data-source="server">
-                                    <img class="mr-3 mb-2 preview-img" src="<?php echo $image_url; ?>" alt="Generic placeholder image">
+                                    <img class="mr-3 mb-2 preview-img" src="<?php echo $esc($image_url); ?>" alt="Generic placeholder image">
                                     <div class="media-body mb-1">
                                         <p class="mb-2">
                                             <strong class="filename"><?php echo $image_item;
                                             ?></strong> - Status: <span class="status text-success">Available</span> - <em class="grid_featured">
                                                 <input type="radio" name="image_featured" class="image_featured" value="<?php
                                                 echo $image_item; ?>"<?php if (isset($image_gallery['featured'])
-                                                    && $image_gallery['featured'] == $image_item) echo ' checked="checked"'; ?> /> <?php
+                                                    && $esc($image_gallery['featured']) == $image_item) echo ' checked="checked"'; ?> /> <?php
                                                 echo Text::_('JFEATURED'); ?></em> - <a href="#" class="delete_gallery_image"><?php
                                                 echo Text::_('JACTION_DELETE'); ?></a>
                                         </p>
@@ -143,9 +134,9 @@ $wa -> useScript('com_tz_portfolio.addon.mediatype.image_gallery.image_gallery_u
                                     <input type="hidden" name="image_gallery_image[]" class="image_gallery_url" value="<?php echo $image_item; ?>" />
                                     <input type="hidden" name="image_gallery_source[]" class="image_gallery_source" value="server" />
                                 </li>
-							<?php endfor; ?>
+							<?php endforeach; ?>
 						<?php endif; ?>
-                        <li class="text-muted text-center empty"<?php if (is_array($image_gallery) && count($image_gallery)) echo ' style="display: none;"'; ?>><?php echo Text::_('PLG_MEDIATYPE_IMAGE_GALLERY_NO_FILE_UPLOADED'); ?></li>
+                        <li class="text-muted text-center empty"<?php if (!empty($image_gallery['url'])) echo ' style="display: none;"'; ?>><?php echo Text::_('PLG_MEDIATYPE_IMAGE_GALLERY_NO_FILE_UPLOADED'); ?></li>
                     </ul>
                 </div>
             </div>
@@ -170,7 +161,7 @@ $wa -> useScript('com_tz_portfolio.addon.mediatype.image_gallery.image_gallery_u
     <!-- File item template -->
     <script type="text/html" id="image_gallery_files_template">
         <li class="media">
-            <img class="mr-3 mb-2 preview-img" src="https://via.placeholder.com/150" alt="Generic placeholder image">
+            <img class="mr-3 mb-2 preview-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Generic placeholder image">
             <div class="media-body mb-1">
                 <p class="mb-2">
                     <strong class="filename">%%filename%%</strong> - Status: <span class="text-muted">Waiting</span> - <em class="grid_featured"><input type="radio" name="image_featured" class="image_featured" value="" /> <?php echo Text::_('JFEATURED'); ?></em> - <a href="#" class="delete_gallery_image"><?php echo Text::_('JACTION_DELETE'); ?></a>

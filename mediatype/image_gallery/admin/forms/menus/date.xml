@@ -2,8 +2,8 @@
 <form>
     <fields name="params">
         <fieldset name="basic"
-                  addfieldpath="/components/com_tz_portfolio_plus/addons/mediatype/image/models/fields">
-            <field type="spacer" name="spacer_image_gallery_feed_hr" hr="true"/>
+                  addfieldprefix="\TemPlaza\Component\TZ_Portfolio\Administrator\Field">
+            <field type="spacer" hr="true"/>
             <field type="spacer" name="spacer_image_gallery_feed_name"
                    class="alert alert-warning btn-block"
                    label="PLG_MEDIATYPE_IMAGE_GALLERY_FEED_OPTIONS_LABEL"/>

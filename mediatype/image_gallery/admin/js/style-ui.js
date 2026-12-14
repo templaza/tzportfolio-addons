@@ -1,9 +1,14 @@
 /**
- * Style UI for Flipbook Gallery Uploader
+ * Style UI for the Image Gallery uploader
  */
 var ImageGallery = window.ImageGallery || {};
 "use strict";
 jQuery.extend(ImageGallery, {
+
+    // File names and messages are printed into HTML templates
+    escapeHtml: function (text) {
+        return jQuery('<div>').text(text === undefined || text === null ? '' : String(text)).html();
+    },
 
     //init uploader
     initUploader: function () {
@@ -38,8 +43,8 @@ jQuery.extend(ImageGallery, {
 
         var template = jQuery('#image_gallery_debug_template').text();
         template = template.replace('%%date%%', dateString);
-        template = template.replace('%%message%%', message);
-        template = template.replace('%%color%%', color);
+        template = template.replace('%%message%%', ImageGallery.escapeHtml(message));
+        template = template.replace('%%color%%', ImageGallery.escapeHtml(color));
 
         jQuery('#image_gallery_debug').find('li.empty').fadeOut(); // remove the 'no messages yet'
         jQuery('#image_gallery_debug').prepend(template);
@@ -48,10 +53,10 @@ jQuery.extend(ImageGallery, {
     // Creates a new file and add it to our list
     ui_multi_add_file: function (id, file) {
         var uploader = jQuery('#image_gallery_files_template').text();
-        uploader = uploader.replace('%%filename%%', file.name);
+        uploader = uploader.replace('%%filename%%', ImageGallery.escapeHtml(file.name));
 
         uploader = jQuery(uploader);
-        uploader.prop('id', 'uploaderFile' + id);
+        uploader.prop('id', 'imageGalleryFile' + id);
         uploader.data('file-id', id);
 
         if (typeof FileReader !== 'undefined'){
@@ -69,7 +74,7 @@ jQuery.extend(ImageGallery, {
 
     // Changes the status messages on our list
     ui_multi_update_file_status: function (id, status, message) {
-        jQuery('#uploaderFile' + id).find('span').html(message).prop('class', 'status text-' + status);
+        jQuery('#imageGalleryFile' + id).find('span').html(message).prop('class', 'status text-' + status);
     },
 
     // Updates a file progress, depending on the parameters it may animate it or change the color.
@@ -77,7 +82,7 @@ jQuery.extend(ImageGallery, {
         color = (typeof color === 'undefined' ? false : color);
         active = (typeof active === 'undefined' ? true : active);
 
-        var bar = jQuery('#uploaderFile' + id).find('div.progress-bar');
+        var bar = jQuery('#imageGalleryFile' + id).find('div.progress-bar');
 
         bar.width(percent + '%').attr('aria-valuenow', percent);
         bar.toggleClass('progress-bar-striped progress-bar-animated', active);
@@ -95,8 +100,10 @@ jQuery.extend(ImageGallery, {
     },
 
     ui_multi_update_file_data: function (id, file) {
-        var uploader    = jQuery('#uploaderFile' + id);
-        jQuery('#image_gallery_files').find("[data-name='"+file.name+"']").remove();
+        var uploader    = jQuery('#imageGalleryFile' + id);
+        jQuery('#image_gallery_files').find('li.media').filter(function () {
+            return jQuery(this).attr('data-name') === file.name;
+        }).remove();
         uploader.find('.filename').text(file.name);
         uploader.attr('data-name', file.name);
         uploader.find('.image_gallery_url').attr('value', file.name);
