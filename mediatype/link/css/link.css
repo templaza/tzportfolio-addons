@@ -1,3 +1,4 @@
 .TzLink{padding: 9px;}
 .TzLink .title{margin-top: 0;}
-.TzLink .title > .icon-link {font-weight: normal;padding-right: 5px;}
+.TzLink .title > .tz-link-icon{margin-right: 5px;vertical-align: -0.125em;}
+.TzLink .title > a{overflow-wrap: anywhere;}
