@@ -1,0 +1,28 @@
+.ado-ct-password{
+    margin: 0 0 1rem;
+}
+.ado-ct-password__message{
+    display: flex;
+    align-items: baseline;
+    gap: .4em;
+    margin: 0 0 .75rem;
+    padding: .5rem .75rem;
+    border-radius: .375rem;
+    background: #fff3cd;
+    color: #664d03;
+    overflow-wrap: anywhere;
+}
+.ado-ct-password--listing .ado-ct-password__message{
+    margin-bottom: 0;
+    font-size: .875em;
+}
+.ado-ct-password__form{
+    max-width: 26rem;
+}
+.ado-ct-password__form .input-group{
+    display: flex;
+}
+.ado-ct-password__form .form-control{
+    flex: 1 1 auto;
+    min-width: 0;
+}

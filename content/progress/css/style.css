@@ -1,19 +1,37 @@
-.tz-embed-responsive {
-  position: relative;
-  display: block;
-  height: 0;
-  padding: 0;
-  overflow: hidden;
+.tz-progress-title{
+    margin: 0 0 20px;
 }
-.tz-embed-responsive.tz-embed-responsive-16by9 {
-  padding-bottom: 56.25%;
+.tz-progress__head{
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 6px;
 }
-.tz-embed-responsive .tz-embed-responsive-item, .tz-embed-responsive embed, .tz-embed-responsive iframe, .tz-embed-responsive object {
-  position: absolute;
-  top: 0;
-  left: 0;
-  bottom: 0;
-  height: 100%;
-  width: 100%;
-  border: 0;
+.tz-progress .progress-title{
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.tz-progress-value{
+    flex: none;
+    font-variant-numeric: tabular-nums;
+}
+/* For templates without Bootstrap */
+.tz-progress .progress{
+    display: flex;
+    height: 1rem;
+    overflow: hidden;
+    background-color: var(--bs-progress-bg, #e9ecef);
+    border-radius: var(--bs-progress-border-radius, .375rem);
+}
+.tz-progress .progress-bar{
+    background-color: var(--bs-progress-bar-bg, #0d6efd);
+    transition: width .6s ease;
+}
+.tz-progress .progress-bar.bg-success{ background-color: var(--bs-success, #198754); }
+.tz-progress .progress-bar.bg-info{ background-color: var(--bs-info, #0dcaf0); }
+.tz-progress .progress-bar.bg-warning{ background-color: var(--bs-warning, #ffc107); }
+.tz-progress .progress-bar.bg-danger{ background-color: var(--bs-danger, #dc3545); }
+@media (prefers-reduced-motion: reduce){
+    .tz-progress .progress-bar{ transition: none; }
 }

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<extension version="3.0" type="tz_portfolio_plus-plugin" group="content" method="upgrade">
+<extension version="4.1" type="tz_portfolio-addon" group="content" method="upgrade">
     <name>plg_content_googlemap</name>
     <author>ThuongNVTemPlaza</author>
     <creationDate>March, 17th 2016</creationDate>
@@ -7,51 +7,60 @@
     <license>GNU General Public License version 2 or later; see LICENSE.txt</license>
     <authorEmail>support@templaza.com</authorEmail>
     <authorUrl>www.templaza.com</authorUrl>
-    <version>1.0.1</version>
+    <version>1.1.0</version>
     <description>PLG_CONTENT_GOOGLEMAP_XML_DESCRIPTION</description>
+    <tpTargetPlatforms>
+        <tpTargetPlatform name="com_tz_portfolio" version="4.*"/>
+    </tpTargetPlatforms>
+    <namespace path="src/">TemPlaza\Component\TZ_Portfolio\AddOn\Content\Googlemap</namespace>
+    <tpTargetPlatforms>
+        <tpTargetPlatform name="com_tz_portfolio" version="4.*"/>
+    </tpTargetPlatforms>
+    <namespace path="src/">TemPlaza\Component\TZ_Portfolio\AddOn\Content\Googlemap</namespace>
     <files>
-        <filename plugin="googlemap">googlemap.php</filename>
-        <filename>controller.php</filename>
-        <filename>index.html</filename>
-        <filename>controller.php</filename>
+        <folder addon="googlemap">services</folder>
         <folder>admin</folder>
+        <folder>css</folder>
+        <folder>js</folder>
         <folder>language</folder>
-        <folder>models</folder>
-        <folder>views</folder>
+        <folder>src</folder>
+        <folder>tmpl</folder>
+        <filename>index.html</filename>
     </files>
 
     <config>
         <fields name="params">
             <fieldset name="basic">
-                <!-- Start article options -->
-                <field name="show_map" type="radio" label="COM_TZ_PORTFOLIO_PLUS_SHOW_MAP_LABEL" class="btn-group" default="1">
+                <field name="show_map" type="radio" class="btn-group" layout="joomla.form.field.radio.switcher" default="1"
+                       label="PLG_CONTENT_GOOGLEMAP_SHOW_MAP_LABEL">
                     <option value="0">JNO</option>
                     <option value="1">JYES</option>
                 </field>
-                <field type="text" name="gmap_api_key"
-                       label="PLG_CONTENT_GOOGLE_MAP_API_KEY_LABEL"
-                       description="PLG_CONTENT_GOOGLE_MAP_API_KEY_DESC"/>
+                <field type="text" name="gmap_api_key" filter="string"
+                       label="PLG_CONTENT_GOOGLEMAP_API_KEY_LABEL"
+                       description="PLG_CONTENT_GOOGLEMAP_API_KEY_DESC"/>
                 <field type="spacer" name="spacer_article_name"
                        class="alert alert-warning btn-block"
-                       label="COM_TZ_PORTFOLIO_PLUS_ATTRIBS_FIELDSET_LABEL" />
-                <field name="color" type="color" filter="safehtml" label="MOD_TZ_STYLE_COLOR_LABEL"/>
-                <field name="mapcenter" type="text" filter="safehtml" label="MOD_TZ_MAP_CENTER_LABEL"
-                       default="40.693996,-73.9854848"/>
-                <field name="height_map" type="text" label="MOD_TZ_MAP_HEIGHT_LABEL"
-                       default="450px"/>
-                <field name="zoom_map" type="text" label="MOD_TZ_MAP_ZOOM_LABEL"
-                       default="10"/>
-                <field name="scroll_wheel" type="radio" label="MOD_TZ_MAP_SCROLL_WHEEL_LABEL" class="btn-group"
-                       default="0" description="MOD_TZ_MAP_SCROLL_WHEEL_DESC">
+                       label="PLG_CONTENT_GOOGLEMAP_DEFAULTS_LABEL"/>
+                <field name="mapcenter" type="text" filter="string" label="PLG_CONTENT_GOOGLEMAP_CENTER_LABEL"
+                       description="PLG_CONTENT_GOOGLEMAP_CENTER_DESC" default="40.693996,-73.9854848"/>
+                <field name="zoom_map" type="number" min="0" max="21" step="1" label="PLG_CONTENT_GOOGLEMAP_ZOOM_LABEL" default="10"/>
+                <field name="height_map" type="text" filter="string" label="PLG_CONTENT_GOOGLEMAP_HEIGHT_LABEL"
+                       description="PLG_CONTENT_GOOGLEMAP_HEIGHT_DESC" default="450px"/>
+                <field name="color" type="color" label="PLG_CONTENT_GOOGLEMAP_COLOR_LABEL"
+                       description="PLG_CONTENT_GOOGLEMAP_COLOR_DESC"/>
+                <field name="scroll_wheel" type="radio" class="btn-group" layout="joomla.form.field.radio.switcher" default="0"
+                       label="PLG_CONTENT_GOOGLEMAP_SCROLL_WHEEL_LABEL"
+                       description="PLG_CONTENT_GOOGLEMAP_SCROLL_WHEEL_DESC">
                     <option value="0">JNO</option>
                     <option value="1">JYES</option>
                 </field>
-                <field name="draggable" type="radio" label="MOD_TZ_MAP_DRAGGED_LABEL" class="btn-group"
-                       default="1" description="MOD_TZ_MAP_DRAGGED_DESC">
+                <field name="draggable" type="radio" class="btn-group" layout="joomla.form.field.radio.switcher" default="1"
+                       label="PLG_CONTENT_GOOGLEMAP_DRAGGABLE_LABEL"
+                       description="PLG_CONTENT_GOOGLEMAP_DRAGGABLE_DESC">
                     <option value="0">JNO</option>
                     <option value="1">JYES</option>
                 </field>
-                <!-- End article options -->
             </fieldset>
         </fields>
     </config>

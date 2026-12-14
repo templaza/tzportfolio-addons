@@ -1,5 +1,98 @@
-.pricing-addon label:after{
-    content: "";
-    clear: both;
+.tz-pricing-search__lists {
+    display: flex;
+    gap: 0.5rem;
+}
+.tz-pricing-search__lists > select {
+    flex: 1 1 0;
+    min-width: 0;
+}
+.tz-pricing-search__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+.tz-pricing-search__amount {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+.tz-pricing-search__input {
     display: block;
+    width: 100%;
+    margin: 0;
+    accent-color: var(--tp-primary, var(--bs-primary, #0d6efd));
+}
+/* With the script running the two sliders share one track */
+.tz-pricing-search.is-ready .tz-pricing-search__track {
+    --tz-pricing-from: 0%;
+    --tz-pricing-to: 100%;
+    position: relative;
+    height: 1.5rem;
+}
+.tz-pricing-search.is-ready .tz-pricing-search__track::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 0.25rem;
+    margin-top: -0.125rem;
+    border-radius: 0.125rem;
+    background: linear-gradient(to right,
+        var(--bs-secondary-bg, #e9ecef) var(--tz-pricing-from),
+        var(--tp-primary, var(--bs-primary, #0d6efd)) var(--tz-pricing-from),
+        var(--tp-primary, var(--bs-primary, #0d6efd)) var(--tz-pricing-to),
+        var(--bs-secondary-bg, #e9ecef) var(--tz-pricing-to));
+}
+.tz-pricing-search.is-ready .tz-pricing-search__input {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 1.5rem;
+    background: none;
+    pointer-events: none;
+    -webkit-appearance: none;
+    appearance: none;
+}
+.tz-pricing-search.is-ready .tz-pricing-search__input::-webkit-slider-runnable-track {
+    background: none;
+    height: 1.5rem;
+}
+.tz-pricing-search.is-ready .tz-pricing-search__input::-moz-range-track {
+    background: none;
+    height: 1.5rem;
+}
+.tz-pricing-search.is-ready .tz-pricing-search__input::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 1.125rem;
+    height: 1.125rem;
+    margin-top: 0.1875rem;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: var(--tp-primary, var(--bs-primary, #0d6efd));
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    pointer-events: auto;
+}
+.tz-pricing-search.is-ready .tz-pricing-search__input::-moz-range-thumb {
+    width: 0.875rem;
+    height: 0.875rem;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: var(--tp-primary, var(--bs-primary, #0d6efd));
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    pointer-events: auto;
+}
+.tz-pricing-search.is-ready .tz-pricing-search__input:focus-visible {
+    outline: none;
+}
+.tz-pricing-search.is-ready .tz-pricing-search__input:focus-visible::-webkit-slider-thumb {
+    outline: 2px solid var(--tp-primary, var(--bs-primary, #0d6efd));
+    outline-offset: 2px;
+}
+.tz-pricing-search.is-ready .tz-pricing-search__input:focus-visible::-moz-range-thumb {
+    outline: 2px solid var(--tp-primary, var(--bs-primary, #0d6efd));
+    outline-offset: 2px;
 }

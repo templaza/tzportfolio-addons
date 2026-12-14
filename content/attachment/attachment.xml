@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<extension version="3.0" type="tz_portfolio_plus-plugin" group="content" method="upgrade">
+<extension version="4.1" type="tz_portfolio-addon" group="content" method="upgrade">
     <name>plg_content_attachment</name>
     <author>DuongTVTemPlaza</author>
     <creationDate>October 07th 2016</creationDate>
@@ -7,58 +7,49 @@
     <license>GNU General Public License version 2 or later; see LICENSE.txt</license>
     <authorEmail>support@templaza.com</authorEmail>
     <authorUrl>www.templaza.com</authorUrl>
-    <version>1.0.6</version>
+    <version>1.1.0</version>
     <description>PLG_CONTENT_ATTACHMENT_XML_DESCRIPTION</description>
 
+    <tpTargetPlatforms>
+        <tpTargetPlatform name="com_tz_portfolio" version="4.*"/>
+    </tpTargetPlatforms>
+    <namespace path="src/">TemPlaza\Component\TZ_Portfolio\AddOn\Content\Attachment</namespace>
     <files>
-        <filename plugin="attachment">attachment.php</filename>
-        <filename>index.html</filename>
-        <filename>access.xml</filename>
-        <filename>controller.php</filename>
-        <filename>router.php</filename>
+        <folder addon="attachment">services</folder>
         <folder>admin</folder>
-        <folder>controllers</folder>
         <folder>css</folder>
-        <folder>fonts</folder>
-        <folder>helpers</folder>
         <folder>language</folder>
-        <folder>models</folder>
-        <folder>modules</folder>
-        <folder>views</folder>
+        <folder>src</folder>
+        <folder>tmpl</folder>
+        <filename>index.html</filename>
     </files>
 
     <config>
         <fields name="params">
             <fieldset name="basic">
-                <field type="text" name="attachment_folder"
+                <field type="text" name="attachment_folder" hint="media/tz_portfolio/attachment"
                        label="PLG_CONTENT_ATTACHMENT_ATTACHMENT_PATH_LABEL"
                        description="PLG_CONTENT_ATTACHMENT_ATTACHMENT_PATH_DESC"/>
-                <field type="text" name="file_size"
+                <field type="number" name="file_size" min="0" step="1"
                        default="10"
                        label="PLG_CONTENT_ATTACHMENT_FILE_SIZE_LABEL"
                        description="PLG_CONTENT_ATTACHMENT_FILE_SIZE_DESC"/>
                 <field type="text" name="file_type"
-                       default="bmp,csv,doc,gif,ico,jpg,jpeg,odg,odp,ods,odt,pdf,png,ppt,swf,txt,xcf,xls,BMP,CSV,DOC,GIF,ICO,JPG,JPEG,ODG,ODP,ODS,ODT,PDF,PNG,PPT,SWF,TXT,XCF,XLS"
+                       default="bmp,csv,doc,docx,gif,ico,jpg,jpeg,odg,odp,ods,odt,pdf,png,ppt,pptx,txt,webp,xcf,xls,xlsx,zip"
                        label="PLG_CONTENT_ATTACHMENT_FILE_TYPES_LABEL"
                        description="PLG_CONTENT_ATTACHMENT_FILE_TYPES_DESC"/>
             </fieldset>
             <fieldset name="front_end"
                       label="PLG_CONTENT_ATTACHMENT_FRONT_END_FIELDSET_LABEL"
                       description="PLG_CONTENT_ATTACHMENT_FRONT_END_CONFIG_SETTINGS_DESC">
-                <field type="radio" name="attachment_enable_awesome_font"
-                       default="1" class="btn-group"
-                       label="PLG_CONTENT_ATTACHMENT_ENABLE_AWESOME_FONT_LABEL">
-                    <option value="0">JNO</option>
-                    <option value="1">JYES</option>
-                </field>
                 <field type="radio" name="attachment_show_hit"
-                       default="1" class="btn-group"
+                       default="1" class="btn-group" layout="joomla.form.field.radio.switcher"
                        label="PLG_CONTENT_ATTACHMENT_SHOW_HIT_LABEL">
                     <option value="0">JHIDE</option>
                     <option value="1">JSHOW</option>
                 </field>
                 <field type="radio" name="attachment_show_icon"
-                       default="1" class="btn-group"
+                       default="1" class="btn-group" layout="joomla.form.field.radio.switcher"
                        label="PLG_CONTENT_ATTACHMENT_SHOW_ICON_LABEL">
                     <option value="0">JHIDE</option>
                     <option value="1">JSHOW</option>

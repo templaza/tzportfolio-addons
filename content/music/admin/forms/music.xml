@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form>
+    <!-- The form of the add-on in the article form -->
+    <fields name="content">
+        <fields name="music">
+            <fieldset name="basic">
+                <field type="hidden" name="present" default="1"/>
+                <field type="list" name="songs"
+                       multiple="true"
+                       layout="joomla.form.field.list-fancy-select"
+                       hint="PLG_CONTENT_MUSIC_SELECT_SONGS"
+                       label="PLG_CONTENT_MUSIC_SONGS"
+                       description="PLG_CONTENT_MUSIC_SONGS_DESC"/>
+            </fieldset>
+        </fields>
+    </fields>
+</form>

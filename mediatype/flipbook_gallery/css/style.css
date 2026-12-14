@@ -1,426 +1,234 @@
-.b-menu {
-  z-index: 100;
-  height: 40px;
-  padding: 0 0 10px;
-}
-.b-selector {
-  z-index: 100;
-  height: 40px;
-  position: relative;
-  float: right;
-  border: none;
-  color: #cecece;
-  cursor: pointer;
-  font: normal 12px "Myriad Pro", Myriad, "DejaVu Sans Condensed", "Liberation Sans", "Nimbus Sans L", Tahoma, Geneva, "Helvetica Neue", Helvetica, Arial, sans-serif;
-}
-.b-selector .b-current {
-  padding: 8px 15px 12px;
-  line-height: 20px;
-  min-width: 18px;
-  display: block;
-  background: #000;
-  text-align: center;
-}
-.b-selector:hover {
-  color: #fff;
-  background-position: left 0;
-}
-.b-selector:hover .b-current {
-  background-position: right 0;
-}
-.b-selector ul {
-  overflow: hidden;
-  margin: 0;
-  list-style: none !important;
-  position: absolute;
-  top: 40px;
-  right: 0;
-  padding: 0 0 10px;
-  background: #000;
-  width: 240px;
-}
-.b-selector li {
-  border: none;
-}
-.b-selector a {
-  color: #cecece;
-  height: 20px;
-  text-decoration: none;
-  display: block;
-  padding: 7px 10px;
-}
-.b-selector a .b-text {
-  float: left;
-  clear: none;
-}
-.b-selector a .b-num {
-  float: right;
-  clear: none;
-}
-.b-selector a:hover {
-  color: #fff;
-}
-.b-pN {
-  z-index: 10;
-}
-.b-p0 {
-  z-index: 30;
-}
-.b-p1 {
-  z-index: 20;
-}
-.b-p2 {
-  z-index: 20;
-}
-.b-p3 {
-  z-index: 30;
-}
-.b-p4 {
-  z-index: 10;
-}
-.b-prev {
-  z-index: 40;
-}
-.b-next {
-  z-index: 40;
-}
-.b-counter {
-  z-index: 40;
-}
-.b-selector-page {
-  width: auto;
-  margin-left: 15px;
-}
-.b-selector-chapter {
-  width: auto;
-}
-.tz_portfolio_plus_flipbook_gallery {
-  background-color: #ffffff;
-  width: 800px;
-  height: 600px;
-  position: relative;
-  margin: 0 auto 10px;
-  overflow: visible !important;
-  box-shadow: -1px 2px 10px rgba(0, 0, 0, 0.12);
-  -webkit-box-shadow: -1px 2px 10px rgba(0, 0, 0, 0.12);
-  -moz-box-shadow: -1px 2px 10px rgba(0, 0, 0, 0.12);
-  z-index: 10;
-  /* hover styles */
-  /* for touch screen devices */
-}
-.tz_portfolio_plus_flipbook_gallery *,
-.tz_portfolio_plus_flipbook_gallery *:after,
-.tz_portfolio_plus_flipbook_gallery *:before {
-  -webkit-box-sizing: border-box;
-  -moz-box-sizing: border-box;
-  box-sizing: border-box;
-}
-.tz_portfolio_plus_flipbook_gallery .b-page {
-  left: 0;
-  top: 0;
-  position: absolute;
-  overflow: hidden;
-  padding: 0;
-  outline: 1px solid rgba(0, 0, 0, 0);
-}
-.tz_portfolio_plus_flipbook_gallery .b-wrap {
-  top: 0;
-  position: absolute;
-}
-.tz_portfolio_plus_flipbook_gallery .b-wrap-left {
-  background: #fff;
-}
-.tz_portfolio_plus_flipbook_gallery .b-wrap-left .b-counter {
-  left: 10px;
-}
-.tz_portfolio_plus_flipbook_gallery .b-wrap-right {
-  background: #efefef;
-}
-.tz_portfolio_plus_flipbook_gallery .b-wrap-right .b-counter {
-  right: 10px;
-}
-.tz_portfolio_plus_flipbook_gallery .b-pN .b-wrap {
-  left: 0;
-}
-.tz_portfolio_plus_flipbook_gallery .b-p1 .b-wrap {
-  left: 0;
-}
-.tz_portfolio_plus_flipbook_gallery .b-p2 .b-wrap {
-  left: 0;
-}
-.tz_portfolio_plus_flipbook_gallery .b-p3 {
-  background-image: url("images/shadow.png");
-  background-repeat: repeat-y;
-  background-position: 0 10px;
-}
-.tz_portfolio_plus_flipbook_gallery .b-p3 .b-wrap {
-  left: 0;
-}
-.tz_portfolio_plus_flipbook_gallery .b-p4 .b-wrap {
-  left: 0;
-}
-.tz_portfolio_plus_flipbook_gallery .b-p0 {
-  background-image: url("images/shadow.png");
-  background-repeat: repeat-y;
-  background-position: 100% 10px;
-}
-.tz_portfolio_plus_flipbook_gallery .b-p0 .b-wrap {
-  right: 0;
-}
-.tz_portfolio_plus_flipbook_gallery .b-page-blank {
-  padding: 0;
-  width: 100%;
-  height: 100%;
-}
-.tz_portfolio_plus_flipbook_gallery .b-page-cover {
-  padding: 0;
-  width: 100%;
-  height: 100%;
-  background: #925C0E;
-}
-.tz_portfolio_plus_flipbook_gallery .b-page-cover h3 {
-  color: #fff;
-  text-shadow: 0 1px 3px #222;
-}
-.tz_portfolio_plus_flipbook_gallery .b-counter {
-  bottom: 10px;
-  position: absolute;
-  display: flex;
-  padding: 3px 10px;
-  background: #ccc;
-  color: #444;
-  text-align: center;
-  font-family: Georgia, "Times New Roman", Times, serif;
-  font-size: 10px;
-  align-items: center;
-  justify-content: center;
-}
-.tz_portfolio_plus_flipbook_gallery .b-shadow-f {
-  right: 0;
-  top: 0;
-  position: absolute;
-  opacity: 0;
-  background-image: url("images/shadow-top-forward.png");
-  background-repeat: repeat-y;
-  background-position: 100% 0;
-}
-.tz_portfolio_plus_flipbook_gallery .b-shadow-b {
-  left: 0;
-  top: 0;
-  position: absolute;
-  opacity: 0;
-  background-image: url("images/shadow-top-back.png");
-  background-repeat: repeat-y;
-  background-position: 0 0;
-}
-.tz_portfolio_plus_flipbook_gallery .b-grab {
-  cursor: url("images/openhand.cur"), default;
-}
-.tz_portfolio_plus_flipbook_gallery .b-grabbing {
-  cursor: url("images/closedhand.cur"), default;
-}
-.tz_portfolio_plus_flipbook_gallery .b-overlay {
-  top: 0;
-  position: absolute;
-  height: 100%;
-  width: 50%;
-}
-.tz_portfolio_plus_flipbook_gallery .b-overlay-prev {
-  left: 0;
-}
-.tz_portfolio_plus_flipbook_gallery .b-overlay-next {
-  right: 0;
-}
-.tz_portfolio_plus_flipbook_gallery .b-tab {
-  background: #000;
-  height: 40px;
-  width: 100%;
-  padding: 10px 0 0;
-  text-align: center;
-  color: #ccc;
-  position: absolute;
-  font-size: 11px;
-}
-.tz_portfolio_plus_flipbook_gallery .b-tab:hover {
-  background: #aaa;
-  color: #000;
-}
-.tz_portfolio_plus_flipbook_gallery .b-tab-prev {
-  left: 0;
-}
-.tz_portfolio_plus_flipbook_gallery .b-tab-next {
-  right: 0;
-}
-.tz_portfolio_plus_flipbook_gallery .b-arrow {
-  display: flex;
-  align-items: center;
-  position: absolute;
-  text-indent: -9999px;
-  top: 0;
-  height: 100%;
-  width: 34px;
-}
-.tz_portfolio_plus_flipbook_gallery .b-arrow div {
-  display: none;
-  text-indent: -9999px;
-  height: 136px;
-  width: 34px;
-}
-.tz_portfolio_plus_flipbook_gallery .b-arrow-next {
-  right: -34px;
-}
-.tz_portfolio_plus_flipbook_gallery .b-arrow-next div {
-  background: url("images/arrow-navpage.png") no-repeat left top;
-  background-position: 0 0;
-}
-.tz_portfolio_plus_flipbook_gallery .b-arrow-next:hover div {
-  background-position: 0 -186px;
-}
-.tz_portfolio_plus_flipbook_gallery .b-arrow-prev {
-  left: -34px;
-}
-.tz_portfolio_plus_flipbook_gallery .b-arrow-prev div {
-  background: url("images/arrow-navpage.png") no-repeat left top;
-  background-position: 0 -372px;
-}
-.tz_portfolio_plus_flipbook_gallery .b-arrow-prev:hover div {
-  background-position: 0 -558px;
-}
+/* Flipbook Gallery add-on */
 .tz_portfolio_plus_flipbook_gallery img {
-  width: 100%;
-  /* need to overwrite inline dimensions */
-  height: auto;
+    display: block;
+    max-width: 100%;
+    height: auto;
 }
-.tz_portfolio_plus_flipbook_gallery .gallery-listing {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  -ms-flex-direction: column;
-  justify-content: space-between;
-  -ms-flex-pack: justify;
-  text-align: center;
+
+.tz-flipbook {
+    --tz-flipbook-width: 100%;
+    --tz-flipbook-ratio: 5 / 3;
+    --tz-flipbook-padding: 0;
+    --tz-flipbook-duration: .7s;
+    width: var(--tz-flipbook-width);
+    max-width: 100%;
+    margin-inline: auto;
 }
-.tz_portfolio_plus_flipbook_gallery .gallery-listing:hover .gallery-zoom {
-  opacity: 1;
+
+.tz-flipbook__menu {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: .75rem;
 }
-.tz_portfolio_plus_flipbook_gallery .gallery-listing:hover .gallery-image img {
-  filter: blur(1px);
+
+.tz-flipbook__menu select {
+    max-width: 16rem;
 }
-.tz_portfolio_plus_flipbook_gallery .gallery-start {
-  flex-grow: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+
+.tz-flipbook__stage {
+    position: relative;
 }
-.tz_portfolio_plus_flipbook_gallery .gallery-start h2 {
-  color: #000;
-  display: -ms-flexbox;
-  display: flex;
-  -ms-flex-direction: column;
-  flex-direction: column;
-  -ms-flex-align: center;
-  align-items: center;
-  width: 100%;
-  font-size: 3vw;
-  line-height: 1.2em;
+
+.tz-flipbook__page {
+    position: relative;
+    box-sizing: border-box;
+    padding: var(--tz-flipbook-padding);
+    background: #fff;
+    overflow: hidden;
 }
-.tz_portfolio_plus_flipbook_gallery .gallery-start h2:before,
-.tz_portfolio_plus_flipbook_gallery .gallery-start h2:after {
-  content: "";
-  display: inline-block;
-  width: 0;
-  height: 4vw;
-  border-left: 1px solid;
+
+/* Without the script: a list of pages */
+.tz-flipbook__book:not(.is-ready) .tz-flipbook__page + .tz-flipbook__page {
+    margin-top: 1rem;
 }
-.tz_portfolio_plus_flipbook_gallery .gallery-start h2:before {
-  margin-bottom: .7em;
+
+.tz-flipbook .gallery-start {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    min-height: 8rem;
+    padding: 1rem;
+    text-align: center;
 }
-.tz_portfolio_plus_flipbook_gallery .gallery-start h2:after {
-  margin-top: .7em;
+
+.tz-flipbook .gallery-start h2 {
+    margin: 0;
+    overflow-wrap: anywhere;
 }
-.tz_portfolio_plus_flipbook_gallery .image-title {
-  -ms-flex-negative: 0;
-  flex-shrink: 0;
-  -ms-flex-positive: 0;
-  flex-grow: 0;
+
+.tz-flipbook .gallery-image {
+    position: relative;
+    height: 100%;
 }
-.tz_portfolio_plus_flipbook_gallery .gallery-image {
-  position: absolute;
-  width: 100%;
-  height: 100%;
+
+.tz-flipbook__number {
+    position: absolute;
+    bottom: .25rem;
+    font-size: .75rem;
+    line-height: 1;
+    color: #6c757d;
+    inset-inline-end: .5rem;
 }
-.tz_portfolio_plus_flipbook_gallery .gallery-image img {
-  object-fit: contain;
-  width: 100%;
-  height: 100%;
+
+.tz-flipbook a.gallery-zoom {
+    position: absolute;
+    top: .5rem;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    color: #fff;
+    font-size: 1.1rem;
+    background: rgba(0, 0, 0, .55);
+    border-radius: 50%;
+    inset-inline-end: .5rem;
 }
-.tz_portfolio_plus_flipbook_gallery a.gallery-zoom {
-  font-size: 1.5em;
-  font-weight: bold;
-  text-decoration: none;
-  z-index: 1;
-  position: absolute;
-  height: 100%;
-  width: 100%;
-  top: 0;
-  left: 0;
-  opacity: 0;
-  transition: opacity .5s;
-  color: #ffffff;
-  /* position the text in t’ middle*/
-  display: flex;
-  align-items: center;
-  justify-content: center;
+
+.tz-flipbook a.gallery-zoom:hover,
+.tz-flipbook a.gallery-zoom:focus-visible {
+    background: rgba(0, 0, 0, .8);
 }
-.tz_portfolio_plus_flipbook_gallery a.gallery-zoom:hover {
-  color: #ffffff;
-  text-decoration: none;
+
+/* With the script: an open book. Each leaf carries a page on its front and the next one on its back */
+.tz-flipbook__book.is-ready {
+    position: relative;
+    aspect-ratio: var(--tz-flipbook-ratio);
+    perspective: 2400px;
+    transition: transform var(--tz-flipbook-duration) ease;
 }
-@media (hover: none) {
-  .tz_portfolio_plus_flipbook_gallery .gallery-zoom {
-    opacity: 1;
-  }
+
+/* A closed book sits in the middle: the cover at the start, the back at the end */
+.tz-flipbook__book.is-ready.is-start {
+    transform: translateX(-25%);
 }
-.tz_portfolio_plus_flipbook_gallery.grid-container {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  grid-gap: 1em;
+
+.tz-flipbook__book.is-ready.is-end {
+    transform: translateX(25%);
 }
-.tz_portfolio_plus_flipbook_gallery.grid-container .gallery-inner,
-.tz_portfolio_plus_flipbook_gallery.grid-container .gallery-image,
-.tz_portfolio_plus_flipbook_gallery.grid-container img {
-  object-fit: cover;
-  width: 100%;
-  height: 100%;
+
+.tz-flipbook--rtl .tz-flipbook__book.is-ready.is-start {
+    transform: translateX(25%);
 }
-.tz_portfolio_plus_flipbook_gallery.masonry-container {
-  margin: 0 -15px;
+
+.tz-flipbook--rtl .tz-flipbook__book.is-ready.is-end {
+    transform: translateX(-25%);
 }
-.tz_portfolio_plus_flipbook_gallery.masonry-container .gallery-inner {
-  padding: 15px;
+
+.tz-flipbook__leaf {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 50%;
+    height: 100%;
+    transform-origin: left center;
+    transform-style: preserve-3d;
+    transition: transform var(--tz-flipbook-duration) ease;
+    cursor: pointer;
 }
-.tz_portfolio_plus_flipbook_gallery.horizontal_masonry-container {
-  display: flex;
-  flex-flow: row wrap;
-  margin-left: -8px;
-  /* Adjustment for the gutter */
-  width: 100%;
+
+.tz-flipbook__leaf.is-flipped {
+    transform: rotateY(-180deg);
 }
-.tz_portfolio_plus_flipbook_gallery.horizontal_masonry-container .gallery-listing {
-  flex: auto;
-  height: 250px;
-  min-width: 150px;
-  margin: 0 0 8px 8px;
-  /* Some gutter */
-  overflow: hidden;
+
+.tz-flipbook--rtl .tz-flipbook__leaf {
+    left: 0;
+    transform-origin: right center;
 }
-.tz_portfolio_plus_flipbook_gallery.horizontal_masonry-container .gallery-listing .gallery-inner,
-.tz_portfolio_plus_flipbook_gallery.horizontal_masonry-container .gallery-listing .gallery-image,
-.tz_portfolio_plus_flipbook_gallery.horizontal_masonry-container .gallery-listing img {
-  object-fit: cover;
-  width: 100%;
-  height: 100%;
+
+.tz-flipbook--rtl .tz-flipbook__leaf.is-flipped {
+    transform: rotateY(180deg);
 }
-/*# sourceMappingURL=style.css.map */
+
+.tz-flipbook__leaf > .tz-flipbook__page {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, .18);
+}
+
+.tz-flipbook__leaf > .tz-flipbook__page:nth-child(2) {
+    transform: rotateY(180deg);
+}
+
+/* A soft shadow along the spine */
+.tz-flipbook__leaf > .tz-flipbook__page::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 8%;
+    background: linear-gradient(to right, rgba(0, 0, 0, .14), transparent);
+    pointer-events: none;
+}
+
+.tz-flipbook__leaf > .tz-flipbook__page:nth-child(2)::after,
+.tz-flipbook--rtl .tz-flipbook__leaf > .tz-flipbook__page:first-child::after {
+    right: 0;
+    left: auto;
+    background: linear-gradient(to left, rgba(0, 0, 0, .14), transparent);
+}
+
+.tz-flipbook--rtl .tz-flipbook__leaf > .tz-flipbook__page:nth-child(2)::after {
+    right: auto;
+    left: 0;
+    background: linear-gradient(to right, rgba(0, 0, 0, .14), transparent);
+}
+
+.tz-flipbook__book.is-ready .gallery-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.tz-flipbook__arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 5;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    color: #fff;
+    font-size: 1.75rem;
+    line-height: 1;
+    background: rgba(0, 0, 0, .55);
+    border: 0;
+    border-radius: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+}
+
+.tz-flipbook__arrow:hover,
+.tz-flipbook__arrow:focus-visible {
+    background: rgba(0, 0, 0, .8);
+}
+
+.tz-flipbook__arrow:disabled {
+    opacity: .3;
+    cursor: default;
+}
+
+.tz-flipbook__arrow--prev {
+    left: .25rem;
+}
+
+.tz-flipbook__arrow--next {
+    right: .25rem;
+}
+
+.tz-flipbook__arrow:focus-visible,
+.tz-flipbook a.gallery-zoom:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tz-flipbook {
+        --tz-flipbook-duration: 0s;
+    }
+}

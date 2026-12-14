@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<extension version="3.0" type="tz_portfolio_plus-plugin" group="content" method="upgrade">
+<extension version="4.1" type="tz_portfolio-addon" group="content" method="upgrade">
     <name>plg_content_music</name>
     <author>DuongTVTemPlaza</author>
     <creationDate>May, 13rd 2016</creationDate>
@@ -7,42 +7,36 @@
     <license>GNU General Public License version 2 or later; see LICENSE.txt</license>
     <authorEmail>support@templaza.com</authorEmail>
     <authorUrl>www.tzportfolio.com</authorUrl>
-    <version>1.1.3</version>
+    <version>1.2.0</version>
     <description>PLG_CONTENT_MUSIC_XML_DESCRIPTION</description>
 
+    <tpTargetPlatforms>
+        <tpTargetPlatform name="com_tz_portfolio" version="4.*"/>
+    </tpTargetPlatforms>
+    <namespace path="src/">TemPlaza\Component\TZ_Portfolio\AddOn\Content\Music</namespace>
     <files>
-        <filename plugin="music">music.php</filename>
-        <filename>controller.php</filename>
-        <filename>index.html</filename>
+        <folder addon="music">services</folder>
         <folder>admin</folder>
-        <folder>controllers</folder>
         <folder>css</folder>
-        <folder>fonts</folder>
-        <folder>includes</folder>
+        <folder>js</folder>
         <folder>language</folder>
-        <folder>libraries</folder>
-        <folder>models</folder>
-        <folder>modules</folder>
+        <folder>src</folder>
         <folder>tmpl</folder>
-        <folder>views</folder>
+        <filename>index.html</filename>
     </files>
 
     <config>
-        <fields name="params" addfieldpath="administrator/components/com_tz_portfolio_plus/models/fields">
+        <fields name="params">
             <!-- Parameters for back-end -->
             <fieldset name="basic">
-                <field type="text" name="file_size"
+                <field type="number" name="file_size" min="0" step="1"
                        default="10"
                        label="PLG_CONTENT_MUSIC_FILE_SIZE_LABEL"
                        description="PLG_CONTENT_MUSIC_FILE_SIZE_DESC"/>
                 <field type="text" name="file_type"
-                       default="mp3,ogg,webm,webmv,ogv,m4v"
+                       default="mp3,m4a,ogg,mp4,m4v,webm,ogv"
                        label="PLG_CONTENT_MUSIC_FILE_TYPES_LABEL"
                        description="PLG_CONTENT_MUSIC_FILE_TYPES_DESC"/>
-                <field type="text" name="mime_type"
-                       default="audio/ogg,audio/mpeg,video/mp4,video/ogg,video/webm"
-                       label="PLG_CONTENT_MUSIC_LEGAL_MIME_TYPE_LABEL"
-                       description="PLG_CONTENT_MUSIC_LEGAL_MIME_TYPE_DESC"/>
             </fieldset>
             <!-- End parameters for back-end -->
 
@@ -50,59 +44,54 @@
             <fieldset name="front_end"
                       label="PLG_CONTENT_MUSIC_FRONT_END_FIELDSET_LABEL"
                       description="PLG_CONTENT_MUSIC_FRONT_END_CONFIG_SETTINGS_DESC">
-                <field type="radio" name="music_enable_glyphicon"
-                       default="1" class="btn-group"
-                       label="PLG_CONTENT_MUSIC_ENABLE_GLYPHICON_FONT_LABEL">
-                    <option value="0">JNO</option>
-                    <option value="1">JYES</option>
-                </field>
                 <field type="radio" name="music_auto_play"
-                       class="btn-group"
+                       class="btn-group" layout="joomla.form.field.radio.switcher"
                        default="0"
-                       label="PLG_CONTENT_MUSIC_AUTO_PLAY_LABEL">
+                       label="PLG_CONTENT_MUSIC_AUTO_PLAY_LABEL"
+                       description="PLG_CONTENT_MUSIC_AUTO_PLAY_DESC">
                     <option value="0">JNO</option>
                     <option value="1">JYES</option>
                 </field>
                 <field type="radio" name="music_show_repeat"
-                       class="btn-group"
+                       class="btn-group" layout="joomla.form.field.radio.switcher"
                        default="0"
                        label="PLG_CONTENT_MUSIC_SHOW_REPEAT_LABEL">
                     <option value="0">JHIDE</option>
                     <option value="1">JSHOW</option>
                 </field>
                 <field type="radio" name="music_show_shuffle"
-                       class="btn-group"
+                       class="btn-group" layout="joomla.form.field.radio.switcher"
                        default="0"
                        label="PLG_CONTENT_MUSIC_SHOW_SHUFFLE_LABEL">
                     <option value="0">JHIDE</option>
                     <option value="1">JSHOW</option>
                 </field>
                 <field type="radio" name="music_show_fullscreen"
-                       class="btn-group"
+                       class="btn-group" layout="joomla.form.field.radio.switcher"
                        default="0"
                        label="PLG_CONTENT_MUSIC_SHOW_FULL_SCREEN_LABEL">
                     <option value="0">JHIDE</option>
                     <option value="1">JSHOW</option>
                 </field>
                 <field type="radio" name="music_show_stop_btn"
-                       class="btn-group"
+                       class="btn-group" layout="joomla.form.field.radio.switcher"
                        default="1"
                        label="PLG_CONTENT_MUSIC_SHOW_FULL_STOP_BUTTON_LABEL">
                     <option value="0">JHIDE</option>
                     <option value="1">JSHOW</option>
                 </field>
-                <field type="text" name="music_volume"
+                <field type="number" name="music_volume" min="0" max="1" step="0.05"
                        default="0.8"
                        label="PLG_CONTENT_MUSIC_VOLUME_LABEL"
                        description="PLG_CONTENT_MUSIC_VOLUME_DESC"/>
                 <field type="radio" name="music_show_title"
-                       default="1" class="btn-group"
+                       default="1" class="btn-group" layout="joomla.form.field.radio.switcher"
                        label="JGLOBAL_SHOW_TITLE_LABEL">
                     <option value="0">JHIDE</option>
                     <option value="1">JSHOW</option>
                 </field>
                 <field type="radio" name="music_show_description"
-                       default="1" class="btn-group"
+                       default="1" class="btn-group" layout="joomla.form.field.radio.switcher"
                        label="PLG_CONTENT_MUSIC_SHOW_DESCRIPTION_LABEL">
                     <option value="0">JHIDE</option>
                     <option value="1">JSHOW</option>
@@ -119,9 +108,9 @@
                 <!-- Start article options in category listings -->
                 <field type="spacer" name="spacer_article_category_listing_name"
                        class="alert alert-warning btn-block"
-                       label="COM_TZ_PORTFOLIO_PLUS_SPACER_ARTICLE_OPTIONS_IN_CATEGORY_LISTINGS"/>
+                       label="PLG_CONTENT_MUSIC_OPTION_IN_LISTINGS"/>
                 <field type="radio" name="music_show_cat_countsong"
-                       default="1" class="btn-group"
+                       default="1" class="btn-group" layout="joomla.form.field.radio.switcher"
                        label="PLG_CONTENT_MUSIC_SHOW_COUNT_SONG_LABEL">
                     <option value="0">JHIDE</option>
                     <option value="1">JSHOW</option>
@@ -131,18 +120,11 @@
                        class="alert alert-warning btn-block"
                        label="PLG_CONTENT_MUSIC_OPTION_IN_ARTICLE"/>
                 <field type="radio" name="music_show_article"
-                       default="1" class="btn-group"
+                       default="1" class="btn-group" layout="joomla.form.field.radio.switcher"
                        label="PLG_CONTENT_MUSIC_SHOW_IN_ARTICLE">
                     <option value="0">JHIDE</option>
                     <option value="1">JSHOW</option>
                 </field>
-                <!--<field type="radio" name="music_show_poster"-->
-                       <!--class="btn-group"-->
-                       <!--default="0"-->
-                       <!--label="PLG_CONTENT_MUSIC_SHOW_POSTER_LABEL">-->
-                    <!--<option value="0">JHIDE</option>-->
-                    <!--<option value="1">JSHOW</option>-->
-                <!--</field>-->
             </fieldset>
             <!-- End parameters for front-end -->
 

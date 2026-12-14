@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<extension version="3.0" type="tz_portfolio_plus-plugin" group="search" method="upgrade">
+<extension version="4.1" type="tz_portfolio-addon" group="search" method="upgrade">
     <name>plg_search_jsearch</name>
     <author>DuongTVTemPlaza</author>
     <creationDate>November 13rd 2017</creationDate>
@@ -7,20 +7,25 @@
     <license>GNU/GPL v2 or later http://www.gnu.org/licenses/gpl-2.0.html</license>
     <authorEmail>support@templaza.com</authorEmail>
     <authorUrl>www.templaza.com/</authorUrl>
-    <version>1.0.0</version>
+    <version>1.1.0</version>
     <description>PLG_SEARCH_JSEARCH_XML_DESCRIPTION</description>
+
+    <tpTargetPlatforms>
+        <tpTargetPlatform name="com_tz_portfolio" version="4.*"/>
+    </tpTargetPlatforms>
+    <namespace path="src/">TemPlaza\Component\TZ_Portfolio\AddOn\Search\Jsearch</namespace>
     <files>
-        <filename plugin="jsearch">jsearch.php</filename>
+        <folder addon="jsearch">services</folder>
         <filename>index.html</filename>
         <folder>language</folder>
+        <folder>src</folder>
     </files>
 
     <config>
         <fields name="params">
             <fieldset name="basic">
-            <field type="text" name="search_limit"
-                   default="50"
-                   size="5"
+            <field type="number" name="search_limit"
+                   default="50" min="0" max="1000" step="1"
                    label="PLG_SEARCH_JSEARCH_FIELD_SEARCHLIMIT_LABEL"
                    description="PLG_SEARCH_JSEARCH_FIELD_SEARCHLIMIT_DESC" />
             </fieldset>

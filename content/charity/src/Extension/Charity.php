@@ -32,7 +32,7 @@ use TemPlaza\Component\TZ_Portfolio\Administrator\Library\Helper\AddonHelper;
 defined('_JEXEC') or die;
 
 /**
- * Field Vote Add-On
+ * Charity Add-On
  */
 class Charity extends AddOn
 {
@@ -53,7 +53,8 @@ class Charity extends AddOn
             }
         } elseif (in_array($context, array('com_tz_portfolio.portfolio', 'com_tz_portfolio.date'
         , 'com_tz_portfolio.featured', 'com_tz_portfolio.tags', 'com_tz_portfolio.users'))){
-            if($html = $this -> _getViewHtml($context,$item, $params)){
+            // Every listing shows the cause the same way: with the Portfolio view of the add-on
+            if($html = $this -> _getViewHtml('com_tz_portfolio.portfolio', $item, $params)){
                 return $html;
             }
         }

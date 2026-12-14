@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form>
+    <!-- Form's field for article's create or edit view -->
+    <fields name="media">
+        <fields name="link">
+            <fieldset addfieldprefix="\TemPlaza\Component\TZ_Portfolio\Administrator\Field">
+                <field type="text" name="title"
+                       label="PLG_MEDIATYPE_LINK_TITLE_LABEL"/>
+                <field type="text" name="url"
+                       hint="https://"
+                       label="PLG_MEDIATYPE_LINK_URL_LABEL"
+                       description="PLG_MEDIATYPE_LINK_URL_DESC"/>
+                <field type="list" name="follow" default="follow"
+                       label="PLG_MEDIATYPE_LINK_FOLLOW_LABEL">
+                    <option value="follow">PLG_MEDIATYPE_LINK_FOLLOW</option>
+                    <option value="nofollow">PLG_MEDIATYPE_LINK_NO_FOLLOW</option>
+                </field>
+                <field type="list" name="target" default="_blank"
+                       label="PLG_MEDIATYPE_LINK_TARGET_LABEL">
+                    <option value="_blank">PLG_MEDIATYPE_LINK_NEW_WINDOW</option>
+                    <option value="_parent">PLG_MEDIATYPE_LINK_PARENT_WINDOW</option>
+                </field>
+            </fieldset>
+        </fields>
+    </fields>
+    <!-- End form's field for article's create or edit view -->
+</form>

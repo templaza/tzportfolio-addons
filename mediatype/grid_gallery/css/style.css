@@ -1,104 +1,136 @@
+/* Grid Gallery add-on */
 .tz_portfolio_plus_grid_gallery img {
-  width: 100%;
-  height: auto;
+    display: block;
+    max-width: 100%;
+    height: auto;
 }
-.tz_portfolio_plus_grid_gallery .gallery-listing {
-  position: relative;
+
+.tz-grid-gallery {
+    --tz-grid-width: 400px;
+    --tz-grid-height: 250px;
+    --tz-grid-gap: 10px;
 }
-.tz_portfolio_plus_grid_gallery .gallery-listing:hover .gallery-title {
-  opacity: 1;
+
+.tz-grid-gallery .gallery-inner,
+.tz-grid-gallery .gallery-image {
+    position: relative;
 }
-.tz_portfolio_plus_grid_gallery .gallery-listing:hover .gallery-image img {
-  filter: blur(2px);
+
+.tz-grid-gallery .gallery-image {
+    overflow: hidden;
+    line-height: 0;
 }
-.tz_portfolio_plus_grid_gallery .gallery-listing .image-caption {
-  text-align: center;
+
+.tz-grid-gallery .gallery-image img {
+    width: 100%;
+    transition: transform .3s ease, filter .3s ease;
 }
-.tz_portfolio_plus_grid_gallery .gallery-listing .image-caption.on_overlay {
-  color: white;
+
+.tz-grid-gallery .gallery-listing:hover .gallery-image img,
+.tz-grid-gallery .gallery-listing:focus-within .gallery-image img {
+    transform: scale(1.05);
+    filter: blur(2px);
 }
-.tz_portfolio_plus_grid_gallery .gallery-image {
-  line-height: 0;
-  overflow: hidden;
-  position: relative;
+
+/* The link covers the image; it shows on hover and on keyboard focus */
+.tz-grid-gallery a.gallery-title {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    padding: .5rem;
+    color: #fff;
+    font-size: 1.5rem;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    background: rgba(0, 0, 0, .4);
+    opacity: 0;
+    transition: opacity .3s ease;
 }
-.tz_portfolio_plus_grid_gallery .gallery-image img {
-  filter: blur(0px);
-  transition: filter 0.3s ease-in;
-  transform: scale(1.1);
-}
-.tz_portfolio_plus_grid_gallery .gallery-inner {
-  position: relative;
-}
-.tz_portfolio_plus_grid_gallery a.gallery-title {
-  font-size: 1.5em;
-  font-weight: bold;
-  text-decoration: none;
-  z-index: 1;
-  position: absolute;
-  height: 100%;
-  width: 100%;
-  top: 0;
-  left: 0;
-  opacity: 0;
-  transition: opacity .5s;
-  background: rgba(0,0,0,0.4);
-  color: #ffffff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-}
-.tz_portfolio_plus_grid_gallery a.gallery-title:hover {
-  color: #ffffff;
-  text-decoration: none;
-}
-@media (hover: none) {
-  .tz_portfolio_plus_grid_gallery .gallery-title {
+
+.tz-grid-gallery .gallery-listing:hover a.gallery-title,
+.tz-grid-gallery a.gallery-title:focus-visible {
     opacity: 1;
-  }
 }
-.tz_portfolio_plus_grid_gallery.grid-container {
-  display: grid;
-  grid-template-columns: repeat(auto-fill,minmax(300px,1fr));
-  grid-gap: 1em;
+
+.tz-grid-gallery a.gallery-title:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: -4px;
 }
-.tz_portfolio_plus_grid_gallery.grid-container .gallery-inner, .tz_portfolio_plus_grid_gallery.grid-container .gallery-image, .tz_portfolio_plus_grid_gallery.grid-container img {
-  object-fit: cover;
-  width: 100%;
-  height: 100%;
+
+.tz-grid-gallery .image-caption {
+    margin: 0;
+    line-height: 1.4;
+    text-align: center;
 }
-.tz_portfolio_plus_grid_gallery.masonry-container {
-  margin: 0 -15px;
+
+.tz-grid-gallery .image-caption.on_overlay {
+    font-size: 1rem;
+    font-weight: 600;
 }
-.tz_portfolio_plus_grid_gallery.masonry-container .gallery-inner {
-  padding: 15px;
+
+.tz-grid-gallery .image-caption.under_image {
+    padding: .5rem 0;
 }
-.tz_portfolio_plus_grid_gallery.horizontal_masonry-container {
-  display: flex;
-  flex-flow: row wrap;
-  margin-left: -8px;
-  width: 100%;
+
+/* Grid: equal cells */
+.tz-grid-gallery.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(var(--tz-grid-width), 100%), 1fr));
+    gap: var(--tz-grid-gap);
 }
-.tz_portfolio_plus_grid_gallery.horizontal_masonry-container .gallery-listing {
-  flex: auto;
-  height: 250px;
-  min-width: 150px;
-  margin: 0 0 8px 8px;
-  overflow: hidden;
+
+.tz-grid-gallery.grid-container .gallery-image {
+    height: var(--tz-grid-height);
 }
-.tz_portfolio_plus_grid_gallery.horizontal_masonry-container .gallery-listing .gallery-inner, .tz_portfolio_plus_grid_gallery.horizontal_masonry-container .gallery-listing .gallery-image, .tz_portfolio_plus_grid_gallery.horizontal_masonry-container .gallery-listing img {
-  object-fit: cover;
-  width: 100%;
-  height: 100%;
+
+.tz-grid-gallery.grid-container .gallery-image img,
+.tz-grid-gallery.horizontal_masonry-container .gallery-image img {
+    height: 100%;
+    object-fit: cover;
 }
-.tz_portfolio_plus_grid_gallery.grid-container .gallery-listing .image-caption.under_image, .tz_portfolio_plus_grid_gallery.horizontal_masonry-container .gallery-listing .image-caption.under_image {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  background-color: rgba(0,0,0,0.3);
-  color: white;
-  margin: 0;
-  padding: 10px;
+
+/* Masonry: columns of the chosen width, images keep their proportions */
+.tz-grid-gallery.masonry-container {
+    column-width: var(--tz-grid-width);
+    column-gap: var(--tz-grid-gap);
+}
+
+.tz-grid-gallery.masonry-container .gallery-listing {
+    break-inside: avoid;
+    margin-bottom: var(--tz-grid-gap);
+}
+
+/* Horizontal masonry: rows of the chosen height, images as wide as their proportions ask */
+.tz-grid-gallery.horizontal_masonry-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--tz-grid-gap);
+}
+
+.tz-grid-gallery.horizontal_masonry-container .gallery-listing {
+    flex: 1 1 auto;
+    max-width: 100%;
+}
+
+.tz-grid-gallery.horizontal_masonry-container .gallery-image {
+    height: var(--tz-grid-height);
+}
+
+.tz-grid-gallery.horizontal_masonry-container .gallery-image img {
+    width: auto;
+    min-width: 100%;
+    max-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tz-grid-gallery .gallery-image img,
+    .tz-grid-gallery a.gallery-title {
+        transition: none;
+    }
 }

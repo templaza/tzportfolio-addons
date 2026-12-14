@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form>
+    <fields name="params">
+        <fieldset name="content_password" label="TP_ADDON_CONTENT_PASSWORD_OPTIONS_FIELDSET_LABEL">
+            <field type="list" name="ado_ct_protect_items"
+                   multiple="true" layout="joomla.form.field.list-fancy-select"
+                   default='["introtext"]'
+                   label="TP_ADDON_CONTENT_PASSWORD_PROTECT_ITEMS"
+                   description="TP_ADDON_CONTENT_PASSWORD_PROTECT_ITEMS_DESC">
+                <option value="created_date">JGLOBAL_CREATED_DATE</option>
+                <option value="hit">JGLOBAL_HITS</option>
+                <option value="category">JCATEGORY</option>
+                <option value="introtext">COM_TZ_PORTFOLIO_FIELD_INTROTEXT</option>
+                <option value="author">JAUTHOR</option>
+                <option value="tag">COM_TZ_PORTFOLIO_TAGS</option>
+            </field>
+            <field type="sql" name="ado_ct_protect_addons" multiple="true" layout="joomla.form.field.list-fancy-select"
+                   query="SELECT id AS value, CONCAT(folder, ' - ', element) AS text FROM #__tz_portfolio_extensions WHERE type LIKE 'tz_portfolio-addon%' AND NOT (folder = 'content' AND element = 'password') ORDER BY folder, element"
+                   key_field="value" value_field="text"
+                   label="TP_ADDON_CONTENT_PASSWORD_PROTECT_ADDONS"
+                   description="TP_ADDON_CONTENT_PASSWORD_PROTECT_ADDONS_DESC"/>
+        </fieldset>
+    </fields>
+</form>

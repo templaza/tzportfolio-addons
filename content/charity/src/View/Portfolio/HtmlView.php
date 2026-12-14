@@ -20,45 +20,59 @@
 # Family Support: Forum - https://www.templaza.com/Forums.html
 
 -------------------------------------------------------------------------*/
-
 namespace TemPlaza\Component\TZ_Portfolio\AddOn\Content\Charity\Site\View\Portfolio;
 
 // No direct access.
 defined('_JEXEC') or die;
 
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
+use TemPlaza\Component\TZ_Portfolio\AddOn\Content\Charity\Site\Helper\CharityHelper;
 
 /**
- * Categories view class for the Category package.
+ * Countdown and progress of a cause in a listing.
  */
 class HtmlView extends BaseHtmlView
 {
-    protected $state        = null;
     protected $item         = null;
     protected $params       = null;
-    protected $audio        = null;
-    protected $head         = false;
-    protected $formDonate   = null;
-    protected $donated      = null;
+    protected $addonId      = 0;
     protected $currency     = null;
+    protected $goal         = 0;
+    protected $donated      = array('countDonate' => 0, 'sumDonate' => 0.0);
+    protected $event        = array('has' => false, 'running' => true, 'end' => 0, 'remaining' => 0);
+    protected $showEvent    = false;
+    protected $showDonate   = false;
 
     public function display($tpl = null){
+        $model  = $this -> getModel();
+        $params = $model -> getState('params');
+        $item   = $model -> getItem();
 
-        $model = $this -> getModel();
-        $this -> item   = $model -> getItem();
+        $this -> item   = $item;
+        $this -> params = $params;
 
-        $state              = $model -> getState();
-        $params             = $state -> get('params');
-        $this -> params     = $params;
+        if($item && isset($item -> id) && $params){
+            $itemParams = isset($item -> params) && is_object($item -> params) ? $item -> params : $params;
 
-        // get Form Donate
-        $this -> formDonate = $model -> getFormDonate();
+            $this -> addonId    = $model -> getAddonId();
+            $this -> event      = CharityHelper::getEvent($itemParams);
+            $this -> showEvent  = $this -> event['has'] && $this -> event['running'] && $params -> get('show_cat_events', 0);
+            $this -> showDonate = $this -> event['running'] && $params -> get('show_cat_donate', 0);
 
-        // Get donated
-        $this -> donated    = $model -> getDonated();
+            if($this -> showDonate){
+                $goal   = $itemParams -> get('tz_crt_goal_money');
 
-        // get Currency
-        $this -> currency    = $model -> getCurrency();
+                $this -> goal       = max(0, (float) ($goal !== null && $goal !== '' ? $goal : $params -> get('tz_crt_goal_money', 0)));
+                $this -> currency   = $model -> getCurrency();
+                $this -> donated    = $model -> getDonated();
+
+                // An article without a goal and without donations is not a cause
+                $this -> showDonate = $this -> goal > 0 || $this -> donated['countDonate'] > 0;
+            }
+            if($this -> showEvent || $this -> showDonate){
+                CharityHelper::useAssets($params, $this -> showEvent);
+            }
+        }
 
         parent::display($tpl);
     }

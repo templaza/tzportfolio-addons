@@ -24,84 +24,58 @@
 defined('_JEXEC') or die('Restricted access');
 
 use Joomla\CMS\HTML\HTMLHelper;
-use Joomla\CMS\Layout\LayoutHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
 
-
-HTMLHelper::_('bootstrap.tooltip');
-$addon_id = $this->state->get('amounts.addon_id');
+$addon_id   = (int) $this -> state -> get('amounts.addon_id');
+$esc        = static function($value){
+    return htmlspecialchars(is_scalar($value) ? (string) $value : '', ENT_QUOTES, 'UTF-8');
+};
 ?>
-<form action="index.php?option=com_tz_portfolio&view=addon_datas&addon_id=<?php echo $addon_id; ?>&addon_view=amount&addon_return=amounts" method="post" name="adminForm" id="adminForm">
-    <?php if(!empty($this -> sidebar)):?>
-    <div id="j-sidebar-container" class="span2">
-        <?php echo $this -> sidebar; ?>
-    </div>
-    <div id="j-main-container" class="span10">
-        <?php else:?>
-        <div id="j-main-container">
-            <?php endif;?>
-
-            <?php if (empty($this->items)){ ?>
-                <div class="alert alert-no-items">
-                    <?php echo Text::_('JGLOBAL_NO_MATCHING_RESULTS'); ?>
-                </div>
-            <?php }else{ ?>
-                <table class="table table-striped" id="articleList">
-                    <thead>
+<form action="<?php echo Route::_('index.php?option=com_tz_portfolio&view=addon_datas&addon_id=' . $addon_id . '&addon_view=amount&addon_return=amounts'); ?>" method="post" name="adminForm" id="adminForm">
+    <div id="j-main-container">
+        <?php if (empty($this -> items)): ?>
+            <div class="alert alert-info">
+                <?php echo Text::_('JGLOBAL_NO_MATCHING_RESULTS'); ?>
+            </div>
+        <?php else: ?>
+            <table class="table table-striped" id="articleList">
+                <thead>
                     <tr>
-                        <th width="20">
-                            <?php echo Text::_( 'Num' ); ?>
-                        </th>
-                        <th width="20">
+                        <td class="w-1 text-center">
                             <?php echo HTMLHelper::_('grid.checkall'); ?>
-                        </th>
-                        <th>
+                        </td>
+                        <th scope="col">
                             <?php echo Text::_('Title'); ?>
                         </th>
-                        <th>
+                        <th scope="col">
                             <?php echo Text::_('Price'); ?>
                         </th>
-                        <th width="1%" nowrap>
-                            <?php echo HTMLHelper::_('searchtools.sort',   'JGRID_HEADING_ID', 'd.id', $listDirn, $listOrder ); ?>
+                        <th scope="col" class="w-5">
+                            <?php echo Text::_('JGRID_HEADING_ID'); ?>
                         </th>
                     </tr>
-                    </thead>
-                    <tfoot>
-                    <tr>
-                        <td colspan="5"></td>
-                    </tr>
-                    </tfoot>
-                    <tbody>
-                    <?php
-                    foreach($this -> items as $i => $item){
-                        ?>
-                        <tr class="row<?php echo $i%2; ?>">
-                            <td align="center">
-                                <?php echo $i + 1; ?>
+                </thead>
+                <tbody>
+                    <?php foreach($this -> items as $i => $item):
+                        $item -> value  = is_object($item -> value) ? $item -> value : new \stdClass(); ?>
+                        <tr class="row<?php echo $i % 2; ?>">
+                            <td class="text-center">
+                                <?php echo HTMLHelper::_('grid.id', $i, (int) $item -> id); ?>
                             </td>
                             <td>
-                                <?php echo HTMLHelper::_('grid.id', $i, $item->id); ?>
+                                <a href="<?php echo Route::_('index.php?option=com_tz_portfolio&view=addon_datas&addon_id=' . $addon_id . '&addon_view=amount&layout=edit&return=amounts&id=' . (int) $item -> id); ?>"><?php echo $esc($item -> value -> title ?? ''); ?></a>
                             </td>
-                            <td>
-                                <a href="<?php echo  Route::_( 'index.php?option=com_tz_portfolio&view=addon_datas&addon_id=20&addon_view=amount&layout=edit&return=amounts&id='
-                                    .$item->id ) ;?>" title="<?php echo  Text::_( 'Title' );
-                                ?>"><?php echo $item->value->title; ?></a>
-                            </td>
-                            <td>
-                                <?php echo $item->value->price; ?>
-                            </td>
-                            <td><?php echo $item->id; ?></td>
+                            <td><?php echo $esc($item -> value -> price ?? ''); ?></td>
+                            <td><?php echo (int) $item -> id; ?></td>
                         </tr>
-                        <?php
-                    }
-                    ?>
-                    </tbody>
-                </table>
-                <?php echo $this->pagination->getListFooter(); ?>
-            <?php } ?>
-            <input type="hidden" name="task" value="" />
-            <input type="hidden" name="boxchecked" value="0" />
-            <?php echo HTMLHelper::_( 'form.token' ); ?>
-        </div>
+                    <?php endforeach; ?>
+                </tbody>
+            </table>
+            <?php echo $this -> pagination -> getListFooter(); ?>
+        <?php endif; ?>
+        <input type="hidden" name="task" value="" />
+        <input type="hidden" name="boxchecked" value="0" />
+        <?php echo HTMLHelper::_('form.token'); ?>
+    </div>
 </form>

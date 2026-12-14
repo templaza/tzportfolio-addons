@@ -1,16 +1,23 @@
 /**
- * Style UI for Flipbook Gallery Uploader
+ * Style UI for the Flipbook Gallery uploader
  */
 var FlipbookGallery = window.FlipbookGallery || {};
 "use strict";
 jQuery.extend(FlipbookGallery, {
 
+    // File names and messages are printed into HTML templates
+    escapeHtml: function (text) {
+        return jQuery('<div>').text(text === undefined || text === null ? '' : String(text)).html();
+    },
+
     //init uploader
     initUploader: function () {
-        jQuery('#flipbook_gallery_files').sortable();
+        if(jQuery.sortable) {
+            jQuery('#flipbook_gallery_files').sortable();
+        }
         jQuery('#flipbook_gallery_files').find('li.media').each(function (i, el) {
             var uploader    =   jQuery(el);
-            uploader.find('.delete_flipbook_image').on('click', function (event) {
+            uploader.find('.delete_gallery_image').on('click', function (event) {
                 event.preventDefault();
                 if (confirm('Are you sure?')) {
                     uploader.remove();
@@ -36,8 +43,8 @@ jQuery.extend(FlipbookGallery, {
 
         var template = jQuery('#flipbook_gallery_debug_template').text();
         template = template.replace('%%date%%', dateString);
-        template = template.replace('%%message%%', message);
-        template = template.replace('%%color%%', color);
+        template = template.replace('%%message%%', FlipbookGallery.escapeHtml(message));
+        template = template.replace('%%color%%', FlipbookGallery.escapeHtml(color));
 
         jQuery('#flipbook_gallery_debug').find('li.empty').fadeOut(); // remove the 'no messages yet'
         jQuery('#flipbook_gallery_debug').prepend(template);
@@ -46,10 +53,10 @@ jQuery.extend(FlipbookGallery, {
     // Creates a new file and add it to our list
     ui_multi_add_file: function (id, file) {
         var uploader = jQuery('#flipbook_gallery_files_template').text();
-        uploader = uploader.replace('%%filename%%', file.name);
+        uploader = uploader.replace('%%filename%%', FlipbookGallery.escapeHtml(file.name));
 
         uploader = jQuery(uploader);
-        uploader.prop('id', 'uploaderFile' + id);
+        uploader.prop('id', 'flipbookGalleryFile' + id);
         uploader.data('file-id', id);
 
         if (typeof FileReader !== 'undefined'){
@@ -67,7 +74,7 @@ jQuery.extend(FlipbookGallery, {
 
     // Changes the status messages on our list
     ui_multi_update_file_status: function (id, status, message) {
-        jQuery('#uploaderFile' + id).find('span').html(message).prop('class', 'status text-' + status);
+        jQuery('#flipbookGalleryFile' + id).find('span').html(message).prop('class', 'status text-' + status);
     },
 
     // Updates a file progress, depending on the parameters it may animate it or change the color.
@@ -75,7 +82,7 @@ jQuery.extend(FlipbookGallery, {
         color = (typeof color === 'undefined' ? false : color);
         active = (typeof active === 'undefined' ? true : active);
 
-        var bar = jQuery('#uploaderFile' + id).find('div.progress-bar');
+        var bar = jQuery('#flipbookGalleryFile' + id).find('div.progress-bar');
 
         bar.width(percent + '%').attr('aria-valuenow', percent);
         bar.toggleClass('progress-bar-striped progress-bar-animated', active);
@@ -93,8 +100,10 @@ jQuery.extend(FlipbookGallery, {
     },
 
     ui_multi_update_file_data: function (id, file) {
-        var uploader    = jQuery('#uploaderFile' + id);
-        jQuery('#flipbook_gallery_files').find("[data-name='"+file.name+"']").remove();
+        var uploader    = jQuery('#flipbookGalleryFile' + id);
+        jQuery('#flipbook_gallery_files').find('li.media').filter(function () {
+            return jQuery(this).attr('data-name') === file.name;
+        }).remove();
         uploader.find('.filename').text(file.name);
         uploader.attr('data-name', file.name);
         uploader.find('.flipbook_gallery_url').attr('value', file.name);
@@ -104,7 +113,7 @@ jQuery.extend(FlipbookGallery, {
         }
 
         jQuery('#flipbook_gallery_files').find('li.empty').fadeOut(); // remove the 'no files yet'
-        uploader.find('.delete_flipbook_image').on('click', function (event) {
+        uploader.find('.delete_gallery_image').on('click', function (event) {
             event.preventDefault();
             if (confirm('Are you sure?')) {
                 uploader.remove();

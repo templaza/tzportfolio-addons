@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form>
+    <!-- Form's field for article's create or edit view -->
+    <fieldset addfieldprefix="\TemPlaza\Component\TZ_Portfolio\Administrator\Field" name="basic">
+        <!-- FIELDS FOR IMAGES -->
+        <field type="text" name="title"
+               label="COM_TZ_PORTFOLIO_LABEL_TITLE"/>
+        <field name="value" type="number" label="TZPORTFOLIO_ADDON_VALUE" min="0" max="100" step="1"/>
+        <field type="list" name="background_color" default=""
+               label="TZPORTFOLIO_ADDON_BACKGROUND_COLOR">
+            <option value="">JDEFAULT</option>
+            <option value="bg-success">PLG_CONTENT_PROGRESS_SUCCESS</option>
+            <option value="bg-info">PLG_CONTENT_PROGRESS_INFO</option>
+            <option value="bg-warning">PLG_CONTENT_PROGRESS_WARNING</option>
+            <option value="bg-danger">PLG_CONTENT_PROGRESS_DANGER</option>
+        </field>
+    </fieldset>
+    <!-- End form's field for article's create or edit view -->
+</form>

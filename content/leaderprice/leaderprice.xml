@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<extension version="3.0" type="tz_portfolio_plus-plugin" group="content" method="upgrade">
+<extension version="4.1" type="tz_portfolio-addon" group="content" method="upgrade">
     <name>plg_content_leaderprice</name>
     <author>Sonny</author>
     <creationDate>February 26th, 2021</creationDate>
@@ -7,37 +7,25 @@
     <license>GNU/GPL v2 or later http://www.gnu.org/licenses/gpl-2.0.html</license>
     <authorEmail>support@templaza.com</authorEmail>
     <authorUrl>www.templaza.com/</authorUrl>
-    <version>1.0.0</version>
+    <version>1.1.0</version>
     <description>PLG_CONTENT_LEADERPRICE_XML_DESCRIPTION</description>
 
+    <tpTargetPlatforms>
+        <tpTargetPlatform name="com_tz_portfolio" version="4.*"/>
+    </tpTargetPlatforms>
+    <namespace path="src/">TemPlaza\Component\TZ_Portfolio\AddOn\Content\Leaderprice</namespace>
     <files>
-        <filename plugin="leaderprice">leaderprice.php</filename>
-        <filename>controller.php</filename>
-        <filename>index.html</filename>
+        <folder addon="leaderprice">services</folder>
         <folder>admin</folder>
         <folder>css</folder>
-        <folder>fonts</folder>
-        <folder>js</folder>
         <folder>language</folder>
-        <folder>models</folder>
-        <folder>modules</folder>
+        <folder>src</folder>
         <folder>tmpl</folder>
-        <folder>views</folder>
+        <filename>index.html</filename>
     </files>
 
     <config>
-        <fields name="params" addfieldpath="administrator/components/com_tz_portfolio_plus/models/fields">
-            <!-- Parameters for back-end -->
-            <fieldset name="basic">
-                <field type="radio" name="getuikit_lib"
-                       default="1" class="switcher btn-group"
-                       label="PLG_CONTENT_LEADERPRICE_GETUIKIT_LIB_LABEL"
-                       description="PLG_CONTENT_LEADERPRICE_GETUIKIT_LIB_LABEL">
-                    <option value="0">JHIDE</option>
-                    <option value="1">JSHOW</option>
-                </field>
-            </fieldset>
-            <!-- End parameters for back-end -->
+        <fields name="params" addfieldprefix="\TemPlaza\Component\TZ_Portfolio\Administrator\Field">
 
             <!-- Parameters for front-end -->
             <fieldset name="front_end"
@@ -47,9 +35,9 @@
                 <field type="spacer" name="spacer_leaderprice_article_hr" hr="true"/>
                 <field type="spacer" name="spacer_leaderprice_article_name"
                        class="alert alert-warning btn-block"
-                       label="COM_TZ_PORTFOLIO_PLUS_ATTRIBS_FIELDSET_LABEL"/>
+                       label="PLG_CONTENT_LEADERPRICE_OPTIONS_LABEL"/>
                 <field type="radio" name="leaderprice_show"
-                       default="1" class="switcher btn-group"
+                       default="1" class="btn-group" layout="joomla.form.field.radio.switcher"
                        label="PLG_CONTENT_LEADERPRICE_SHOW_LABEL"
                        description="PLG_CONTENT_LEADERPRICE_SHOW_LABEL">
                     <option value="0">JHIDE</option>

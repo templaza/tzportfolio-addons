@@ -10,13 +10,13 @@
                    label="PLG_CONTENT_CHARITY_OPTIONS_LABEL"/>
             <field type="list" name="show_cat_donate"
                    label="JGLOBAL_SHOW_DONATE_LABEL">
-                <option value="">COM_TZ_PORTFOLIO_PLUS_OPTION_INHERIT_FROM_CATEGORY</option>
+                <option value="">COM_TZ_PORTFOLIO_OPTION_INHERIT_FROM_CATEGORY</option>
                 <option value="0">JHIDE</option>
                 <option value="1">JSHOW</option>
             </field>
             <field type="list" name="show_cat_events"
                    label="JGLOBAL_SHOW_EVENTS_LABEL">
-                <option value="">COM_TZ_PORTFOLIO_PLUS_OPTION_INHERIT_FROM_CATEGORY</option>
+                <option value="">COM_TZ_PORTFOLIO_OPTION_INHERIT_FROM_CATEGORY</option>
                 <option value="0">JHIDE</option>
                 <option value="1">JSHOW</option>
             </field>
@@ -41,7 +41,7 @@
             </field>
         </fieldset>
         <fieldset name="tz_crt_article"
-                  label="ADDON_CHARITY_ARTICLE" addfieldpath="/components/com_tz_portfolio/addons/content/charity/admin/fields">
+                  label="ADDON_CHARITY_ARTICLE" addfieldprefix="\TemPlaza\Component\TZ_Portfolio\AddOn\Content\Charity\Administrator\Field">
             <field type="list" name="tz_crt_donated_status" label="ADDON_NONPROFIT_ARTICLE_DONATED_STATUS">
                 <option value="">JGLOBAL_USE_GLOBAL</option>
                 <option value="0">NPF_ONGOING</option>

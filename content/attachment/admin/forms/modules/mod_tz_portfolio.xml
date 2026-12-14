@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form>
+    <fields name="params">
+        <fieldset name="content_attachment" label="PLG_CONTENT_ATTACHMENT_TITLE">
+            <field type="radio" name="attachment_show"
+                   default="1" class="btn-group" layout="joomla.form.field.radio.switcher"
+                   label="PLG_CONTENT_ATTACHMENT_SHOW_LABEL">
+                <option value="0">JHIDE</option>
+                <option value="1">JSHOW</option>
+            </field>
+            <field type="radio" name="attachment_show_hit"
+                   default="1" class="btn-group" layout="joomla.form.field.radio.switcher"
+                   showon="attachment_show:1"
+                   label="PLG_CONTENT_ATTACHMENT_SHOW_HIT_LABEL">
+                <option value="0">JHIDE</option>
+                <option value="1">JSHOW</option>
+            </field>
+            <field type="radio" name="attachment_show_icon"
+                   default="1" class="btn-group" layout="joomla.form.field.radio.switcher"
+                   showon="attachment_show:1"
+                   label="PLG_CONTENT_ATTACHMENT_SHOW_ICON_LABEL">
+                <option value="0">JHIDE</option>
+                <option value="1">JSHOW</option>
+            </field>
+        </fieldset>
+    </fields>
+</form>

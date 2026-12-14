@@ -1,0 +1,15 @@
+.pricing-content{
+    margin-bottom: 1.5rem;
+}
+.pricing-content > :first-child{
+    margin-top: 0;
+}
+.pricing-content > :last-child{
+    margin-bottom: 0;
+}
+.pricing-content span[class^="tz-pricing-content-"]{
+    display: block;
+}
+.tz-pricing-content-description{
+    overflow-wrap: anywhere;
+}

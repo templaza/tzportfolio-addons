@@ -35,4 +35,11 @@ class AmountsModel extends AddOnListModel {
         $this -> setState($this -> getName().'.element','amounts');
         parent::populateState($ordering, $direction);
     }
+
+    /**
+     * The data manager calls the model named after the element once the amount is stored: nothing more to do.
+     */
+    public function save($data){
+        return true;
+    }
 }

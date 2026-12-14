@@ -1,31 +1,32 @@
-[data-base-name="button_items"] > div.tz-addon-accordion-container {
-  display: none;
+[data-base-name="button_items"] > .tz-addon-accordion-container{
+    display: none;
 }
-[data-base-name="button_items"] > .btn-toolbar {
-  line-height: 0;
+[data-base-name="button_items"].active > .tz-addon-accordion-container{
+    display: block;
 }
-[data-base-name="button_items"].active > div.tz-addon-accordion-container {
-  display: block;
+[data-base-name="button_items"] > .btn-toolbar{
+    line-height: 0;
 }
-[data-base-name="button_items"].active > .tz-addon-accordion-title:after {
-  content: "\2212";
+.tz-addon-accordion-title{
+    display: block;
+    margin: 0;
+    padding: 15px 0 8px;
 }
-.tz-addon-accordion-title {
-  display: block;
-  padding: 15px 0 8px;
+.tz-addon-accordion-title button{
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-weight: 600;
+    text-align: inherit;
 }
-.tz-addon-accordion-title a {
-  color: inherit;
-  text-decoration: none;
+.tz-addon-accordion-title button::after{
+    content: "\002B";
+    margin-inline-start: 5px;
+    color: #777;
+    font-weight: bold;
 }
-.tz-addon-accordion-title a:hover,
-.tz-addon-accordion-title a:focus {
-  color: inherit;
+[data-base-name="button_items"].active > .tz-addon-accordion-title button::after{
+    content: "\2212";
 }
-.tz-addon-accordion-title:after {
-  content: '\002B';
-  color: #777;
-  font-weight: bold;
-  margin-left: 5px;
-}
-/*# sourceMappingURL=style.css.map */

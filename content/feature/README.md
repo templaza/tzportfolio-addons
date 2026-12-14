@@ -5,6 +5,6 @@ Add-on allows create customizable feature box in flexible ways
 - Responsive Grid Column
 - Flexible display content in left, right, top, bottom
 # How to Install
-1. Go to Administrator >> Components >> TZ Portfolio Plus >> Addons
+1. Go to Administrator >> Components >> TZ Portfolio >> Add-ons
 2. Click Install / Update on the top bar
-3. Find Form Builder >> Click "Install Now"
+3. Find Feature Box >> Click "Install Now"

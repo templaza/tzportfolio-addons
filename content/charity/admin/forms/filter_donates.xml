@@ -16,8 +16,8 @@
 	<fields name="list">
 		<field type="list" name="fullordering"
 			   default="id DESC" onchange="this.form.submit();"
-			   label="COM_TZ_PORTFOLIO_PLUS_LIST_FULL_ORDERING"
-			   description="COM_TZ_PORTFOLIO_PLUS_LIST_FULL_ORDERING_DESC">
+			   label="COM_TZ_PORTFOLIO_LIST_FULL_ORDERING"
+			   description="COM_TZ_PORTFOLIO_LIST_FULL_ORDERING_DESC">
 			<option value="">JGLOBAL_SORT_BY</option>
 			<option value="ordering ASC">JGRID_HEADING_ORDERING_ASC</option>
 			<option value="ordering DESC">JGRID_HEADING_ORDERING_DESC</option>

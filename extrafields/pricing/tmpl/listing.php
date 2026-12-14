@@ -1,51 +1,33 @@
 <?php
 /*------------------------------------------------------------------------
 
-# Pricing Add-on
+# TZ Portfolio Extension
 
 # ------------------------------------------------------------------------
 
-# author    TuanNATemPlaza
+# Author:    DuongTVTemPlaza
 
-# copyright Copyright (C) 2015 templaza.com. All Rights Reserved.
+# Copyright: Copyright (C) 2011-2024 TZ Portfolio.com. All Rights Reserved.
 
-# @license - http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL
+# @License - http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL
 
-# Websites: http://www.templaza.com
+# Website: http://www.tzportfolio.com
 
-# Technical Support:  Forum - http://templaza.com/Forum
+# Technical Support:  Forum - https://www.tzportfolio.com/help/forum.html
+
+# Family website: http://www.templaza.com
+
+# Family Support: Forum - https://www.templaza.com/Forums.html
 
 -------------------------------------------------------------------------*/
 
-defined('_JEXEC') or die('Restricted access');
+// No direct access
+defined('_JEXEC') or die;
 
-$addon_params = $this->params;
-$thousands_separator = '';
-if ($addon_params->get('thousands_separator', '0') == '0') {
-    $thousands_separator = '';
-} elseif ($addon_params->get('thousands_separator', '0') == 'space') {
-    $thousands_separator = ' ';
-} elseif ($addon_params->get('thousands_separator', '0') == 'dot') {
-    $thousands_separator = '.';
-} elseif ($addon_params->get('thousands_separator', '0') == 'comma') {
-    $thousands_separator = ',';
+$price  = $this -> format($value ?? null);
+
+if($price === ''){
+    return;
 }
-
-$decimal_point  = '';
-if ($addon_params->get('decimal_point', '0') == 'dot') {
-    $decimal_point = '.';
-} elseif ($addon_params->get('decimal_point', '0') == 'comma') {
-    $decimal_point = ',';
-}
-
-
 ?>
-<div <?php echo $this->getAttribute(null, null, "listing") ?>>
-    <?php
-    $tzvalue = number_format($value, $addon_params -> get('decimal_digit', 2), $decimal_point, $thousands_separator);
-    if ($addon_params->get('symbol_placement', 'before') == 'before') {
-        echo $addon_params->get('symbol_text') . $tzvalue;
-    } else {
-        echo $tzvalue . $addon_params->get('symbol_text');
-    } ?>
-</div>
+<div <?php echo $this -> getAttribute(null, null, 'listing'); ?>><?php echo htmlspecialchars($price, ENT_QUOTES, 'UTF-8'); ?></div>

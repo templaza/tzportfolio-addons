@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form>
+    <fields name="attribs">
+        <fieldset name="article_category_listing">
+            <field type="spacer" name="spacer_cat_colors_hr" hr="true"/>
+            <field type="spacer" name="spacer_cat_colors_name"
+                   class="alert alert-warning btn-block"
+                   label="PLG_CONTENT_COLORS_OPTIONS_LABEL"/>
+            <field type="list" name="show_cat_colors"
+                   label="PLG_CONTENT_COLORS_SHOW_COLORS_LABEL"
+                   description="PLG_CONTENT_COLORS_SHOW_COLORS_DESC">
+                <option value="">JGLOBAL_USE_GLOBAL</option>
+                <option value="0">JHIDE</option>
+                <option value="1">JSHOW</option>
+            </field>
+            <field type="list" name="show_cat_aco"
+                   label="PLG_CONTENT_COLORS_SHOW_ACO_LABEL"
+                   description="PLG_CONTENT_COLORS_SHOW_ACO_DESC">
+                <option value="">JGLOBAL_USE_GLOBAL</option>
+                <option value="0">JHIDE</option>
+                <option value="1">JSHOW</option>
+            </field>
+        </fieldset>
+        <fieldset name="article">
+            <field type="spacer" name="spacer_colors_hr" hr="true"/>
+            <field type="spacer" name="spacer_colors_name"
+                   class="alert alert-warning btn-block"
+                   label="PLG_CONTENT_COLORS_OPTIONS_LABEL"/>
+            <field type="list" name="show_colors"
+                   label="PLG_CONTENT_COLORS_SHOW_COLORS_LABEL"
+                   description="PLG_CONTENT_COLORS_SHOW_COLORS_DESC">
+                <option value="">JGLOBAL_USE_GLOBAL</option>
+                <option value="0">JHIDE</option>
+                <option value="1">JSHOW</option>
+            </field>
+            <field type="list" name="show_aco"
+                   label="PLG_CONTENT_COLORS_SHOW_ACO_LABEL"
+                   description="PLG_CONTENT_COLORS_SHOW_ACO_DESC">
+                <option value="">JGLOBAL_USE_GLOBAL</option>
+                <option value="0">JHIDE</option>
+                <option value="1">JSHOW</option>
+            </field>
+        </fieldset>
+    </fields>
+</form>

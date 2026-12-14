@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<extension version="3.0" type="tz_portfolio_plus-plugin" group="content" method="upgrade">
+<extension version="4.1" type="tz_portfolio-addon" group="content" method="upgrade">
     <name>plg_content_pricing_content</name>
     <author>Sonny</author>
     <creationDate>February 2023</creationDate>
@@ -7,28 +7,25 @@
     <license>GNU/GPL v2 or later http://www.gnu.org/licenses/gpl-2.0.html</license>
     <authorEmail>support@templaza.com</authorEmail>
     <authorUrl>www.templaza.com/</authorUrl>
-    <version>1.0.0</version>
+    <version>1.1.0</version>
     <description>PLG_CONTENT_PRICING_CONTENT_XML_DESCRIPTION</description>
 
+    <tpTargetPlatforms>
+        <tpTargetPlatform name="com_tz_portfolio" version="4.*"/>
+    </tpTargetPlatforms>
+    <namespace path="src/">TemPlaza\Component\TZ_Portfolio\AddOn\Content\Pricing_content</namespace>
     <files>
-        <filename plugin="pricing_content">pricing_content.php</filename>
-        <filename>controller.php</filename>
-        <filename>index.html</filename>
+        <folder addon="pricing_content">services</folder>
         <folder>admin</folder>
-        <folder>fonts</folder>
+        <folder>css</folder>
         <folder>language</folder>
-        <folder>models</folder>
-        <folder>modules</folder>
+        <folder>src</folder>
         <folder>tmpl</folder>
-        <folder>views</folder>
+        <filename>index.html</filename>
     </files>
 
     <config>
-        <fields name="params" addfieldpath="administrator/components/com_tz_portfolio_plus/models/fields">
-            <!-- Parameters for back-end -->
-            <fieldset name="basic">
-            </fieldset>
-            <!-- End parameters for back-end -->
+        <fields name="params" addfieldprefix="\TemPlaza\Component\TZ_Portfolio\Administrator\Field">
 
             <!-- Parameters for front-end -->
             <fieldset name="front_end"
@@ -38,9 +35,9 @@
                 <field type="spacer" name="spacer_pricing_content_article_hr" hr="true"/>
                 <field type="spacer" name="spacer_pricing_content_article_name"
                        class="alert alert-warning btn-block"
-                       label="COM_TZ_PORTFOLIO_PLUS_ATTRIBS_FIELDSET_LABEL"/>
+                       label="PLG_CONTENT_PRICING_CONTENT_OPTIONS_LABEL"/>
                 <field type="radio" name="pricing_content_show"
-                       default="1" class="switcher btn-group"
+                       default="1" class="btn-group" layout="joomla.form.field.radio.switcher"
                        label="PLG_CONTENT_PRICING_CONTENT_SHOW_LABEL"
                        description="PLG_CONTENT_PRICING_CONTENT_SHOW_LABEL">
                     <option value="0">JHIDE</option>

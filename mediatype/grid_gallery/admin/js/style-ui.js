@@ -1,16 +1,23 @@
 /**
- * Style UI for Grid Gallery Uploader
+ * Style UI for the Grid Gallery uploader
  */
 var GridGallery = window.GridGallery || {};
 "use strict";
 jQuery.extend(GridGallery, {
 
+    // File names and messages are printed into HTML templates
+    escapeHtml: function (text) {
+        return jQuery('<div>').text(text === undefined || text === null ? '' : String(text)).html();
+    },
+
     //init uploader
     initUploader: function () {
-        jQuery('#grid_gallery_files').sortable();
+        if(jQuery.sortable) {
+            jQuery('#grid_gallery_files').sortable();
+        }
         jQuery('#grid_gallery_files').find('li.media').each(function (i, el) {
             var uploader    =   jQuery(el);
-            uploader.find('.delete_grid_image').on('click', function (event) {
+            uploader.find('.delete_gallery_image').on('click', function (event) {
                 event.preventDefault();
                 if (confirm('Are you sure?')) {
                     uploader.remove();
@@ -36,8 +43,8 @@ jQuery.extend(GridGallery, {
 
         var template = jQuery('#grid_gallery_debug_template').text();
         template = template.replace('%%date%%', dateString);
-        template = template.replace('%%message%%', message);
-        template = template.replace('%%color%%', color);
+        template = template.replace('%%message%%', GridGallery.escapeHtml(message));
+        template = template.replace('%%color%%', GridGallery.escapeHtml(color));
 
         jQuery('#grid_gallery_debug').find('li.empty').fadeOut(); // remove the 'no messages yet'
         jQuery('#grid_gallery_debug').prepend(template);
@@ -46,10 +53,10 @@ jQuery.extend(GridGallery, {
     // Creates a new file and add it to our list
     ui_multi_add_file: function (id, file) {
         var uploader = jQuery('#grid_gallery_files_template').text();
-        uploader = uploader.replace('%%filename%%', file.name);
+        uploader = uploader.replace('%%filename%%', GridGallery.escapeHtml(file.name));
 
         uploader = jQuery(uploader);
-        uploader.prop('id', 'uploaderFile' + id);
+        uploader.prop('id', 'gridGalleryFile' + id);
         uploader.data('file-id', id);
 
         if (typeof FileReader !== 'undefined'){
@@ -67,7 +74,7 @@ jQuery.extend(GridGallery, {
 
     // Changes the status messages on our list
     ui_multi_update_file_status: function (id, status, message) {
-        jQuery('#uploaderFile' + id).find('span').html(message).prop('class', 'status text-' + status);
+        jQuery('#gridGalleryFile' + id).find('span').html(message).prop('class', 'status text-' + status);
     },
 
     // Updates a file progress, depending on the parameters it may animate it or change the color.
@@ -75,7 +82,7 @@ jQuery.extend(GridGallery, {
         color = (typeof color === 'undefined' ? false : color);
         active = (typeof active === 'undefined' ? true : active);
 
-        var bar = jQuery('#uploaderFile' + id).find('div.progress-bar');
+        var bar = jQuery('#gridGalleryFile' + id).find('div.progress-bar');
 
         bar.width(percent + '%').attr('aria-valuenow', percent);
         bar.toggleClass('progress-bar-striped progress-bar-animated', active);
@@ -93,8 +100,10 @@ jQuery.extend(GridGallery, {
     },
 
     ui_multi_update_file_data: function (id, file) {
-        var uploader    = jQuery('#uploaderFile' + id);
-        jQuery('#grid_gallery_files').find("[data-name='"+file.name+"']").remove();
+        var uploader    = jQuery('#gridGalleryFile' + id);
+        jQuery('#grid_gallery_files').find('li.media').filter(function () {
+            return jQuery(this).attr('data-name') === file.name;
+        }).remove();
         uploader.find('.filename').text(file.name);
         uploader.attr('data-name', file.name);
         uploader.find('.grid_gallery_url').attr('value', file.name);
@@ -104,7 +113,7 @@ jQuery.extend(GridGallery, {
         }
 
         jQuery('#grid_gallery_files').find('li.empty').fadeOut(); // remove the 'no files yet'
-        uploader.find('.delete_grid_image').on('click', function (event) {
+        uploader.find('.delete_gallery_image').on('click', function (event) {
             event.preventDefault();
             if (confirm('Are you sure?')) {
                 uploader.remove();

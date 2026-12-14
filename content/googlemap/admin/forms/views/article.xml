@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form>
+    <!-- Parameters for article's create or edit view -->
+    <fields name="attribs">
+        <fieldset name="tz_google_article" label="PLG_CONTENT_GOOGLEMAP_TITLE">
+            <field name="address_title" type="text" filter="string" label="PLG_CONTENT_GOOGLEMAP_ADDRESS_LABEL"
+                   description="PLG_CONTENT_GOOGLEMAP_ADDRESS_DESC"/>
+            <field name="mapcenter" type="text" filter="string" label="PLG_CONTENT_GOOGLEMAP_CENTER_LABEL"
+                   description="PLG_CONTENT_GOOGLEMAP_CENTER_DESC"/>
+            <field name="zoom_map" type="number" min="0" max="21" step="1" label="PLG_CONTENT_GOOGLEMAP_ZOOM_LABEL" hint="10"/>
+            <field name="height_map" type="text" filter="string" label="PLG_CONTENT_GOOGLEMAP_HEIGHT_LABEL"
+                   description="PLG_CONTENT_GOOGLEMAP_HEIGHT_DESC" hint="450px"/>
+            <field name="color" type="color" label="PLG_CONTENT_GOOGLEMAP_COLOR_LABEL"
+                   description="PLG_CONTENT_GOOGLEMAP_COLOR_DESC"/>
+            <field name="scroll_wheel" type="list" default="" label="PLG_CONTENT_GOOGLEMAP_SCROLL_WHEEL_LABEL"
+                   description="PLG_CONTENT_GOOGLEMAP_SCROLL_WHEEL_DESC">
+                <option value="">JGLOBAL_USE_GLOBAL</option>
+                <option value="0">JNO</option>
+                <option value="1">JYES</option>
+            </field>
+            <field name="draggable" type="list" default="" label="PLG_CONTENT_GOOGLEMAP_DRAGGABLE_LABEL"
+                   description="PLG_CONTENT_GOOGLEMAP_DRAGGABLE_DESC">
+                <option value="">JGLOBAL_USE_GLOBAL</option>
+                <option value="0">JNO</option>
+                <option value="1">JYES</option>
+            </field>
+            <field name="icon_map" type="media" label="PLG_CONTENT_GOOGLEMAP_ICON_LABEL"
+                   description="PLG_CONTENT_GOOGLEMAP_ICON_DESC"/>
+        </fieldset>
+    </fields>
+    <!-- End parameters for article's create or edit view -->
+</form>
