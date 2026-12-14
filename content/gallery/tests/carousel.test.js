@@ -1,387 +1,245 @@
-const assert = require('node:assert/strict');
-const fs = require('node:fs');
-const path = require('node:path');
+'use strict';
+
 const test = require('node:test');
-const vm = require('node:vm');
+const assert = require('node:assert/strict');
+const carousel = require('../js/carousel.js');
 
-const source = fs.readFileSync(path.join(__dirname, '../js/carousel.js'), 'utf8');
-
-function createFixture(withResizeObserver = false) {
-    let now = 0;
-    let nextTimer = 0;
+/** Just enough DOM for the carousel: a track of equal slides in a scrolling box. */
+function fixture(options = {}) {
+    const {slides = 6, visible = 3, slideWidth = 100, gap = 0, autoplay = true, nav = true, dots = true,
+        reducedMotion = false, rtl = false, resizeObserver = true} = options;
     const timers = new Map();
-    const documentListeners = new Map();
-    const windowListeners = new Map();
-
-    class Element {
-        constructor(type, parent = null, direction = null) {
-            this.type = type;
-            this.parent = parent;
-            this.direction = direction;
-            this.isConnected = true;
-            this.hovered = false;
-            this.focusWithin = false;
-            this.focused = false;
-            this.children = [];
-            this.attributes = new Map();
-            this.style = {};
-            this.width = 0;
-            this.textDirection = 'ltr';
-        }
-
-        matches(selector) {
-            if (selector === '.gallery-listing') return this.type === 'slide';
-            if (selector === ':hover') return this.hovered;
-            if (selector === ':focus-within') return this.focusWithin;
-            if (selector === ':focus') return this.focused;
-            return false;
-        }
-
-        closest(selector) {
-            let element = this;
-            while (element) {
-                if (selector === 'a[uk-slider-item]' && element.type === 'link') return element;
-                if (selector === '.tz_portfolio_gallery.carousel-container[uk-slider]' && element.type === 'carousel') return element;
-                element = element.parent;
-            }
-            return null;
-        }
-
-        getAttribute(name) {
-            return name === 'uk-slider-item' ? this.direction : this.attributes.get(name) ?? null;
-        }
-
-        setAttribute(name, value) {
-            this.attributes.set(name, value);
-        }
-
-        removeAttribute(name) {
-            this.attributes.delete(name);
-        }
-
-        appendChild(child) {
-            child.parent = this;
-            this.children.push(child);
-            return child;
-        }
-
-        remove() {
-            if (this.parent) {
-                this.parent.children = this.parent.children.filter(child => child !== this);
-                this.parent = null;
-            }
-        }
-
-        cloneNode(deep) {
-            const clone = new Element(this.type);
-            clone.attributes = new Map(this.attributes);
-            if (deep) this.children.forEach(child => clone.appendChild(child.cloneNode(true)));
-            return clone;
-        }
-
-        querySelector(selector) {
-            return selector === '.gallery-inner' ? this.children.find(child => child.type === 'inner') : null;
-        }
-
-        querySelectorAll(selector) {
-            return this.children.flatMap(child => [
-                ...(selector === '[id]' && child.attributes.has('id') ? [child] : []),
-                ...child.querySelectorAll(selector),
-            ]);
-        }
-
-        getBoundingClientRect() {
-            return {width: this.width};
-        }
-    }
-
-    const carousel = new Element('carousel');
-    const list = carousel.appendChild(new Element('list'));
-    list.width = 900;
-    const slides = Array.from({length: 4}, () => {
-        const slide = list.appendChild(new Element('slide'));
-        slide.width = 192;
-        const inner = slide.appendChild(new Element('inner'));
-        inner.setAttribute('id', 'original');
-        return slide;
-    });
-    const slide = slides[0];
-    const calls = [];
-    const slider = {
-        $el: carousel,
-        list,
-        slides,
-        length: slides.length,
-        center: false,
-        autoplay: true,
-        autoplayInterval: 3000,
-        finite: true,
-        maxIndex: 3,
-        index: 3,
-        stack: [],
-        pauseOnHover: true,
-        draggable: true,
-        show(index) {
-            calls.push(index);
-            this.index = index;
-        },
+    let timerId = 0;
+    const listeners = (target) => {
+        target.listeners = {};
+        target.addEventListener = (type, fn) => { (target.listeners[type] = target.listeners[type] || []).push(fn); };
+        target.removeEventListener = (type, fn) => {
+            target.listeners[type] = (target.listeners[type] || []).filter((item) => item !== fn);
+        };
+        target.emit = (type, event = {}) => (target.listeners[type] || []).slice().forEach((fn) => fn(event));
+        return target;
     };
-    const document = {
+    const classList = () => {
+        const names = new Set();
+        return {
+            toggle: (name, on) => (on ? names.add(name) : names.delete(name)),
+            contains: (name) => names.has(name)
+        };
+    };
+    const element = (extra = {}) => listeners(Object.assign({
+        attributes: {},
         hidden: false,
-        readyState: 'loading',
-        addEventListener(name, callback) {
-            documentListeners.set(name, callback);
-        },
-        querySelectorAll() {
-            return carousel.isConnected ? [carousel] : [];
-        },
-        createElement(type) {
-            return new Element(type);
-        },
-    };
-    const window = {
-        UIkit: {getComponent: () => slider},
-        addEventListener(name, callback) {
-            windowListeners.set(name, callback);
-        },
-    };
-    let resizeObserver;
-    if (withResizeObserver) {
-        window.ResizeObserver = class {
-            constructor(callback) {
-                this.callback = callback;
-                this.targets = new Set();
-                resizeObserver = this;
-            }
-            observe(target) { this.targets.add(target); }
-            unobserve(target) { this.targets.delete(target); }
-            emit(...targets) { this.callback(targets.map(target => ({target}))); }
-        };
-    }
+        classList: classList(),
+        children: [],
+        getAttribute(name) { return name in this.attributes ? this.attributes[name] : null; },
+        setAttribute(name, value) { this.attributes[name] = String(value); },
+        removeAttribute(name) { delete this.attributes[name]; },
+        appendChild(child) { this.children.push(child); child.parent = this; return child; },
+        removeChild(child) { this.children.splice(this.children.indexOf(child), 1); },
+        get firstChild() { return this.children[0] || null; }
+    }, extra));
 
-    function setTimer(callback, delay) {
-        const id = ++nextTimer;
-        timers.set(id, {callback, at: now + delay});
-        return id;
-    }
-
-    function advance(ms) {
-        const end = now + ms;
-        while (true) {
-            const next = [...timers.entries()]
-                .filter(([, timer]) => timer.at <= end)
-                .sort((left, right) => left[1].at - right[1].at)[0];
-            if (!next) break;
-            timers.delete(next[0]);
-            now = next[1].at;
-            next[1].callback();
-        }
-        now = end;
-    }
-
-    vm.runInNewContext(source, {
-        document,
-        window,
-        Element,
-        setTimeout: setTimer,
-        clearTimeout: id => timers.delete(id),
-        requestAnimationFrame: callback => callback(),
-        getComputedStyle: element => ({direction: element.textDirection}),
+    const doc = listeners({hidden: false, createElement: () => element()});
+    const state = {visible, slideWidth};
+    const direction = rtl ? -1 : 1;
+    const track = element({
+        scrollLeft: 0,
+        scrolls: [],
+        scrollTo(target) { this.scrolls.push(target); this.scrollLeft = target.left; }
     });
-
-    function shown(target = slide) {
-        documentListeners.get('itemshown')({target});
+    // Defined here: Object.assign in element() would copy a getter's value once
+    Object.defineProperty(track, 'clientWidth', {get: () => state.visible * state.slideWidth + (state.visible - 1) * gap});
+    for (let i = 0; i < slides; i++) {
+        track.children.push({
+            get offsetLeft() { return direction * i * (state.slideWidth + gap) + (rtl ? 1000 : 0); },
+            getBoundingClientRect: () => ({width: state.slideWidth})
+        });
     }
-
-    function navigate(direction, type = 'click', key) {
-        const event = {
-            type,
-            key,
-            target: new Element('link', carousel, direction),
-            prevented: false,
-            stopped: false,
-            preventDefault() { this.prevented = true; },
-            stopPropagation() { this.stopped = true; },
+    const previous = nav ? element() : null;
+    const next = nav ? element() : null;
+    const dotList = dots ? element({attributes: {'data-label': 'Go to slide'}}) : null;
+    const root = element({
+        ownerDocument: doc,
+        isConnected: true,
+        attributes: {'data-autoplay': autoplay ? 'true' : 'false', 'data-interval': '3000'},
+        querySelector(selector) {
+            return {
+                '.tz-gallery-track': track,
+                '[data-tz-gallery-prev]': previous,
+                '[data-tz-gallery-next]': next,
+                '[data-tz-gallery-dots]': dotList
+            }[selector] || null;
+        }
+    });
+    const observers = [];
+    const win = listeners({
+        getComputedStyle: () => ({paddingLeft: '0px', paddingRight: '0px', columnGap: gap + 'px', direction: rtl ? 'rtl' : 'ltr'}),
+        matchMedia: () => ({matches: reducedMotion}),
+        setInterval(fn, delay) { timers.set(++timerId, {fn, delay}); return timerId; },
+        clearInterval(id) { timers.delete(id); },
+        requestAnimationFrame(fn) { fn(); return 1; }
+    });
+    if (resizeObserver) {
+        win.ResizeObserver = class {
+            constructor(callback) { this.callback = callback; this.connected = true; observers.push(this); }
+            observe() {}
+            disconnect() { this.connected = false; }
         };
-        documentListeners.get(type)(event);
-        return event;
     }
+    const tick = () => Array.from(timers.values()).forEach((timer) => timer.fn());
+    const instance = carousel.create(root, win);
 
-    return {advance, calls, carousel, document, navigate, resizeObserver, shown, slider, timers, window, windowListeners};
+    return {instance, root, track, previous, next, dotList, doc, win, timers, tick, state, observers};
 }
 
-test('rewinds finite autoplay after the configured interval', () => {
-    const fixture = createFixture();
-    fixture.shown();
-    fixture.advance(2999);
-    assert.deepEqual(fixture.calls, []);
-    fixture.advance(1);
-    assert.deepEqual(fixture.calls, [0]);
+test('counts the slides that fit and the stops they leave', () => {
+    assert.equal(carousel.perView(300, 100, 0), 3);
+    assert.equal(carousel.perView(332, 100, 16), 3);
+    assert.equal(carousel.perView(0, 100, 0), 1);
+    assert.equal(carousel.perView(300, 0, 0), 1);
+    assert.equal(carousel.stopCount(6, 3), 4);
+    assert.equal(carousel.stopCount(2, 3), 1);
+    assert.equal(carousel.step(3, 4, 1), 0);
+    assert.equal(carousel.step(0, 4, -1), 3);
+    assert.equal(carousel.step(0, 1, 1), 0);
 });
 
-test('does not schedule rewinds for non-finite, disabled or stationary sliders', () => {
-    for (const change of [
-        slider => { slider.finite = false; },
-        slider => { slider.autoplay = false; },
-        slider => { slider.maxIndex = 0; },
-        slider => { slider.index = 2; },
-    ]) {
-        const fixture = createFixture();
-        change(fixture.slider);
-        fixture.shown();
-        fixture.advance(5000);
-        assert.deepEqual(fixture.calls, []);
-        assert.equal(fixture.timers.size, 0);
-    }
+test('builds one labelled dot per stop and marks the current one', () => {
+    const f = fixture();
+    assert.equal(f.dotList.children.length, 4);
+    assert.equal(f.dotList.children[1].getAttribute('aria-label'), 'Go to slide 2');
+    assert.equal(f.dotList.children[0].getAttribute('aria-current'), 'true');
+    f.instance.goTo(2);
+    assert.equal(f.dotList.children[2].classList.contains('active'), true);
+    assert.equal(f.dotList.children[0].getAttribute('aria-current'), null);
 });
 
-test('waits while hidden, hovered, focused or transitioning', () => {
-    for (const [pause, resume] of [
-        [fixture => { fixture.document.hidden = true; }, fixture => { fixture.document.hidden = false; }],
-        [fixture => { fixture.carousel.hovered = true; }, fixture => { fixture.carousel.hovered = false; }],
-        [fixture => { fixture.carousel.focusWithin = true; }, fixture => { fixture.carousel.focusWithin = false; }],
-        [fixture => { fixture.slider.stack.push('next'); }, fixture => { fixture.slider.stack.pop(); }],
-    ]) {
-        const fixture = createFixture();
-        pause(fixture);
-        fixture.shown();
-        fixture.advance(3500);
-        assert.deepEqual(fixture.calls, []);
-        resume(fixture);
-        fixture.advance(250);
-        assert.deepEqual(fixture.calls, [0]);
-    }
+test('arrows move one slide and wrap round at either end', () => {
+    const f = fixture();
+    f.next.emit('click');
+    assert.deepEqual(f.track.scrolls.pop(), {left: 100, behavior: 'smooth'});
+    f.instance.goTo(3);
+    f.next.emit('click');
+    assert.equal(f.track.scrollLeft, 0);
+    f.previous.emit('click');
+    assert.equal(f.track.scrollLeft, 300);
 });
 
-test('clears or restarts pending rewinds when the slider changes', () => {
-    const fixture = createFixture();
-    fixture.shown();
-    fixture.advance(1000);
-    fixture.slider.index = 2;
-    fixture.shown();
-    fixture.advance(3000);
-    assert.deepEqual(fixture.calls, []);
-
-    fixture.slider.index = 3;
-    fixture.shown();
-    fixture.advance(1000);
-    fixture.shown();
-    fixture.advance(2000);
-    assert.deepEqual(fixture.calls, []);
-    fixture.advance(1000);
-    assert.deepEqual(fixture.calls, [0]);
+test('dots jump to their stop', () => {
+    const f = fixture();
+    f.dotList.emit('click', {target: {closest: () => f.dotList.children[3]}});
+    assert.equal(f.track.scrollLeft, 300);
+    assert.equal(f.instance.state.index, 3);
 });
 
-test('drops the pending rewind when its carousel is removed', () => {
-    const fixture = createFixture();
-    fixture.shown();
-    fixture.carousel.isConnected = false;
-    fixture.advance(3000);
-    assert.deepEqual(fixture.calls, []);
-    assert.equal(fixture.timers.size, 0);
+test('follows the position when the visitor swipes the track', () => {
+    const f = fixture();
+    f.track.scrollLeft = 190;
+    f.track.emit('scroll');
+    assert.equal(f.instance.state.index, 2);
+    assert.equal(f.dotList.children[2].classList.contains('active'), true);
 });
 
-test('drops the pending rewind when all slides fit after resizing', () => {
-    const fixture = createFixture();
-    fixture.shown();
-    fixture.slider.maxIndex = 0;
-    fixture.slider.index = 0;
-    fixture.advance(3000);
-    assert.deepEqual(fixture.calls, []);
-    assert.equal(fixture.timers.size, 0);
+test('arrow keys follow the reading direction', () => {
+    let prevented = 0;
+    const key = (name) => ({key: name, preventDefault: () => prevented++});
+    const ltr = fixture();
+    ltr.track.emit('keydown', key('ArrowRight'));
+    assert.equal(ltr.track.scrollLeft, 100);
+    ltr.track.emit('keydown', key('Tab'));
+    assert.equal(prevented, 1);
+
+    const rtl = fixture({rtl: true});
+    rtl.track.emit('keydown', key('ArrowLeft'));
+    assert.equal(rtl.track.scrollLeft, -100);
+    rtl.track.emit('keydown', key('ArrowRight'));
+    assert.equal(rtl.track.scrollLeft, 0);
 });
 
-test('fills finite centered edges with inert copies without adding slider items', () => {
-    const fixture = createFixture();
-    fixture.slider.center = true;
-    fixture.shown();
-
-    const first = fixture.slider.slides[0];
-    const last = fixture.slider.slides[3];
-    const firstCopies = first.children.filter(child => child.className === 'tz-gallery-edge-clone');
-    const lastCopies = last.children.filter(child => child.className === 'tz-gallery-edge-clone');
-    assert.deepEqual(firstCopies.map(copy => copy.style.left), ['-100%', '-200%']);
-    assert.deepEqual(lastCopies.map(copy => copy.style.left), ['100%', '200%']);
-    for (const copy of [...firstCopies, ...lastCopies]) {
-        assert.equal(copy.getAttribute('aria-hidden'), 'true');
-        assert.equal(copy.getAttribute('inert'), '');
-        assert.equal(copy.querySelectorAll('[id]').length, 0);
-    }
-    assert.equal(fixture.slider.slides.length, 4);
-    assert.equal(fixture.slider.list.children.length, 4);
-
-    fixture.shown();
-    assert.equal(first.children[1], firstCopies[0]);
-    fixture.slider.finite = false;
-    fixture.shown();
-    assert.equal(first.children.length, 1);
-    assert.equal(last.children.length, 1);
+test('autoplay advances on the interval and wraps', () => {
+    const f = fixture();
+    assert.equal(f.timers.size, 1);
+    assert.equal(Array.from(f.timers.values())[0].delay, 3000);
+    f.tick(); f.tick(); f.tick();
+    assert.equal(f.track.scrollLeft, 300);
+    f.tick();
+    assert.equal(f.track.scrollLeft, 0);
 });
 
-test('positions centered edge copies in the correct direction for RTL', () => {
-    const fixture = createFixture();
-    fixture.slider.center = true;
-    fixture.slider.list.textDirection = 'rtl';
-    fixture.shown();
-    const firstCopies = fixture.slider.slides[0].children.filter(child => child.className === 'tz-gallery-edge-clone');
-    const lastCopies = fixture.slider.slides[3].children.filter(child => child.className === 'tz-gallery-edge-clone');
-    assert.deepEqual(firstCopies.map(copy => copy.style.left), ['100%', '200%']);
-    assert.deepEqual(lastCopies.map(copy => copy.style.left), ['-100%', '-200%']);
+test('autoplay waits while hovered, focused or in a hidden tab', () => {
+    const f = fixture();
+    f.root.emit('mouseenter');
+    assert.equal(f.timers.size, 0);
+    f.root.emit('mouseleave');
+    assert.equal(f.timers.size, 1);
+    f.root.emit('focusin');
+    assert.equal(f.timers.size, 0);
+    f.root.emit('focusout');
+    assert.equal(f.timers.size, 1);
+    f.root.emit('focusin', {target: {matches: () => false}});
+    assert.equal(f.timers.size, 1, 'a mouse click on an arrow keeps autoplay running');
+    f.root.emit('focusin', {target: {matches: () => true}});
+    assert.equal(f.timers.size, 0);
+    f.root.emit('focusout');
+    f.doc.hidden = true;
+    f.doc.emit('visibilitychange');
+    assert.equal(f.timers.size, 0);
+    f.doc.hidden = false;
+    f.doc.emit('visibilitychange');
+    assert.equal(f.timers.size, 1);
 });
 
-test('updates copies after a container resize and cleans up removed sliders', () => {
-    const fixture = createFixture(true);
-    fixture.slider.center = true;
-    fixture.shown();
-    assert.equal(fixture.resizeObserver.targets.has(fixture.slider.list), true);
-    assert.equal(fixture.resizeObserver.targets.has(fixture.slider.slides[0]), true);
-
-    fixture.slider.finite = false;
-    fixture.resizeObserver.emit(fixture.slider.list);
-    fixture.advance(100);
-    assert.equal(fixture.slider.slides[0].children.length, 1);
-
-    fixture.slider.finite = true;
-    fixture.shown();
-    fixture.carousel.isConnected = false;
-    fixture.slider.list.isConnected = false;
-    fixture.slider.slides[0].isConnected = false;
-    fixture.resizeObserver.emit(fixture.slider.list, fixture.slider.slides[0]);
-    fixture.advance(5000);
-    assert.equal(fixture.resizeObserver.targets.size, 0);
-    assert.equal(fixture.slider.slides[0].children.length, 1);
-    assert.deepEqual(fixture.calls, []);
+test('autoplay stays off when disabled or when the visitor prefers reduced motion', () => {
+    assert.equal(fixture({autoplay: false}).timers.size, 0);
+    const reduced = fixture({reducedMotion: true});
+    assert.equal(reduced.timers.size, 0);
+    reduced.next.emit('click');
+    assert.equal(reduced.track.scrolls.pop().behavior, 'auto');
 });
 
-test('wraps finite arrow clicks and keyboard activation at either end', () => {
-    const fixture = createFixture();
-    const next = fixture.navigate('next');
-    assert.equal(next.prevented, true);
-    assert.equal(next.stopped, true);
-    assert.deepEqual(fixture.calls, [0]);
-
-    const previous = fixture.navigate('previous', 'keydown', ' ');
-    assert.equal(previous.prevented, true);
-    assert.equal(previous.stopped, true);
-    assert.deepEqual(fixture.calls, [0, 3]);
+test('a gallery that fits is static: no arrows, dots or timer', () => {
+    const f = fixture({slides: 3});
+    assert.equal(f.root.classList.contains('tz-gallery-static'), true);
+    assert.equal(f.previous.hidden, true);
+    assert.equal(f.next.hidden, true);
+    assert.equal(f.dotList.children.length, 0);
+    assert.equal(f.timers.size, 0);
 });
 
-test('leaves normal navigation and non-finite sliders to UIkit', () => {
-    const fixture = createFixture();
-    fixture.slider.index = 1;
-    assert.equal(fixture.navigate('next').prevented, false);
-    assert.equal(fixture.navigate('previous', 'keydown', 'Enter').prevented, false);
-    fixture.slider.index = 3;
-    fixture.slider.finite = false;
-    assert.equal(fixture.navigate('next').prevented, false);
-    fixture.window.UIkit = null;
-    assert.equal(fixture.navigate('next').prevented, false);
-    assert.deepEqual(fixture.calls, []);
+test('resizing recounts the stops and restarts or stops autoplay', () => {
+    const f = fixture({slides: 4, visible: 4});
+    assert.equal(f.timers.size, 0);
+    f.state.visible = 2;
+    f.observers[0].callback();
+    assert.equal(f.dotList.children.length, 3);
+    assert.equal(f.previous.hidden, false);
+    assert.equal(f.timers.size, 1);
+    f.state.visible = 4;
+    f.observers[0].callback();
+    assert.equal(f.timers.size, 0);
+    assert.equal(f.root.classList.contains('tz-gallery-static'), true);
 });
 
-test('reschedules after resizing into finite mode', () => {
-    const fixture = createFixture();
-    fixture.windowListeners.get('resize')();
-    fixture.advance(3100);
-    assert.deepEqual(fixture.calls, [0]);
+test('cleans up when the carousel is removed from the page', () => {
+    const f = fixture();
+    f.root.isConnected = false;
+    f.observers[0].callback();
+    assert.equal(f.timers.size, 0);
+    assert.equal(f.observers[0].connected, false);
+    assert.equal((f.doc.listeners.visibilitychange || []).length, 0);
+});
+
+test('falls back to the window resize event without ResizeObserver', () => {
+    const f = fixture({resizeObserver: false, slides: 4, visible: 4});
+    f.state.visible = 1;
+    f.win.emit('resize');
+    assert.equal(f.dotList.children.length, 4);
+    f.instance.destroy();
+    assert.equal(f.win.listeners.resize.length, 0);
+});
+
+test('works without arrows and dots', () => {
+    const f = fixture({nav: false, dots: false});
+    f.instance.next();
+    assert.equal(f.track.scrollLeft, 100);
 });

@@ -52,7 +52,7 @@
     background: rgba(0,0,0,0.4);
     color: #ffffff;
 
-    /* position the text in t’ middle*/
+    /* position the text in the middle */
     display: flex;
     align-items: center;
     justify-content: center;
@@ -64,35 +64,133 @@
   }
 
   &.carousel-container {
-    .uk-slider-items {
-      margin-left: calc(var(--tz-gallery-gutter) * -0.5);
-      margin-right: calc(var(--tz-gallery-gutter) * -0.5);
+    .tz-gallery-viewport {
+      position: relative;
+    }
+
+    .tz-gallery-track {
+      --tz-gallery-visible: var(--tz-gallery-columns, 3);
+      display: flex;
+      gap: var(--tz-gallery-gutter, 0px);
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+
+      &:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 2px;
+      }
+
+      &.tz-gallery-center {
+        padding-inline: var(--tz-gallery-center-padding, 0px);
+        scroll-padding-inline: var(--tz-gallery-center-padding, 0px);
+      }
 
       > .gallery-listing {
-        width: calc((100% - var(--tz-gallery-center-padding, 0px) - var(--tz-gallery-center-padding, 0px)) / var(--tz-gallery-columns));
-        padding-left: calc(var(--tz-gallery-gutter) * 0.5);
-        padding-right: calc(var(--tz-gallery-gutter) * 0.5);
+        flex: 0 0 calc((100% - (var(--tz-gallery-visible) - 1) * var(--tz-gallery-gutter, 0px)) / var(--tz-gallery-visible));
+        min-width: 0;
+        scroll-snap-align: start;
       }
+
+      @media (max-width: 991.98px) {
+        --tz-gallery-visible: min(var(--tz-gallery-columns, 3), 2);
+      }
+
+      @media (max-width: 575.98px) {
+        --tz-gallery-visible: 1;
+      }
+    }
+
+    &.tz-gallery-static .tz-gallery-track.tz-gallery-center {
+      justify-content: center;
     }
 
     .gallery-image img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      transform: none;
     }
 
-    .gallery-listing > .tz-gallery-edge-clone {
+    .gallery-listing:hover .gallery-image img {
+      filter: none;
+    }
+
+    .tz-gallery-nav {
       position: absolute;
-      top: 0;
-      width: 100%;
-      box-sizing: border-box;
-      padding-left: calc(var(--tz-gallery-gutter) * 0.5);
-      padding-right: calc(var(--tz-gallery-gutter) * 0.5);
-      pointer-events: none;
+      top: 50%;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.5rem;
+      height: 2.5rem;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.45);
+      color: #ffffff;
+      font-size: 1.75rem;
+      line-height: 1;
+      cursor: pointer;
+      transform: translateY(-50%);
+      transition: background-color .2s;
+
+      &:hover, &:focus-visible {
+        background: rgba(0, 0, 0, 0.7);
+      }
+
+      &[hidden] {
+        display: none;
+      }
     }
 
-    a[uk-slider-item].uk-invisible {
-      visibility: visible !important;
+    .tz-gallery-prev {
+      inset-inline-start: 0.75rem;
+    }
+
+    .tz-gallery-next {
+      inset-inline-end: 0.75rem;
+    }
+
+    .tz-gallery-dots {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 1rem;
+
+      &:empty {
+        display: none;
+      }
+    }
+
+    .tz-gallery-dot {
+      width: 0.625rem;
+      height: 0.625rem;
+      padding: 0;
+      border: 1px solid currentColor;
+      border-radius: 50%;
+      background: transparent;
+      cursor: pointer;
+      opacity: 0.5;
+
+      &.active {
+        background: currentColor;
+        opacity: 1;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .tz-gallery-track {
+        scroll-behavior: auto;
+      }
     }
   }
 
@@ -104,7 +202,7 @@
   }
   &.grid-container {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
     grid-gap: 1em;
     .gallery-inner, .gallery-image, img {
       object-fit: cover;
@@ -113,9 +211,11 @@
     }
   }
   &.masonry-container {
-    margin: 0 -15px;
-    .gallery-inner {
-      padding: 15px;
+    column-width: 400px;
+    column-gap: 30px;
+    .gallery-listing {
+      break-inside: avoid;
+      margin-bottom: 30px;
     }
   }
   &.horizontal_masonry-container {

@@ -26,21 +26,23 @@ namespace TemPlaza\Component\TZ_Portfolio\AddOn\Mediatype\Quote\Administrator\Mo
 // No direct access
 defined('_JEXEC') or die;
 
+use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Factory;
 use TemPlaza\Component\TZ_Portfolio\Administrator\Library\AddOn\AddOnAdminModel;
 
 class QuoteModel extends AddOnAdminModel
 {
-    // This function to upload and save data with data saved in com
+    // Saves the quote with the media of the article
     public function save($data)
     {
-        $input = Factory::getApplication()->getInput();
+        $form   = Factory::getApplication() -> getInput() -> get('jform', array(), 'array');
+        $quote  = isset($form['media'][$this -> getName()]) && is_array($form['media'][$this -> getName()])
+            ? $form['media'][$this -> getName()] : array();
 
-        // Get data from form
-        $quote_data = $input->get('jform', array(), 'array');
-        $quote_data = $quote_data['media'][$this->getName()];
-
-        $this->__save($data, $quote_data);
-
+        // The author is plain text; the text goes through the text filters of the user's groups, like an article
+        $this -> __save($data, array(
+            'author'    => trim(strip_tags(is_scalar($quote['author'] ?? '') ? (string) $quote['author'] : '')),
+            'text'      => ComponentHelper::filterText(is_scalar($quote['text'] ?? '') ? (string) $quote['text'] : ''),
+        ));
     }
 }

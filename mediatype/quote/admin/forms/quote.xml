@@ -3,7 +3,7 @@
     <!-- Form's field for article's create or edit view -->
     <fields name="media">
         <fields name="quote">
-            <fieldset addfieldpath="/administrator/components/com_tz_portfolio_plus/models/fields">
+            <fieldset addfieldprefix="\TemPlaza\Component\TZ_Portfolio\Administrator\Field">
                 <field type="text" name="author"
                         label="PLG_MEDIATYPE_QUOTE_AUTHOR_LABEL"/>
                 <field type="editor" name="text"

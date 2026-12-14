@@ -1,64 +1,52 @@
-jQuery(function($){
-    var lightboxopen = false;
-    $('.tz_portfolio_gallery .gallery-title').on('click', function(event) {
+/**
+ * Gallery add-on lightbox: opens the images of one gallery in Fancybox (shipped with TZ Portfolio).
+ */
+jQuery(function ($) {
+    'use strict';
+
+    if (!$.fancybox) {
+        return;
+    }
+
+    // Fancybox prints the caption as HTML, so it gets text only
+    var escapeHtml = function (text) {
+        return $('<div>').text(text || '').html();
+    };
+
+    $(document).on('click', '[data-tz-gallery-lightbox] a.gallery-title', function (event) {
         event.preventDefault();
-        var $pic        = $('.tz_portfolio_gallery');
-        var $clickid    = $(this).attr('data-id');
-        var $index      = 0;
 
-        var getItems = function() {
-            var items = [];
-            $pic.find('.gallery-listing').each(function() {
-                var thumb       =   $(this).find('.gallery-title').attr('data-thumb'),
-                    $href       =   $(this).find('.gallery-title').attr('href'),
-                    $dataid     =   $(this).find('.gallery-title').attr('data-id'),
-                    $caption    =   $(this).find('.image-caption').text();
-                if ($dataid !== 'undefined' && $dataid !== null) {
-                    var item = {
-                        src     : $href,
-                        opts    : {
-                            caption : $caption,
-                            thumb   : thumb
-                        }
-                    };
-                    items.push(item);
-                    if ($clickid === $dataid) $index = items.length-1;
-                }
-            });
-            return items;
-        };
+        var $gallery = $(this).closest('[data-tz-gallery-lightbox]');
+        var $links = $gallery.find('a.gallery-title');
+        var buttons = [];
 
-        if (lightboxopen === false) {
-            var items       = getItems();
-            if ($(window).width()<768) {
-                var instance    = $.fancybox.open(items, {
-                    loop : true,
-                    thumbs : {
-                        autoStart : false
-                    },
-                    buttons: gallery_lightbox_buttons,
-                    beforeShow: function( instance, slide ) {
-                        lightboxopen = true;
-                    },
-                    afterClose: function( instance, slide ) {
-                        lightboxopen = false;
-                    }
-                }, $index);
-            } else {
-                var instance    = $.fancybox.open(items, {
-                    loop : true,
-                    thumbs : {
-                        autoStart : true
-                    },
-                    buttons: gallery_lightbox_buttons,
-                    beforeShow: function( instance, slide ) {
-                        lightboxopen = true;
-                    },
-                    afterClose: function( instance, slide ) {
-                        lightboxopen = false;
-                    }
-                }, $index);
-            }
+        try {
+            buttons = JSON.parse($gallery.attr('data-buttons') || '[]');
+        } catch (error) {
+            buttons = [];
         }
+
+        if (!Array.isArray(buttons) || !buttons.length) {
+            buttons = ['close'];
+        }
+
+        var items = $links.map(function () {
+            return {
+                src: this.href,
+                type: 'image',
+                opts: {
+                    caption: escapeHtml(this.getAttribute('data-caption')),
+                    thumb: this.getAttribute('data-thumb')
+                }
+            };
+        }).get();
+
+        $.fancybox.open(items, {
+            loop: true,
+            buttons: buttons,
+            thumbs: {
+                autoStart: window.innerWidth >= 768 && buttons.indexOf('thumbs') !== -1
+            }
+        }, Math.max(0, $links.index(this)));
     });
 });

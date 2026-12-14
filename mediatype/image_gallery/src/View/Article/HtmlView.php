@@ -20,122 +20,54 @@
 # Family Support: Forum - https://www.templaza.com/Forums.html
 
 -------------------------------------------------------------------------*/
-
 namespace TemPlaza\Component\TZ_Portfolio\AddOn\Mediatype\Image_gallery\Site\View\Article;
 
 // No direct access.
 defined('_JEXEC') or die;
 
 use Joomla\CMS\Factory;
-use Joomla\CMS\Uri\Uri;
-use Joomla\Filesystem\File;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
-use TemPlaza\Component\TZ_Portfolio\Administrator\Library\TZ_PortfolioUri;
+use TemPlaza\Component\TZ_Portfolio\AddOn\Mediatype\Image_gallery\Site\Helper\GalleryHelper;
 
 /**
- * Categories view class for the Category package.
+ * Image gallery of an article: a slider with a lightbox, or one image for related articles.
  */
 class HtmlView extends BaseHtmlView
 {
     protected $item             = null;
     protected $params           = null;
     protected $image_gallery    = null;
-    protected $head             = false;
+    protected $sliderId         = '';
+    protected $sliderOptions    = array();
+    protected $lightboxButtons  = array();
 
     public function display($tpl = null){
-        $state          = $this -> get('State');
-        $params         = $state -> get('params');
+        $model  = $this -> getModel();
+        $params = $model -> getState('params');
+        $item   = $model -> getItem();
+
         $this -> params = $params;
-        $item 			= $this -> get('Item');
+        $this -> item   = $item;
 
-        if($item){
-            if($media = $item -> media){
-                if(isset($media -> image_gallery)){
-                    $doc    = Factory::getDocument();
+        if($item && isset($item -> media -> image_gallery)){
+            $related    = $this -> getLayout() == 'related';
 
-                    $wa     = $this -> getDocument() -> getWebAssetManager();
+            $this -> image_gallery  = GalleryHelper::prepare($item -> media -> image_gallery, $item -> id,
+                $params -> get($related ? 'mt_img_gallery_related_size' : 'mt_img_gallery_size', 'o'),
+                $params -> get('mt_img_gallery_thumb_size', 'o'));
 
-                    if(!$this -> head) {
-                        $wa -> useStyle('com_tz_portfolio.fancybox');
-                        $wa -> useStyle('com_tz_portfolio.addon.mediatype.image_gallery.flexslider');
-                        $wa -> useStyle('com_tz_portfolio.addon.mediatype.image_gallery');
-                        $wa -> useScript('com_tz_portfolio.fancybox');
-                        $wa -> useScript('com_tz_portfolio.addon.mediatype.image_gallery.flexslider');
+            if($this -> image_gallery && !$related){
+                $this -> sliderId           = GalleryHelper::uniqueId($item -> id);
+                $this -> sliderOptions      = GalleryHelper::sliderOptions($params);
+                $this -> lightboxButtons    = GalleryHelper::lightboxButtons($params);
 
-//                        $doc -> addStyleSheet('components/com_tz_portfolio_plus/css/all.min.css');
-//                        $doc -> addStyleSheet('components/com_tz_portfolio_plus/css/jquery.fancybox.min.css');
-//                        $doc -> addScript('components/com_tz_portfolio_plus/js/jquery.fancybox.min.js');
-//                        $doc->addStyleSheet(TZ_Portfolio_PlusUri::base(true) . '/addons/mediatype/image_gallery/css/flexslider.css');
-//                        $doc->addStyleSheet(TZ_Portfolio_PlusUri::base(true) . '/addons/mediatype/image_gallery/css/style.css');
-//                        $doc->addScript(TZ_Portfolio_PlusUri::base(true) . '/addons/mediatype/image_gallery/js/jquery.flexslider-min.js');
-                        $lightboxopt    =   $params->get('image_gallery_lightbox_option',['zoom', 'slideShow', 'fullScreen', 'thumbs', 'close']);
-                        if (is_array($lightboxopt)) {
-                            for ($i = 0 ; $i< count($lightboxopt); $i++) {
-                                $lightboxopt[$i]  =   '"'.$lightboxopt[$i].'"';
-                            }
-                        }
+                GalleryHelper::useAssets(true);
 
-                        $lightboxopt=   is_array($lightboxopt) ? implode(',', $lightboxopt) : '';
-
-                        $wa -> addInlineScript('var image_gallery_lightbox_buttons = ['.$lightboxopt.'];');
-                        $wa -> useScript('com_tz_portfolio.addon.mediatype.image_gallery.lightbox');
-//                        $doc -> addScriptDeclaration('var image_gallery_lightbox_buttons = ['.$lightboxopt.'];');
-//                        $doc -> addScript(TZ_Portfolio_PlusUri::base(true) . '/addons/mediatype/image_gallery/js/lightbox.js');
-                        $this -> head   = true;
-                    }
-
-                    $image_gallery  = clone($media -> image_gallery);
-                    if(isset($image_gallery -> url) && !empty($image_gallery -> url)
-                        && count($image_gallery -> url)){
-                        $image_gallery -> thumb_url = array();
-                        foreach($image_gallery -> url as $i => &$url) {
-                            $image_url_ext  = File::getExt($url);
-                            if($thumb_size = $params -> get('mt_img_gallery_thumb_size','o')){
-                                if (preg_match('/media\/tz_portfolio_plus\/article\/cache/i', $url)) {
-                                    $thumb_url      = str_replace('.' . $image_url_ext, '_' . $thumb_size . '.'
-                                        . $image_url_ext, $url);
-                                } else {
-                                    if ($thumb_size!='o') {
-                                        $thumb_url      =   'images/tz_portfolio/image_gallery/'.$item->id.'/resize/'
-                                            . File::stripExt($url)
-                                            . '_' . $thumb_size . '.' . File::getExt($url);
-                                    } else {
-                                        $thumb_url      =   'images/tz_portfolio/image_gallery/'.$item->id.'/'.$url;
-                                    }
-                                }
-
-                                $thumb_url      = Uri::root() . $thumb_url;
-                                $image_gallery -> thumb_url[$i] = $thumb_url;
-                                if($i == 0){
-                                    if($this -> getLayout() != 'related') {
-                                        $doc->addCustomTag('<meta property="og:image" content="' . $image_gallery->thumb_url[$i] . '"/>');
-                                        if($author = $item -> author_info){
-                                            $doc -> setMetaData('twitter:image',$image_gallery->thumb_url[$i]);
-                                        }
-                                    }
-                                }
-                            }
-                            if($size = $params -> get('mt_img_gallery_size','o')){
-                                if (preg_match('/media\/tz_portfolio_plus\/article\/cache/i', $url)) {
-                                    $image_url      = str_replace('.' . $image_url_ext, '_' . $size . '.'
-                                        . $image_url_ext, $url);
-                                    $url            = Uri::root() . $image_url;
-                                } else {
-                                    if ($size != 'o') {
-                                        $url    =   Uri::root() .'images/tz_portfolio/image_gallery/'.$item->id.'/resize/'
-                                            . File::stripExt($url)
-                                            . '_' . $size . '.' . File::getExt($url);
-                                    } else {
-                                        $url    =   Uri::root() .'images/tz_portfolio/image_gallery/'.$item->id.'/'.$url;
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    $this -> image_gallery  = $image_gallery;
-                }
+                // The first image is the picture of the article when it is shared
+                $doc    = Factory::getApplication() -> getDocument();
+                $doc -> setMetaData('og:image', $this -> image_gallery -> url[0], 'property');
+                $doc -> setMetaData('twitter:image', $this -> image_gallery -> url[0]);
             }
-            $this -> item   = $item;
         }
 
         parent::display($tpl);

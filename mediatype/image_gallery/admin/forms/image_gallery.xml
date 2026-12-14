@@ -3,7 +3,7 @@
     <!-- Form's field for article's create or edit view -->
     <fields name="media">
         <fields name="image_gallery">
-            <fieldset addfieldpath="/administrator/components/com_tz_portfolio_plus/models/fields">
+            <fieldset addfieldprefix="\TemPlaza\Component\TZ_Portfolio\Administrator\Field">
                 <!-- FIELDS FOR IMAGES -->
                 <field type="tzmedia" name="url"
                        img_max-width="200px"

@@ -27,41 +27,34 @@ namespace TemPlaza\Component\TZ_Portfolio\AddOn\Mediatype\Quote\Site\View\Date;
 defined('_JEXEC') or die;
 
 use Joomla\CMS\Factory;
-use Joomla\CMS\Uri\Uri;
-use Joomla\Filesystem\File;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
 use TemPlaza\Component\TZ_Portfolio\Administrator\Library\TZ_PortfolioUri;
 
 /**
- * Categories view class for the Category package.
+ * Shows the quote of an article.
  */
 class HtmlView extends BaseHtmlView
 {
     protected $item     = null;
     protected $params   = null;
     protected $quote    = null;
-    protected $head     = false;
 
     public function display($tpl = null){
-        $state          = $this -> get('State');
-        $params         = $state -> get('params');
-        $this -> params = $params;
-        $item 			= $this -> get('Item');
+        $model  = $this -> getModel();
 
-        if($item){
-            if($media = $item -> media){
-                if(isset($media -> quote)){
-                    $this -> quote  = $media -> quote;
-                }
+        $this -> params = $model -> getState('params');
+        $this -> item   = $model -> getItem();
+
+        if($this -> item && isset($this -> item -> media -> quote)){
+            $this -> quote  = $this -> item -> media -> quote;
+
+            $wa = Factory::getApplication() -> getDocument() -> getWebAssetManager();
+            if(!$wa -> assetExists('style', 'tzportfolio.mediatype.quote')){
+                $wa -> registerStyle('tzportfolio.mediatype.quote', TZ_PortfolioUri::root()
+                    . '/add-ons/mediatype/quote/css/quote.css', array('version' => 'auto'));
             }
-            $this -> item   = $item;
+            $wa -> useStyle('tzportfolio.mediatype.quote');
         }
-
-//        if(!$this -> head) {
-//            $doc = JFactory::getDocument();
-//            $doc->addStyleSheet(TZ_Portfolio_PlusUri::base() . '/addons/mediatype/quote/css/quote.css');
-//            $this -> head   = true;
-//        }
 
         parent::display($tpl);
     }

@@ -26,33 +26,9 @@ namespace TemPlaza\Component\TZ_Portfolio\AddOn\Content\Gallery\Site\Model;
 // No direct access.
 defined('_JEXEC') or die;
 
-use Joomla\CMS\Factory;
-use Joomla\Filesystem\Folder;
 use TemPlaza\Component\TZ_Portfolio\Administrator\Library\AddOn\AddOnItemModel;
-use TemPlaza\Component\TZ_Portfolio\Administrator\Library\Helper\AddonHelper;
 
-class ArticleModel extends AddOnItemModel {
-    protected function populateState($ordering = null, $direction = null)
-    {
-        $app = Factory::getApplication();
-        $input = $app->input;
-
-        $this->setState('filter.catid', null);
-        $this->setState('filter.content_id', null);
-
-        parent::populateState($ordering, $direction);
-
-    }
-    protected function getStoreId($id = '')
-    {
-        // Add the list state to the store id.
-        $id .= ':' . $this->getState('list.start');
-        $id .= ':' . $this->getState('list.limit');
-        $id .= ':' . $this->getState('filter.content_id');
-        $id .= ':' . serialize($this->getState('filter.catid'));
-        $id .= ':' . $this->getState('list.ordering');
-        $id .= ':' . $this->getState('list.direction');
-
-        return md5($this->context . ':' . $id);
-    }
-}
+/**
+ * The article and the gallery saved for it come from the add-on library.
+ */
+class ArticleModel extends AddOnItemModel {}

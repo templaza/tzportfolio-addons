@@ -68,8 +68,10 @@ namespace {
         public $params;
         public $gallery;
         public $item;
+        public $galleryId = 'tz-portfolio-gallery-42-1';
+        public $lightboxButtons = ['zoom', 'close'];
 
-        public function __construct($params, $count)
+        public function __construct($params, $count, $caption = '', $title = '', $element = 'h3', $class = '')
         {
             $this->params = new TestParams($params);
             $this->item = (object) ['id' => 42];
@@ -78,8 +80,13 @@ namespace {
                 $images[] = 'image' . $i . '.jpg';
             }
             $this->gallery = (object) [
-                'gallery_content' => (object) ['gallery_image' => $images],
-                'caption' => array_fill(0, $count, ''),
+                'title' => $title,
+                'title_element' => $element,
+                'custom_class' => $class,
+                'gallery_content' => (object) [
+                    'gallery_image' => $images,
+                    'gallery_image_title' => array_fill(0, $count, $caption),
+                ],
             ];
         }
 
@@ -116,17 +123,19 @@ namespace {
     check((new TestGallery(['mt_gallery_show' => 0], 3))->render() === '', 'Hidden gallery must render nothing');
     check((new TestGallery([], 0))->render() === '', 'Empty gallery must render nothing');
 
+    // Carousel: a scroll-snap track with plain buttons, nothing from UIkit
     $html = (new TestGallery(['mt_gallery_type' => 'carousel', 'mt_gallery_carousel_height' => '600px'], 6))->render();
     $dom = parse($html);
-    $slider = $dom->query('//*[@uk-slider]')->item(0);
-    check($slider && str_contains($slider->getAttribute('uk-slider'), 'autoplay: true'), 'Default autoplay missing');
-    check(str_contains($slider->getAttribute('uk-slider'), 'autoplay-interval: 3000'), 'Autoplay interval changed');
-    check($dom->query('//*[' . byClass('uk-slider-items') . ']/*[' . byClass('gallery-listing') . ']')->length === 6, 'Carousel slide structure changed');
-    check($dom->query('//*[@uk-slider-item="previous"]')->length === 1, 'Previous control missing');
-    check($dom->query('//*[@uk-slider-item="next"]')->length === 1, 'Next control missing');
-    check($dom->query('//*[' . byClass('uk-slider-nav') . ']')->length === 1, 'Dot navigation missing');
+    $carousel = $dom->query('//*[@data-tz-gallery-carousel]')->item(0);
+    check($carousel && $carousel->getAttribute('data-autoplay') === 'true', 'Default autoplay missing');
+    check($carousel->getAttribute('data-interval') === '3000', 'Autoplay interval changed');
+    check($dom->query('//*[' . byClass('tz-gallery-track') . ']/*[' . byClass('gallery-listing') . ']')->length === 6, 'Carousel slide structure changed');
+    check($dom->query('//button[@data-tz-gallery-prev and @aria-label="JPREVIOUS"]')->length === 1, 'Previous control missing');
+    check($dom->query('//button[@data-tz-gallery-next and @aria-label="JNEXT"]')->length === 1, 'Next control missing');
+    check($dom->query('//*[@data-tz-gallery-dots]')->length === 1, 'Dot navigation missing');
     check($dom->query('//*[' . byClass('gallery-image') . ' and @style="height: 600px;"]')->length === 6, 'Legacy pixel height is invalid');
-    check(!str_contains($html, 'slick'), 'Slick remains in the carousel');
+    check($dom->query('//a[' . byClass('gallery-title') . ']')->length === 0, 'Carousel slides must not open the lightbox');
+    check(!preg_match('/\buk-|slick/', $html), 'UIkit or Slick remains in the carousel');
 
     $options = [
         'mt_gallery_type' => 'carousel',
@@ -136,34 +145,67 @@ namespace {
         'mt_gallery_carousel_navigation' => 0,
         'mt_gallery_carousel_dot_navigation' => 0,
         'mt_gallery_carousel_center_mode' => 1,
-        'mt_gallery_carousel_center_padding' => 'calc(10px + 18%)',
+        'mt_gallery_carousel_center_padding' => '12.5%',
     ];
     $dom = parse((new TestGallery($options, 6))->render());
-    $slider = $dom->query('//*[@uk-slider]')->item(0);
-    $list = $dom->query('//*[' . byClass('uk-slider-items') . ']')->item(0);
-    check(str_contains($slider->getAttribute('uk-slider'), 'autoplay: false'), 'Autoplay setting ignored');
-    check(str_contains($slider->getAttribute('uk-slider'), 'center: true'), 'Center mode ignored');
-    check(str_contains($list->getAttribute('style'), '--tz-gallery-columns: 4'), 'Columns ignored');
-    check(str_contains($list->getAttribute('style'), '--tz-gallery-gutter: var(--bs-gutter-x, 1.5rem)'), 'Gutter ignored');
-    check(str_contains($list->getAttribute('style'), '--tz-gallery-center-padding: calc(10px + 18%)'), 'Center padding ignored');
-    check($dom->query('//*[@uk-slider-item]')->length === 0, 'Disabled arrows rendered');
-    check($dom->query('//*[' . byClass('uk-slider-nav') . ']')->length === 0, 'Disabled dots rendered');
+    $carousel = $dom->query('//*[@data-tz-gallery-carousel]')->item(0);
+    $track = $dom->query('//*[' . byClass('tz-gallery-track') . ']')->item(0);
+    check($carousel->getAttribute('data-autoplay') === 'false', 'Autoplay setting ignored');
+    check(str_contains($track->getAttribute('class'), 'tz-gallery-center'), 'Center mode ignored');
+    check(str_contains($track->getAttribute('style'), '--tz-gallery-columns: 4;'), 'Columns ignored');
+    check(str_contains($track->getAttribute('style'), '--tz-gallery-gutter: 1.5rem;'), 'Gutter ignored');
+    check(str_contains($track->getAttribute('style'), '--tz-gallery-center-padding: 12.5%;'), 'Center padding ignored');
+    check($dom->query('//button[' . byClass('tz-gallery-nav') . ']')->length === 0, 'Disabled arrows rendered');
+    check($dom->query('//*[@data-tz-gallery-dots]')->length === 0, 'Disabled dots rendered');
 
-    $options['mt_gallery_carousel_center_padding'] = '18%; color:red; {}';
-    $dom = parse((new TestGallery($options, 6))->render());
-    $style = $dom->query('//*[' . byClass('uk-slider-items') . ']')->item(0)->getAttribute('style');
-    check(str_contains($style, '18%\\3b  color:red\\3b  \\7b \\7d '), 'Center padding can inject CSS declarations');
+    foreach (['18%; color:red; {}', 'calc(10px + 18%)', 'url(x)', '"><script>'] as $bad) {
+        $options['mt_gallery_carousel_center_padding'] = $bad;
+        $style = parse((new TestGallery($options, 6))->render())->query('//*[' . byClass('tz-gallery-track') . ']')->item(0)->getAttribute('style');
+        check(str_contains($style, '--tz-gallery-center-padding: 18%;') && !str_contains($style, 'red') && !str_contains($style, 'script'),
+            'Center padding can inject CSS declarations');
+    }
 
-    $dom = parse((new TestGallery($options, 2))->render());
-    $slider = $dom->query('//*[@uk-slider]')->item(0);
-    check(str_contains($slider->getAttribute('uk-slider'), 'draggable: false'), 'Short gallery must stay static');
-    check($dom->query('//*[' . byClass('uk-slider-items') . ' and ' . byClass('uk-flex-center') . ']')->length === 1, 'Short gallery is not centered');
+    $options['mt_gallery_carousel_gutter'] = '9; x';
+    $style = parse((new TestGallery($options, 6))->render())->query('//*[' . byClass('tz-gallery-track') . ']')->item(0)->getAttribute('style');
+    check(str_contains($style, '--tz-gallery-gutter: 0px;'), 'Unknown gutter must fall back to none');
 
-    $html = (new TestGallery(['mt_gallery_type' => 'masonry'], 3))->render();
+    $dom = parse((new TestGallery(['mt_gallery_type' => 'carousel'], 2))->render());
+    check($dom->query('//*[@data-tz-gallery-carousel]')->item(0)->getAttribute('data-autoplay') === 'false', 'Short gallery must stay static');
+    check($dom->query('//button[' . byClass('tz-gallery-nav') . ']')->length === 0, 'Short gallery has arrows');
+
+    // Masonry, grid and horizontal masonry: lightbox links, no UIkit attributes
+    foreach (['masonry', 'grid', 'horizontal_masonry'] as $type) {
+        $html = (new TestGallery(['mt_gallery_type' => $type], 3))->render();
+        $dom = parse($html);
+        check($dom->query('//*[' . byClass($type . '-container') . ' and @data-tz-gallery-lightbox]')->length === 1, $type . ' container missing');
+        check($dom->query('//a[' . byClass('gallery-title') . ']')->length === 3, $type . ' lightbox links changed');
+        check(!preg_match('/\buk-/', $html), 'UIkit remains in ' . $type);
+    }
+    $box = $dom->query('//*[@data-tz-gallery-lightbox]')->item(0);
+    check(json_decode($box->getAttribute('data-buttons')) === ['zoom', 'close'], 'Lightbox buttons are not passed to the script');
+    check($dom->query('//a[@href="/images/tz_portfolio_plus/gallery/42/image0.jpg"]')->length === 1, 'Full image link changed');
+
+    $dom = parse((new TestGallery(['mt_gallery_type' => 'bogus', 'mt_gallery_size' => 'm'], 2))->render());
+    check($dom->query('//*[' . byClass('masonry-container') . ']')->length === 1, 'Unknown type must fall back to masonry');
+    check($dom->query('//img[@src="/images/tz_portfolio_plus/gallery/42/resize/image0_m.jpg"]')->length === 1, 'Resized image path changed');
+
+    $dom = parse((new TestGallery(['mt_gallery_size' => '../../x'], 2))->render());
+    check($dom->query('//img[@src="/images/tz_portfolio_plus/gallery/42/image0.jpg"]')->length === 1, 'Image size can leave the gallery folder');
+
+    // Everything an editor types is printed as text
+    $evil = '"><img src=x onerror=alert(1)>';
+    $gallery = new TestGallery(['mt_grid_image_title_position' => 'under_image'], 2, $evil, $evil, 'script', 'ok-class "><b> bad;class');
+    $gallery->gallery->gallery_content->gallery_image[1] = '../../../configuration.php';
+    $html = $gallery->render();
     $dom = parse($html);
-    check($dom->query('//*[@uk-grid="masonry: pack"]')->length === 1, 'Masonry grid missing');
-    check($dom->query('//a[' . byClass('gallery-title') . ']')->length === 3, 'Masonry lightbox links changed');
-    check(!str_contains($html, '@m""'), 'Masonry class has an extra quote');
+    check($dom->query('//img[@onerror]')->length === 0 && $dom->query('//script')->length === 0 && $dom->query('//b')->length === 0, 'Editor text is printed as HTML');
+    check($dom->query('//h3[' . byClass('tz-gallery-title') . ']')->item(0)->textContent === $evil, 'Title text changed');
+    check($dom->query('//h5[' . byClass('image-caption') . ']')->item(0)->textContent === $evil, 'Caption text changed');
+    check($dom->query('//a[' . byClass('gallery-title') . ']')->item(0)->getAttribute('data-caption') === $evil, 'Lightbox caption changed');
+    check($dom->query('//*[@id="tz-portfolio-gallery-42-1"]')->item(0)->getAttribute('class') === 'tz-portfolio-gallery ok-class', 'Custom class is not filtered');
+    check(!str_contains($html, '..') && !str_contains($html, 'configuration.php'), 'Only image files of the gallery folder are printed');
+    $gallery->gallery->gallery_content->gallery_image[1] = '../../x/photo.PNG';
+    check(str_contains($gallery->render(), '"/images/tz_portfolio_plus/gallery/42/photo.PNG"'), 'Image name can leave the gallery folder');
 
     echo "Gallery template tests passed\n";
 }

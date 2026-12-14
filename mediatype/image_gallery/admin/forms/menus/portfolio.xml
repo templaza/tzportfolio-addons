@@ -2,7 +2,7 @@
 <form>
     <fields name="params">
         <fieldset name="basic"
-                  addfieldpath="/components/com_tz_portfolio_plus/addons/mediatype/image/models/fields">
+                  addfieldprefix="\TemPlaza\Component\TZ_Portfolio\Administrator\Field">
             <field type="spacer" name="spacer_image_gallery_feed_hr" hr="true"/>
             <field type="spacer" name="spacer_image_gallery_feed_name"
                    class="alert alert-warning btn-block"
@@ -23,22 +23,6 @@
                 <option value="">JGLOBAL_USE_GLOBAL</option>
                 <option value="o">PLG_MEDIATYPE_IMAGE_GALLERY_ORIGINAL</option>
             </field>
-        </fieldset>
-        <fieldset name="articles">
-            <field type="spacer" name="spacer_image_gallery_article_category_listing_name"
-                   class="alert alert-warning btn-block"
-                   label="PLG_MEDIATYPE_IMAGE_GALLERY_OPTIONS_LABEL"/>
-            <field type="tzimagesizelist" name="mt_cat_img_gallery_size"
-                   addon="image_gallery"
-                   addon_group="mediatype"
-                   param_name="image_gallery_size"
-                   param_text="title"
-                   param_value="image_name_prefix"
-                   label="PLG_MEDIATYPE_IMAGE_GALLERY_SIZE_LABEL">
-                <option value="">JGLOBAL_USE_GLOBAL</option>
-                <option value="o">PLG_MEDIATYPE_IMAGE_GALLERY_ORIGINAL</option>
-            </field>
-            <field type="spacer" hr="true"/>
         </fieldset>
     </fields>
 </form>
