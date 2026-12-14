@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<extension version="3.0" type="tz_portfolio_plus-plugin" group="mediatype" method="upgrade">
+<extension version="4.1" type="tz_portfolio-addon" group="mediatype" method="upgrade">
     <name>plg_mediatype_grid_gallery</name>
     <author>Sonny</author>
     <creationDate>April 6th, 2021</creationDate>
@@ -7,28 +7,26 @@
     <license>GNU/GPL v2 or later http://www.gnu.org/licenses/gpl-2.0.html</license>
     <authorEmail>support@templaza.com</authorEmail>
     <authorUrl>www.templaza.com/</authorUrl>
-    <version>1.0.13</version>
+    <version>1.1.0</version>
     <description>PLG_MEDIATYPE_GRID_GALLERY_XML_DESCRIPTION</description>
 
+    <tpTargetPlatforms>
+        <tpTargetPlatform name="com_tz_portfolio" version="4.*"/>
+    </tpTargetPlatforms>
+    <namespace path="src/">TemPlaza\Component\TZ_Portfolio\AddOn\Mediatype\Grid_gallery</namespace>
     <files>
-        <filename plugin="grid_gallery">grid_gallery.php</filename>
-        <filename>controller.php</filename>
-        <filename>index.html</filename>
+        <folder addon="grid_gallery">services</folder>
         <folder>admin</folder>
-        <folder>controllers</folder>
         <folder>css</folder>
-        <folder>fonts</folder>
         <folder>js</folder>
         <folder>language</folder>
-        <folder>libraries</folder>
-        <folder>models</folder>
-        <folder>modules</folder>
+        <folder>src</folder>
         <folder>tmpl</folder>
-        <folder>views</folder>
+        <filename>index.html</filename>
     </files>
 
     <config>
-        <fields name="params" addfieldpath="administrator/components/com_tz_portfolio_plus/models/fields">
+        <fields name="params" addfieldprefix="\TemPlaza\Component\TZ_Portfolio\Administrator\Field">
             <!-- Parameters for back-end -->
             <fieldset name="basic">
                 <field type="text" name="grid_gallery_file_size"

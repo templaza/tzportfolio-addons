@@ -324,7 +324,7 @@ button.bg-dark:focus {
     display: inline-block;
 }
 
-.grid_featured .grid_image_featured {
+.grid_featured .flipbook_grid_image_featured {
     margin: 0 2px;
 }
 
@@ -332,9 +332,10 @@ button.bg-dark:focus {
     cursor: move;
 }
 
-.delete_grid_image {
+.delete_flipbook_image {
     color: red;
 }
+
 #grid_gallery_files .inputbox {
     height: inherit;
     width: 100%;
