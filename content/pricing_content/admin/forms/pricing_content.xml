@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <form>
     <!-- Form's field for article's create or edit view -->
-    <fields name="addon">
+    <fields name="content">
         <fields name="pricing_content">
-            <fieldset addfieldpath="/administrator/components/com_tz_portfolio_plus/models/fields" name="basic">
-                <field name="prices" type="subform" label="COM_TZ_PORTFOLIO_PLUS_PRICES_LABEL" multiple="true">
+            <fieldset addfieldprefix="\TemPlaza\Component\TZ_Portfolio\Administrator\Field" name="basic">
+                <field name="prices" type="subform" label="COM_TZ_PORTFOLIO_PRICES_LABEL" multiple="true">
                     <form>
                         <field type="text" name="price"
-                               label="COM_TZ_PORTFOLIO_PLUS_LABEL_PRICE"/>
+                               label="COM_TZ_PORTFOLIO_LABEL_PRICE"/>
                         <field type="list" name="price_element" default="h3" showon="price!:"
                                label="TZPORTFOLIO_ADDON_HTML_ELEMENT">
                             <option value="h1">h1</option>
@@ -21,8 +21,8 @@
                         </field>
                         <field type="spacer" name="spacer_addon_price_hr" hr="true"/>
 
-                        <field type="text" name="price_meta" description="COM_TZ_PORTFOLIO_PLUS_LABEL_PRICE_META_DESC"
-                               label="COM_TZ_PORTFOLIO_PLUS_LABEL_PRICE_META"/>
+                        <field type="text" name="price_meta" description="COM_TZ_PORTFOLIO_LABEL_PRICE_META_DESC"
+                               label="COM_TZ_PORTFOLIO_LABEL_PRICE_META"/>
                         <field type="list" name="price_meta_element" default="div" showon="price_meta!:"
                                label="TZPORTFOLIO_ADDON_HTML_ELEMENT">
                             <option value="h1">h1</option>
@@ -37,7 +37,7 @@
                         <field type="spacer" name="spacer_addon_price_meta_hr" hr="true"/>
 
                         <field type="text" name="title"
-                               label="COM_TZ_PORTFOLIO_PLUS_LABEL_TITLE"/>
+                               label="COM_TZ_PORTFOLIO_LABEL_TITLE"/>
                         <field type="list" name="title_element" default="h3" showon="title!:"
                                label="TZPORTFOLIO_ADDON_HTML_ELEMENT">
                             <option value="h1">h1</option>
@@ -159,12 +159,6 @@
 
                 <field type="tzfont" name="description_font" default=""
                        label="TZPORTFOLIO_ADDON_CONTENT_PRICING_CONTENT_DESCRIPTION_FONT" />
-
-                <field type="text" name="cta_class"
-                       label="TZPORTFOLIO_ADDON_CONTENT_PRICING_CONTENT_CTA_CLASS" description="TZPORTFOLIO_ADDON_CONTENT_PRICING_CONTENT_CTA_CLASS_DESC" />
-                <field type="tzpadding" name="cta_padding" default=""
-                       label="TZPORTFOLIO_ADDON_PADDING">
-                </field>
 
                 <field type="tzmargin" name="pricing_content_margin" default=""
                        label="TZPORTFOLIO_ADDON_MARGIN">
