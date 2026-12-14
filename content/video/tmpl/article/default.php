@@ -17,77 +17,90 @@
 
 -------------------------------------------------------------------------*/
 
+
 // No direct access.
 defined('_JEXEC') or die;
 
-$params = $this->params;
-if ($params->get('mt_video_show',1)) {
-    if (isset($this->video) && $video = $this->video) {
-        if (isset($video->video_url) && $video->video_url) {
-            //Title
-            $title = (isset($video->title) && $video->title) ? $video->title : '';
-            $heading_selector = (isset($video->title_element) && $video->title_element) ? $video->title_element : 'h3';
+/** @var \TemPlaza\Component\TZ_Portfolio\AddOn\Content\Video\Site\View\Article\HtmlView $this */
 
-            //Custom Class
-            $custom_class = (isset($video->custom_class) && trim($video->custom_class)) ? $video->custom_class : '';
+$params = $this -> params;
+$video  = $this -> video;
 
-            //Options
-            $url = (isset($video->video_url) && $video->video_url) ? $video->video_url : '';
-            $autoplay = (isset($video->autoplay)) ? $video->autoplay : 0;
-            $loop = (isset($video->loop)) ? $video->loop : 0;
-            $muted = (isset($video->muted)) ? $video->muted : 0;
-            $autopause = (isset($video->autopause)) ? $video->autopause : 1;
-            $byline = (isset($video->byline)) ? $video->byline : 1;
-            $video_title = (isset($video->video_title)) ? $video->video_title : 1;
-            $portrait = (isset($video->portrait)) ? $video->portrait : 1;
-            $controls = (isset($video->controls)) ? $video->controls : 1;
-            $no_cookie = (isset($video->no_cookie) && $video->no_cookie) ? $video->no_cookie : 0;
-            $show_rel_video = (isset($video->show_rel_video) && $video->show_rel_video) ? '&rel=1' : '&rel=0';
-            $attrb[]  = 'autoplay='.$autoplay;
-            $attrb[]  = 'loop='.$loop;
-            $attrb[]  = 'muted='.$muted;
-            $attrb[]  = 'autopause='.$autopause;
-            $attrb[]  = 'title='.$video_title;
-            $attrb[]  = 'byline='.$byline;
-            $attrb[]  = 'portrait='.$portrait;
-            $attrb[]  = 'controls='.$controls;
-            if($url) {
-                $video = parse_url($url);
+if(!$params -> get('mt_video_show', 1) || !is_object($video) || empty($video -> video_url)){
+    return;
+}
 
-                $youtube_no_cookie = $no_cookie ? '-nocookie' : '';
+$esc    = static function($value){
+    return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
+};
+$flag   = static function($value, $default) use ($video){
+    return isset($video -> $value) ? (int) (bool) $video -> $value : $default;
+};
 
-                switch($video['host']) {
-                    case 'youtu.be':
-                        $id = trim($video['path'],'/');
-                        $src = '//www.youtube'.$youtube_no_cookie.'.com/embed/' . $id .'?iv_load_policy=3'.$show_rel_video.'&amp;'.implode('&amp;', $attrb);;
-                        break;
+// Only YouTube and Vimeo links are embedded
+$url    = parse_url(trim((string) $video -> video_url));
+$host   = strtolower($url['host'] ?? '');
+$path   = trim($url['path'] ?? '', '/');
+$query  = array(
+    'autoplay'  => $flag('autoplay', 0),
+    'loop'      => $flag('loop', 0),
+    'muted'     => $flag('muted', 0),
+    'autopause' => $flag('autopause', 1),
+    'title'     => $flag('video_title', 1),
+    'byline'    => $flag('byline', 1),
+    'portrait'  => $flag('portrait', 1),
+    'controls'  => $flag('controls', 1),
+);
+$src    = '';
 
-                    case 'www.youtube.com':
-                    case 'youtube.com':
-                        parse_str($video['query'], $query);
-                        $id = $query['v'];
-                        $src = '//www.youtube'.$youtube_no_cookie.'.com/embed/' . $id .'?iv_load_policy=3'.$show_rel_video.'&amp;'.implode('&amp;', $attrb);;
-                        break;
-
-                    case 'vimeo.com':
-                    case 'www.vimeo.com':
-                        $id = trim($video['path'],'/');
-
-                        $src = "//player.vimeo.com/video/{$id}?".implode('&amp;', $attrb);
-                }
-
-            }
-
-            echo '<div id="tz-portfolio-plus-video" class="'.$custom_class.'">';
-            if($title) {
-                echo '<'.$heading_selector.' class="tz-addon-title tz-video-title">';
-                echo $title;
-                echo '</'.$heading_selector.'>';
-            }
-            echo '<div class="tz_portfolio_plus_video tz-embed-responsive tz-embed-responsive-16by9">';
-            echo '<iframe class="tz-embed-responsive-item" ' . 'src="'.$src.'"' . ' webkitAllowFullScreen mozallowfullscreen allowFullScreen loading="lazy"></iframe>';
-            echo '</div>';
-            echo '</div>';
+if(in_array($host, array('youtu.be', 'youtube.com', 'www.youtube.com', 'm.youtube.com'), true)){
+    if($host == 'youtu.be'){
+        $id = $path;
+    }else{
+        parse_str($url['query'] ?? '', $urlQuery);
+        $id = $urlQuery['v'] ?? '';
+        if(!$id && preg_match('#^(?:embed|shorts|live)/([^/]+)#', $path, $match)){
+            $id = $match[1];
         }
     }
+    if(is_string($id) && preg_match('/^[A-Za-z0-9_-]{6,20}$/', $id)){
+        // YouTube calls the option "mute" and only loops a single video as a playlist of itself
+        $query['mute']  = $query['muted'];
+        if($query['loop']){
+            $query['playlist']  = $id;
+        }
+        $src    = 'https://www.youtube' . ($flag('no_cookie', 0) ? '-nocookie' : '') . '.com/embed/' . $id
+            . '?' . http_build_query(array('iv_load_policy' => 3, 'rel' => $flag('show_rel_video', 0)) + $query);
+    }
+}elseif(in_array($host, array('vimeo.com', 'www.vimeo.com', 'player.vimeo.com'), true)){
+    if(preg_match('#(\d+)(?:/([0-9a-f]+))?$#', $path, $match)){
+        if(!empty($match[2])){
+            $query['h'] = $match[2];
+        }
+        $src    = 'https://player.vimeo.com/video/' . $match[1] . '?' . http_build_query($query);
+    }
 }
+
+if(!$src){
+    return;
+}
+
+$title      = isset($video -> title) ? trim((string) $video -> title) : '';
+$heading    = isset($video -> title_element) && in_array($video -> title_element, array('h1', 'h2', 'h3', 'h4', 'h5', 'h6'), true)
+    ? $video -> title_element : 'h3';
+$classes    = array();
+foreach(preg_split('/\s+/', isset($video -> custom_class) ? trim((string) $video -> custom_class) : '') as $class){
+    if(preg_match('/^[A-Za-z_][A-Za-z0-9_-]*$/', $class)){
+        $classes[]  = $class;
+    }
+}
+?>
+<div id="<?php echo $esc($this -> videoId); ?>" class="tz-portfolio-video<?php echo $classes ? ' ' . implode(' ', $classes) : ''; ?>">
+    <?php if($title !== ''){ ?>
+    <<?php echo $heading; ?> class="tz-addon-title tz-video-title"><?php echo $esc($title); ?></<?php echo $heading; ?>>
+    <?php } ?>
+    <div class="tz_portfolio_plus_video tz-embed-responsive tz-embed-responsive-16by9">
+        <iframe class="tz-embed-responsive-item" src="<?php echo $esc($src); ?>"<?php
+            echo $title !== '' ? ' title="' . $esc($title) . '"' : ''; ?> allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+    </div>
+</div>

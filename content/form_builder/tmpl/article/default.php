@@ -20,144 +20,178 @@
 // No direct access.
 defined('_JEXEC') or die;
 
-use Joomla\CMS\Factory;
-use Joomla\CMS\Plugin\PluginHelper;
-$params = $this->params;
-if ($params->get('form_builder_show',1)) {
+use Joomla\CMS\Captcha\Captcha;
+use Joomla\CMS\HTML\HTMLHelper;
+use Joomla\CMS\Language\Text;
+use Joomla\CMS\Uri\Uri;
 
-    if (isset($this->form_builder) && $form_builder = $this->form_builder) {
-        if (isset($form_builder->form_builder_items) && is_object($form_builder->form_builder_items))  {
-            //Title
-            $title = (isset($form_builder->title) && $form_builder->title) ? $form_builder->title : '';
-            $heading_selector = (isset($form_builder->title_element) && $form_builder->title_element) ? $form_builder->title_element : 'h3';
+/** @var \TemPlaza\Component\TZ_Portfolio\AddOn\Content\Form_builder\Site\View\Article\HtmlView $this */
 
-            //Custom Class
-            $custom_class = (isset($form_builder->custom_class) && trim($form_builder->custom_class)) ? $form_builder->custom_class : '';
+$form   = $this -> form_builder;
 
-            echo '<div id="tz-portfolio-plus-form_builder" class="'.$custom_class.'">';
-            if($title) {
-                echo '<'.$heading_selector.' class="tz-form_builder-title uk-margin-bottom">';
-                echo $title;
-                echo '</'.$heading_selector.'>';
-            }
-            echo '<div class="vendor-container">';
+if(!$form || !$this -> fields){
+    return;
+}
 
-            echo '<div class="row gx-4 align-items-center mb-4">';
-            echo '<div class="vendor-avatar col-auto"><img class="rounded-pill" src="'.$form_builder->recipient_image.'" alt="'.$form_builder->recipient_name.'" /></div>';
-            echo '<div class="vendor-info col">';
-            echo '<h3 class="vendor-name mb-1">'.$form_builder->recipient_name.'</h3>';
-            echo '<div class="vendor-description">'.$form_builder->recipient_description.'</div>';
-            echo '</div>';
-            echo '</div>';
-
-            if (isset($form_builder->recipient_contact_options) && is_object($form_builder->recipient_contact_options)) {
-                foreach ($form_builder->recipient_contact_options as $key => $recipient_contact_option) {
-                    echo '<div class="recipient_contact_option">';
-                    echo '<div class="row gx-3 align-items-center">';
-                    echo '<div class="recipient-icon col-auto"><i class="'.$recipient_contact_option->contact_icon.'"></i></div>';
-                    echo '<div class="recipient-text col">'.$recipient_contact_option->contact_text.'</div>';
-                    echo '</div>';
-                    echo '</div>';
-                }
-            }
-
-            echo '</div>';
-
-            $gutter =   isset($form_builder->gutter) && $form_builder->gutter ? ' '. $form_builder->gutter : '';
-            echo '<form class="tzportfolio-form-builder mt-4" method="post">';
-            echo '<div class="row'.$gutter.'">';
-            foreach ($form_builder->form_builder_items as $key => $form_builder_item) :
-                //Options
-                $column     =   [];
-                $column[]   =   (isset($form_builder_item->column_lg) && $form_builder_item->column_lg) ? 'col-lg-' . 12/$form_builder_item->column_lg : 'col-lg-6';
-                $column[]   =   (isset($form_builder_item->column_md) && $form_builder_item->column_md) ? 'col-md-' . 12/$form_builder_item->column_md : 'col-md-6';
-                $column[]   =   (isset($form_builder_item->column_sm) && $form_builder_item->column_sm) ? 'col-sm-' . 12/$form_builder_item->column_sm : 'col-sm-12';
-                $column[]   =   (isset($form_builder_item->column) && $form_builder_item->column) ? 'col-' . 12/$form_builder_item->column : 'col-12';
-
-                echo '<div class="'.implode(' ', $column).' uk-form-controls mb-3">';
-                if ($form_builder_item->field_label) {
-                    echo '<label class="uk-form-label" for="tzportfolio-form-builder-'.$form_builder_item->field_name.'">'.$form_builder_item->field_label.($form_builder_item->field_required == 1 ? ' <span class="text-danger">*</span>' : '').'</label>';
-                }
-                $required   =   $form_builder_item->field_required == 1 ? ' required' : '';
-                switch ($form_builder_item->type) {
-                    case 'text':
-                        echo '<input id="tzportfolio-form-builder-'.$form_builder_item->field_name.'" class="w-100 uk-input" type="text" name="tzportfolio-form-builder-['.$form_builder_item->field_name.']" placeholder="'.$form_builder_item->field_placeholder.'"'.$required.' />';
-                        break;
-                    case 'email':
-                        echo '<input id="tzportfolio-form-builder-'.$form_builder_item->field_name.'" class="w-100 uk-input" type="email" name="tzportfolio-form-builder-['.$form_builder_item->field_name.']" placeholder="'.$form_builder_item->field_placeholder.'"'.$required.' />';
-                        break;
-                    case 'phone':
-                        echo '<input id="tzportfolio-form-builder-'.$form_builder_item->field_name.'" class="w-100 uk-input" type="phone" name="tzportfolio-form-builder-['.$form_builder_item->field_name.']" placeholder="'.$form_builder_item->field_placeholder.'"'.$required.' />';
-                        break;
-                    case 'textarea':
-                        echo '<textarea id="tzportfolio-form-builder-'.$form_builder_item->field_name.'" class="w-100 uk-textarea" name="tzportfolio-form-builder-['.$form_builder_item->field_name.']" placeholder="'.$form_builder_item->field_placeholder.'" rows="5"'.$required.'></textarea>';
-                        break;
-                    case 'select':
-                        echo '<select id="tzportfolio-form-builder-'.$form_builder_item->field_name.'" class="w-100 uk-select" name="tzportfolio-form-builder-['.$form_builder_item->field_name.']"'.$required.'>';
-                        foreach ($form_builder_item->field_options as $key_opt => $field_option) {
-                            $selected   =   $field_option->opt_required == 1 ? ' selected' : '';
-                            echo '<option value="'.$field_option->opt_value.'"'.$selected.'>'.$field_option->opt_text.'</option>';
-                        }
-                        echo '</select>';
-                        break;
-                    case 'checkbox':
-                        foreach ($form_builder_item->field_options as $key_opt => $field_option) {
-                            $checked   =   $field_option->opt_required == 1 ? ' checked' : '';
-                            echo '<div class="form-check">';
-                            echo '<input class="form-check-input" type="checkbox" value="'.$field_option->opt_value.'" name="tzportfolio-form-builder-['.$form_builder_item->field_name.']" id="tzportfolio-form-builder-checkbox-'.$form_builder_item->field_name.'-'.$key_opt.'"'.$checked.'>';
-                            echo '<label class="form-check-label" for="tzportfolio-form-builder-checkbox-'.$form_builder_item->field_name.'-'.$key_opt.'">'.$field_option->opt_text.'</label>';
-                            echo '</div>';
-                        }
-                        break;
-                    case 'radio':
-                        foreach ($form_builder_item->field_options as $key_opt => $field_option) {
-                            $checked   =   $field_option->opt_required == 1 ? ' checked' : '';
-                            echo '<div class="form-check">';
-                            echo '<input class="form-check-input" type="radio" value="'.$field_option->opt_value.'" name="tzportfolio-form-builder-['.$form_builder_item->field_name.']" id="tzportfolio-form-builder-checkbox-'.$form_builder_item->field_name.'-'.$key_opt.'"'.$checked.'>';
-                            echo '<label class="form-check-label" for="tzportfolio-form-builder-checkbox-'.$form_builder_item->field_name.'-'.$key_opt.'">'.$field_option->opt_text.'</label>';
-                            echo '</div>';
-                        }
-                        break;
-                    case 'date':
-                        echo '<input id="tzportfolio-form-builder-'.$form_builder_item->field_name.'" class="w-100 form-control" type="date" name="tzportfolio-form-builder-['.$form_builder_item->field_name.']"'.$required.' />';
-                        break;
-                    case 'range':
-                        echo '<input id="tzportfolio-form-builder-'.$form_builder_item->field_name.'" class="w-100 form-range" type="range" name="tzportfolio-form-builder-['.$form_builder_item->field_name.']" min="'.$form_builder_item->field_min.'" max="'.$form_builder_item->field_max.'" step="'.$form_builder_item->field_step.'"'.$required.' />';
-                        break;
-                    case 'number':
-                        echo '<input id="tzportfolio-form-builder-'.$form_builder_item->field_name.'" class="w-100 form-control" type="number" name="tzportfolio-form-builder-['.$form_builder_item->field_name.']" min="'.$form_builder_item->field_min.'" max="'.$form_builder_item->field_max.'" step="'.$form_builder_item->field_step.'"'.$required.' />';
-                        break;
-                }
-                echo '</div>';
-            endforeach;
-            echo '</div>';
-            if ($form_builder->enable_captcha == 1) :
-                echo '<div class="uk-margin">';
-                if ($form_builder->captcha_type == 'recaptcha') {
-                    PluginHelper::importPlugin('captcha', 'recaptcha');
-                    $recaptcha = Factory::getApplication()->triggerEvent('onDisplay', array(null, 'tzportfolio_form_builder_recaptcha' , 'tzportfolio-form-builder-recaptcha'));
-                    echo (isset($recaptcha[0])) ? $recaptcha[0] : '<p class="uk-alert-danger">' . \Joomla\CMS\Language\Text::_('TZPORTFOLIO_RECAPTCHA_NOT_INSTALLED') . '</p>';
-                } elseif ($form_builder->captcha_type == 'invisible-recaptcha') {
-                    PluginHelper::importPlugin('captcha', 'recaptcha_invisible');
-                    $recaptcha = Factory::getApplication()->triggerEvent('onDisplay', array(null, 'tzportfolio_form_builder_invisible_recaptcha' , 'tzportfolio-form-builder-invisible-recaptcha'));
-                    echo (isset($recaptcha[0])) ? $recaptcha[0] : '<p class="uk-alert-danger">' . \Joomla\CMS\Language\Text::_('TZPORTFOLIO_RECAPTCHA_NOT_INSTALLED') . '</p>';
-                } else {
-                    $value1 =   rand(1,100);
-                    $value2 =   rand(1,100);
-                    $mainframe =Factory::getApplication();
-                    $mainframe->setUserState( "tzportfolio-formbuilder-recaptcha.value1", $value1 );
-                    $mainframe->setUserState( "tzportfolio-formbuilder-recaptcha.value2", $value2 );
-                    echo '<div class="tzportfolio-formbuilder-recaptcha">'.($value1 . ' + ' . $value2 .' = ?').'</div>';
-                    echo '<div class="tzportfolio-formbuilder-recaptcha-result"><input type="text" name="tzportfolio-form-captcha" class="uk-input" placeholder="'.($value1 . ' + ' . $value2 .' = ?').'"></div>';
-                }
-                echo '<input type="hidden" name="captcha_type" value="'.$form_builder->captcha_type.'">';
-                echo '</div>';
-            endif;
-            echo '<input type="hidden" class="token" name="'.\Joomla\CMS\Session\Session::getFormToken().'" value="1">';
-            echo '<button type="submit" class="tzportfolio-form-builer-submit uk-margin-top uk-button uk-button-default '.$form_builder->submit_class.'">Submit</button>';
-            echo '<div class="tzportfolio-formbuilder-status uk-margin"></div>';
-            echo '</form>';
-            echo '</div>';
+$esc        = static function($value){
+    return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
+};
+$classes    = static function($value){
+    $result = array();
+    foreach(preg_split('/\s+/', trim((string) $value)) as $class){
+        if(preg_match('/^[A-Za-z_][A-Za-z0-9_-]*$/', $class)){
+            $result[]   = $class;
         }
     }
+    return implode(' ', $result);
+};
+$columns    = static function($item){
+    $result = array();
+    foreach(array('column_lg' => array('col-lg-', 2), 'column_md' => array('col-md-', 2),
+                'column_sm' => array('col-sm-', 1), 'column' => array('col-', 1)) as $key => $rule){
+        $count      = isset($item -> $key) ? (int) $item -> $key : 0;
+        $count      = in_array($count, array(1, 2, 3, 4, 6, 12), true) ? $count : $rule[1];
+        $result[]   = $rule[0] . (12 / $count);
+    }
+    return implode(' ', $result);
+};
+
+$id         = $this -> formId;
+$title      = trim((string) ($form -> title ?? ''));
+$heading    = in_array($form -> title_element ?? '', array('h1', 'h2', 'h3', 'h4', 'h5', 'h6'), true) ? $form -> title_element : 'h3';
+$custom     = $classes($form -> custom_class ?? '');
+$gutter     = $classes($form -> gutter ?? '');
+$submit     = $classes($form -> submit_class ?? '');
+$name       = trim((string) ($form -> recipient_name ?? ''));
+$about      = trim((string) ($form -> recipient_description ?? ''));
+$image      = trim((string) ($form -> recipient_image ?? ''));
+
+if($image !== ''){
+    $image  = HTMLHelper::_('cleanImageURL', $image) -> url;
+    if(!preg_match('#^(https?:)?//#i', $image)){
+        $image  = Uri::root() . ltrim($image, '/');
+    }
 }
+?>
+<div id="<?php echo $esc($id); ?>" class="tz-portfolio-form-builder<?php echo $custom ? ' ' . $custom : ''; ?>">
+    <?php if($title !== ''){ ?>
+    <<?php echo $heading; ?> class="tz-form_builder-title mb-3"><?php echo $esc($title); ?></<?php echo $heading; ?>>
+    <?php } ?>
+
+    <?php if($name !== '' || $about !== '' || $image !== '' || !empty($form -> recipient_contact_options)){ ?>
+    <div class="vendor-container">
+        <?php if($name !== '' || $about !== '' || $image !== ''){ ?>
+        <div class="row gx-4 align-items-center mb-4">
+            <?php if($image !== ''){ ?>
+            <div class="vendor-avatar col-auto"><img class="rounded-pill" src="<?php echo $esc($image); ?>" alt="<?php echo $esc($name); ?>" loading="lazy" /></div>
+            <?php } ?>
+            <div class="vendor-info col">
+                <?php if($name !== ''){ ?>
+                <h3 class="vendor-name mb-1"><?php echo $esc($name); ?></h3>
+                <?php } ?>
+                <?php if($about !== ''){ ?>
+                <div class="vendor-description"><?php echo nl2br($esc($about)); ?></div>
+                <?php } ?>
+            </div>
+        </div>
+        <?php } ?>
+        <?php if(!empty($form -> recipient_contact_options) && (is_object($form -> recipient_contact_options) || is_array($form -> recipient_contact_options))){
+            foreach($form -> recipient_contact_options as $contact){
+                if(!is_object($contact) || trim((string) ($contact -> contact_text ?? '')) === ''){
+                    continue;
+                }
+                $icon   = $classes($contact -> contact_icon ?? ''); ?>
+        <div class="recipient_contact_option">
+            <div class="row gx-3 align-items-center">
+                <?php if($icon){ ?>
+                <div class="recipient-icon col-auto"><i class="<?php echo $icon; ?>" aria-hidden="true"></i></div>
+                <?php } ?>
+                <div class="recipient-text col"><?php echo $esc($contact -> contact_text); ?></div>
+            </div>
+        </div>
+        <?php }
+        } ?>
+    </div>
+    <?php } ?>
+
+    <form class="tzportfolio-form-builder mt-4" method="post" action="<?php echo $esc(Uri::getInstance() -> toString()); ?>">
+        <div class="row<?php echo $gutter ? ' ' . $gutter : ''; ?>">
+        <?php foreach($this -> fields as $fieldName => $field){
+            $fieldId    = $id . '-' . $fieldName;
+            $inputName  = 'tzportfolio-form-builder-[' . $fieldName . ']';
+            $label      = trim((string) ($field -> field_label ?? ''));
+            $required   = $field -> required ? ' required' : '';
+            $holder     = trim((string) ($field -> field_placeholder ?? ''));
+            $holder     = $holder !== '' ? ' placeholder="' . $esc($holder) . '"' : '';
+            $grouped    = in_array($field -> type, array('checkbox', 'radio'), true);
+            $range      = '';
+            foreach(array('field_min' => 'min', 'field_max' => 'max', 'field_step' => 'step') as $key => $attribute){
+                if(isset($field -> $key) && is_numeric($field -> $key)){
+                    $range  .= ' ' . $attribute . '="' . $esc($field -> $key) . '"';
+                }
+            }
+            ?>
+            <div class="<?php echo $columns($field); ?> mb-3">
+                <?php if($label !== ''){ ?>
+                <<?php echo $grouped ? 'div' : 'label for="' . $esc($fieldId) . '"'; ?> class="form-label"><?php echo $esc($label);
+                    echo $field -> required ? ' <span class="text-danger" aria-hidden="true">*</span>' : ''; ?></<?php echo $grouped ? 'div' : 'label'; ?>>
+                <?php }
+                switch($field -> type){
+                    case 'textarea': ?>
+                <textarea id="<?php echo $esc($fieldId); ?>" class="form-control" name="<?php echo $esc($inputName); ?>" rows="5"<?php echo $holder . $required; ?>></textarea>
+                        <?php break;
+                    case 'select': ?>
+                <select id="<?php echo $esc($fieldId); ?>" class="form-select" name="<?php echo $esc($inputName); ?>"<?php echo $required; ?>>
+                    <?php foreach($field -> options as $option){ ?>
+                    <option value="<?php echo $esc($option -> value); ?>"<?php echo $option -> selected ? ' selected' : ''; ?>><?php echo $esc($option -> text); ?></option>
+                    <?php } ?>
+                </select>
+                        <?php break;
+                    case 'checkbox':
+                    case 'radio':
+                        foreach($field -> options as $key => $option){ ?>
+                <div class="form-check">
+                    <input class="form-check-input" type="<?php echo $field -> type; ?>" value="<?php echo $esc($option -> value); ?>" name="<?php
+                        echo $esc($inputName . ($field -> type == 'checkbox' ? '[]' : '')); ?>" id="<?php echo $esc($fieldId . '-' . $key); ?>"<?php
+                        echo $option -> selected ? ' checked' : ''; echo $field -> type == 'radio' ? $required : ''; ?>>
+                    <label class="form-check-label" for="<?php echo $esc($fieldId . '-' . $key); ?>"><?php echo $esc($option -> text); ?></label>
+                </div>
+                        <?php }
+                        break;
+                    case 'range': ?>
+                <input id="<?php echo $esc($fieldId); ?>" class="form-range" type="range" name="<?php echo $esc($inputName); ?>"<?php echo $range . $required; ?> />
+                        <?php break;
+                    default:
+                        $types  = array('text' => 'text', 'email' => 'email', 'phone' => 'tel', 'date' => 'date', 'number' => 'number'); ?>
+                <input id="<?php echo $esc($fieldId); ?>" class="form-control" type="<?php echo $types[$field -> type] ?? 'text'; ?>" name="<?php
+                    echo $esc($inputName); ?>"<?php echo ($field -> type == 'number' ? $range : '') . ($field -> type == 'date' ? '' : $holder) . $required; ?> />
+                <?php } ?>
+            </div>
+        <?php } ?>
+        </div>
+
+        <?php if($this -> captcha === ''){
+            $sum    = $this -> captchaNumbers[0] . ' + ' . $this -> captchaNumbers[1] . ' = ?'; ?>
+        <div class="mb-3">
+            <label class="form-label tzportfolio-formbuilder-recaptcha" for="<?php echo $esc($id); ?>-captcha"><?php echo $esc($sum); ?></label>
+            <div class="tzportfolio-formbuilder-recaptcha-result">
+                <input id="<?php echo $esc($id); ?>-captcha" type="text" inputmode="numeric" autocomplete="off" name="tzportfolio-form-captcha" class="form-control" required>
+            </div>
+        </div>
+        <?php }elseif($this -> captcha){ ?>
+        <div class="mb-3">
+            <?php try {
+                echo Captcha::getInstance($this -> captcha, array('namespace' => 'tzportfolio_form_builder'))
+                    -> display('tzportfolio_form_builder_captcha', $id . '-captcha', 'required');
+            } catch (\Throwable $e) {
+                echo '<p class="alert alert-danger">' . Text::_('TZPORTFOLIO_RECAPTCHA_NOT_INSTALLED') . '</p>';
+            } ?>
+        </div>
+        <?php } ?>
+
+        <input type="hidden" name="tzportfolio_form_builder_article" value="<?php echo (int) $this -> item -> id; ?>">
+        <?php echo HTMLHelper::_('form.token'); ?>
+        <button type="submit" class="tzportfolio-form-builer-submit mt-3 <?php echo $submit ?: 'btn btn-primary'; ?>"><?php echo Text::_('JSUBMIT'); ?></button>
+        <div class="tzportfolio-formbuilder-status mt-3" role="status" aria-live="polite"></div>
+    </form>
+</div>

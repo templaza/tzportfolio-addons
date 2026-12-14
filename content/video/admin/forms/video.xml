@@ -5,7 +5,7 @@
         <fields name="video">
             <fieldset addfieldprefix="\TemPlaza\Component\TZ_Portfolio\Administrator\Field" name="basic">
                 <field type="text" name="title"
-                       label="COM_TZ_PORTFOLIO_PLUS_LABEL_TITLE"/>
+                       label="JGLOBAL_TITLE"/>
                 <field type="list" name="title_element" default="h3" showon="title!:"
                        label="TZPORTFOLIO_ADDON_HTML_ELEMENT">
                     <option value="h1">h1</option>
