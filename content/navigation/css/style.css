@@ -1,3 +1,28 @@
-.music-pager.pager{
-    margin-top: 0;
+.tp-article-navigation .pager {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem 1rem;
+    justify-content: space-between;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.tp-article-navigation .pager .next {
+    margin-inline-start: auto;
+    text-align: end;
+}
+
+.tp-article-navigation .pager a {
+    display: inline-block;
+    padding: .375rem .75rem;
+    overflow-wrap: anywhere;
+    text-decoration: none;
+    border: 1px solid currentColor;
+    border-radius: .375rem;
+}
+
+.tp-article-navigation .pager a:hover,
+.tp-article-navigation .pager a:focus-visible {
+    text-decoration: underline;
 }
