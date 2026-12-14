@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<extension version="3.0" type="tz_portfolio_plus-plugin" group="mediatype" method="upgrade">
+<extension version="4.1" type="tz_portfolio-addon" group="mediatype" method="upgrade">
     <name>plg_mediatype_video</name>
     <author>DuongTVTemPlaza</author>
     <creationDate>October 06th 2015</creationDate>
@@ -7,24 +7,24 @@
     <license>GNU/GPL v2 or later http://www.gnu.org/licenses/gpl-2.0.html</license>
     <authorEmail>support@templaza.com</authorEmail>
     <authorUrl>www.templaza.com/</authorUrl>
-    <version>1.0.2</version>
+    <version>1.1.0</version>
     <description>PLG_MEDIATYPE_VIDEO_IMAGE_XML_DESCRIPTION</description>
 
+    <tpTargetPlatforms>
+        <tpTargetPlatform name="com_tz_portfolio" version="4.*"/>
+    </tpTargetPlatforms>
+    <namespace path="src/">TemPlaza\Component\TZ_Portfolio\AddOn\Mediatype\Video</namespace>
     <files>
-        <filename plugin="video">video.php</filename>
-        <filename>controller.php</filename>
-        <filename>index.html</filename>
+        <folder addon="video">services</folder>
         <folder>admin</folder>
-        <folder>js</folder>
         <folder>language</folder>
-        <folder>models</folder>
-        <folder>modules</folder>
+        <folder>src</folder>
         <folder>tmpl</folder>
-        <folder>views</folder>
+        <filename>index.html</filename>
     </files>
 
     <config>
-        <fields name="params" addfieldpath="administrator/components/com_tz_portfolio_plus/models/fields">
+        <fields name="params" addfieldprefix="\TemPlaza\Component\TZ_Portfolio\Administrator\Field">
             <!-- Parameters for back-end -->
             <fieldset name="basic">
                 <field type="text" name="video_thumbnail_file_size"
@@ -32,11 +32,11 @@
                        label="PLG_MEDIATYPE_VIDEO_THUMBNAIL_FILE_SIZE_LABEL"
                        description="PLG_MEDIATYPE_VIDEO_THUMBNAIL_FILE_SIZE_DESC"/>
                 <field type="text" name="video_thumbnail_file_type"
-                       default="bmp,gif,jpg,jpeg,png,BMP,GIF,JPG,JPEG,PNG"
+                       default="gif,jpg,jpeg,png,webp"
                        label="PLG_MEDIATYPE_VIDEO_THUMBNAIL_FILE_TYPES_LABEL"
                        description="PLG_MEDIATYPE_VIDEO_THUMBNAIL_FILE_TYPES_DESC"/>
                 <field type="text" name="video_thumbnail_mime_type"
-                       default="image/jpeg,image/gif,image/png,image/bmp"
+                       default="image/jpeg,image/gif,image/png,image/webp"
                        label="PLG_MEDIATYPE_VIDEO_THUMBNAIL_LEGAL_MIME_TYPE_LABEL"
                        description="PLG_MEDIATYPE_VIDEO_THUMBNAIL_LEGAL_MIME_TYPE_DESC"/>
                 <field type="tzmultiplefield" name="video_thumbnail_size"
