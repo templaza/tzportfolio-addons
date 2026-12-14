@@ -37,6 +37,7 @@ class HtmlView extends BaseHtmlView
     protected $params       = null;
     protected $addonId      = 0;
     protected $currency     = null;
+    protected $goal         = 0;
     protected $donated      = array('countDonate' => 0, 'sumDonate' => 0.0);
     protected $event        = array('has' => false, 'running' => true, 'end' => 0, 'remaining' => 0);
     protected $showEvent    = false;
@@ -59,8 +60,14 @@ class HtmlView extends BaseHtmlView
             $this -> showDonate = $this -> event['running'] && $params -> get('show_article_donate', 0);
 
             if($this -> showDonate){
+                $goal   = $itemParams -> get('tz_crt_goal_money');
+
+                $this -> goal       = max(0, (float) ($goal !== null && $goal !== '' ? $goal : $params -> get('tz_crt_goal_money', 0)));
                 $this -> currency   = $model -> getCurrency();
                 $this -> donated    = $model -> getDonated();
+
+                // An article without a goal and without donations is not a cause
+                $this -> showDonate = $this -> goal > 0 || $this -> donated['countDonate'] > 0;
             }
             if($this -> showEvent || $this -> showDonate){
                 CharityHelper::useAssets($params, true);

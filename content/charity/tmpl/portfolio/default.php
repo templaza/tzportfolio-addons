@@ -21,8 +21,7 @@ if(!$this -> item || (!$this -> showEvent && !$this -> showDonate)){
 
 $params = $this -> params;
 $status = (int) $params -> get('tz_crt_donated_status', 0);
-$goal   = isset($this -> item -> params) && is_object($this -> item -> params) && $this -> item -> params -> get('tz_crt_goal_money') !== null
-    ? $this -> item -> params -> get('tz_crt_goal_money') : $params -> get('tz_crt_goal_money', 0);
+$goal   = $this -> goal;
 ?>
 <?php if($this -> showEvent): ?>
     <?php echo CharityHelper::renderCountdown($this -> event, 'h5'); ?>

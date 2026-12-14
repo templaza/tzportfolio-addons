@@ -33,8 +33,7 @@ $itemParams = isset($item -> params) && is_object($item -> params) ? $item -> pa
 $currency   = $this -> currency;
 $id         = 'tz-charity-' . (int) $item -> id;
 $status = (int) $params -> get('tz_crt_donated_status', 0);
-$goal   = isset($this -> item -> params) && is_object($this -> item -> params) && $this -> item -> params -> get('tz_crt_goal_money') !== null
-    ? $this -> item -> params -> get('tz_crt_goal_money') : $params -> get('tz_crt_goal_money', 0);
+$goal   = $this -> goal;
 
 // Donations go straight to PayPal; PayPal then tells the site about the payment (IPN), which is what gets recorded
 $paypalEmail    = trim((string) $params -> get('paypalEmail', ''));
