@@ -1,110 +1,115 @@
-jQuery( document ).ready( function( $ ) {
-    var feature_addon_onprepare = function ($this, $copy = false) {
-        var $id         =   $this.data('group').replace('tzportfolio_addon_features', '');
-        var $text       =   'Item '+$id;
-        if ($this.find('#jform_addon__feature__tzportfolio_addon_features__tzportfolio_addon_features'+$id+'__title').val()) {
-            $text       =   $this.find('#jform_addon__feature__tzportfolio_addon_features__tzportfolio_addon_features'+$id+'__title').val();
-        } else if ($this.find('#jform_addon__feature__tzportfolio_addon_features__tzportfolio_addon_features'+$id+'__feature_type').val() === 'divider') {
-            $text       =   'Divider '+$id;
-        }
-        var $container  =   $("<div class=\"tz-addon-accordion-container\"></div>");
-        var $title      =   $('<h5 class="tz-addon-accordion-title"><a href="#">'+$text+'</a></h5>');
-        $this.find('>.btn-toolbar').after($container);
-        $this.find('>.btn-toolbar').after($title);
+/**
+ * TZ Portfolio - Feature add-on, article form.
+ * Folds each feature box of the list under its title. A new box starts as a copy of the one before it.
+ */
+(function (document) {
+    'use strict';
 
-        $this.find('>.control-group').each(function (i, el){
-            if ($copy && !$this.prev().hasClass('subform-repeatable-template-section')) {
-                var $item_el    =   $(this).find('>.controls [name^="jform\[addon\]\[feature\]\[tzportfolio_addon_features\]\['+$this.data('group')+'\]"]');
-                if ($item_el.attr('id')) {
-                    var $name   =   $item_el.attr('id').replace('jform_addon__feature__tzportfolio_addon_features__'+$this.data('group')+'__','');
-                    $item_el.val($this.prev().find('[name="jform\[addon\]\[feature\]\[tzportfolio_addon_features\]\['+$this.prev().data('group')+'\]\['+$name+'\]"]').val());
-                    if( $item_el.prop('type') == 'select-one' ) {
-                        $item_el.trigger("liszt:updated").trigger('change');
-                    }
+    var BASE = 'tzportfolio_addon_features',
+        CONTROLS = 'input, select, textarea';
 
-                    if ($item_el.hasClass('typoData')) {
-                        var font_el =   $(this).find('.tzfont-container');
-                        var values  =   $.parseJSON($item_el.val());
-                        var base_id =   $item_el.data('id');
-                        font_el.find('.' + base_id + '_fontfamily').val(values.fontFamily).trigger("liszt:updated").trigger('change');
-                        font_el.find('.' + base_id + '_fontweight').val(values.fontWeight).trigger("liszt:updated").trigger('change');
-                        font_el.find('.' + base_id + '_fontsize').val(values.fontSize);
-                        font_el.find('.' + base_id + '_lineheight').val(values.lineHeight);
-                        font_el.find('.' + base_id + '_fontstyle').val(values.fontStyle).trigger("liszt:updated").trigger('change');
-                        font_el.find('.' + base_id + '_letterspacing').val(values.letterSpacing).trigger("liszt:updated").trigger('change');
-                        font_el.find('.' + base_id + '_text_transform').val(values.textTransform).trigger("liszt:updated").trigger('change');
-                        font_el.find('.' + base_id + '_text_decoration').val(values.textDecoration).trigger("liszt:updated").trigger('change');
-                    }
+    function label(row) {
+        var input = row.querySelector('[name$="[title]"]'),
+            index = (row.getAttribute('data-group') || '').replace(BASE, ''),
+            item = (window.Joomla && Joomla.Text && Joomla.Text._('PLG_CONTENT_FEATURE_ITEM')) || 'Item';
 
-                    if ($item_el.hasClass('pm-data')) {
-                        var box_el  =   $(this).find('.tzportfolio-box-responsive');
-                        var values  =   $.parseJSON($item_el.val());
-                        box_el.find('.tzportfolio-box').each(function (i, group) {
-                            $(group).find('input').each(function (i, pmbox){
-                                console.log(values.md.top);
-                                if ($(pmbox).parent().parent().hasClass('md')) {
-                                    if ($(pmbox).hasClass('pm-top')) {
-                                        $(pmbox).val(values.md.top);
-                                    }
-                                    else if ($(pmbox).hasClass('pm-right')) {
-                                        $(pmbox).val(values.md.right);
-                                    }
-                                    else if ($(pmbox).hasClass('pm-bottom')) {
-                                        $(pmbox).val(values.md.bottom);
-                                    } else {
-                                        $(pmbox).val(values.md.left);
-                                    }
-                                }
-                                if ($(pmbox).parent().parent().hasClass('sm')) {
-                                    if ($(pmbox).hasClass('pm-top')) {
-                                        $(pmbox).val(values.sm.top);
-                                    }
-                                    else if ($(pmbox).hasClass('pm-right')) {
-                                        $(pmbox).val(values.sm.right);
-                                    }
-                                    else if ($(pmbox).hasClass('pm-bottom')) {
-                                        $(pmbox).val(values.sm.bottom);
-                                    } else {
-                                        $(pmbox).val(values.sm.left);
-                                    }
-                                }
-                                if ($(pmbox).parent().parent().hasClass('xs')) {
-                                    if ($(pmbox).hasClass('pm-top')) {
-                                        $(pmbox).val(values.xs.top);
-                                    }
-                                    else if ($(pmbox).hasClass('pm-right')) {
-                                        $(pmbox).val(values.xs.right);
-                                    }
-                                    else if ($(pmbox).hasClass('pm-bottom')) {
-                                        $(pmbox).val(values.xs.bottom);
-                                    } else {
-                                        $(pmbox).val(values.xs.left);
-                                    }
-                                }
-                            });
+        return input && input.value.trim() !== '' ? input.value.trim() : item + ' ' + (parseInt(index, 10) + 1 || '');
+    }
 
-                        });
-                    }
+    function groups(row) {
+        var container = row.querySelector(':scope > .tz-addon-accordion-container') || row;
 
-                }
+        return Array.prototype.slice.call(container.querySelectorAll(':scope > .control-group'));
+    }
+
+    // The same fields come in the same order in every row
+    function copy(from, to) {
+        var source = groups(from), target = groups(to);
+
+        target.forEach(function (group, i) {
+            if (!source[i]) {
+                return;
             }
-            $(this).detach().appendTo($container);
+
+            var a = source[i].querySelectorAll(CONTROLS),
+                b = group.querySelectorAll(CONTROLS);
+
+            Array.prototype.forEach.call(b, function (control, j) {
+                if (!a[j] || control.type === 'file' || control.type !== a[j].type) {
+                    return;
+                }
+
+                if (control.type === 'checkbox' || control.type === 'radio') {
+                    control.checked = a[j].checked;
+                } else {
+                    control.value = a[j].value;
+                }
+                control.dispatchEvent(new Event('change', {bubbles: true}));
+            });
         });
-        $title.on('click', function (e){
-            e.preventDefault();
-            if ($this.hasClass('active')) {
-                $this.removeClass('active');
-            } else {
-                $this.addClass('active');
+    }
+
+    function prepare(row, isNew) {
+        if (!row || row.getAttribute('data-base-name') !== BASE || row.querySelector(':scope > .tz-addon-accordion-container')) {
+            return;
+        }
+
+        var previous = row.previousElementSibling;
+
+        if (isNew && previous && previous.getAttribute('data-base-name') === BASE) {
+            copy(previous, row);
+        }
+
+        var container = document.createElement('div'),
+            title = document.createElement('h5'),
+            button = document.createElement('button'),
+            toolbar = row.querySelector(':scope > .btn-toolbar');
+
+        container.className = 'tz-addon-accordion-container';
+        title.className = 'tz-addon-accordion-title';
+        button.type = 'button';
+        button.textContent = label(row);
+        button.setAttribute('aria-expanded', isNew ? 'true' : 'false');
+        title.appendChild(button);
+
+        groups(row).forEach(function (group) {
+            container.appendChild(group);
+        });
+
+        if (toolbar) {
+            toolbar.after(title, container);
+        } else {
+            row.prepend(title, container);
+        }
+
+        if (isNew) {
+            row.classList.add('active');
+        }
+
+        button.addEventListener('click', function () {
+            button.setAttribute('aria-expanded', row.classList.toggle('active') ? 'true' : 'false');
+        });
+
+        container.addEventListener('input', function (event) {
+            if (event.target.matches('[name$="[title]"]')) {
+                button.textContent = label(row);
             }
         });
     }
-    $('[data-base-name="tzportfolio_addon_features"]').each(function (i, el) {
-        feature_addon_onprepare($(el));
+
+    function init() {
+        Array.prototype.forEach.call(document.querySelectorAll('[data-base-name="' + BASE + '"]'), function (row) {
+            prepare(row, false);
+        });
+    }
+
+    document.addEventListener('subform-row-add', function (event) {
+        prepare(event.detail && event.detail.row, true);
     });
-    $(document).on('subform-row-add', function(event, row){
-        if ($(row).data('base-name')==='tzportfolio_addon_features') {
-            feature_addon_onprepare($(row),true);
-        }
-    });
-});
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+})(document);

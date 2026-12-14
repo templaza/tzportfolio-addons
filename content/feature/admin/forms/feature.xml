@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <form>
     <!-- Form's field for article's create or edit view -->
-    <fields name="addon">
+    <fields name="content">
         <fields name="feature">
-            <fieldset addfieldpath="/administrator/components/com_tz_portfolio_plus/models/fields" name="basic">
+            <fieldset addfieldprefix="\TemPlaza\Component\TZ_Portfolio\Administrator\Field" name="basic">
                 <field type="textarea" name="title"
-                       label="COM_TZ_PORTFOLIO_PLUS_LABEL_TITLE"/>
+                       label="COM_TZ_PORTFOLIO_LABEL_TITLE"/>
                 <field type="list" name="title_element" default="h3" showon="title!:"
                        label="TZPORTFOLIO_ADDON_HTML_ELEMENT">
                     <option value="h1">h1</option>
@@ -128,7 +128,7 @@
                 <field type="text" name="custom_class"
                        label="TZPORTFOLIO_ADDON_CONTENT_CLASS"/>
                 <field name="feature_item_note" type="note" label="TZPORTFOLIO_ADDON_FEATURE_ITEMS" />
-                <field name="tzportfolio_addon_features" type="subform" formsource="components/com_tz_portfolio_plus/addons/content/feature/admin/models/forms/feature_item.xml" multiple="true" label="TZPORTFOLIO_ADDON_FEATURE_ADD_ITEM" />
+                <field name="tzportfolio_addon_features" type="subform" formsource="components/com_tz_portfolio/add-ons/content/feature/admin/forms/feature_item.xml" multiple="true" label="TZPORTFOLIO_ADDON_FEATURE_ADD_ITEM" />
             </fieldset>
         </fields>
     </fields>
