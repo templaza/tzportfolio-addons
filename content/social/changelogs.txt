@@ -1,3 +1,9 @@
+Change logs of Social addon version 1.1.0
+
+- Update to the TZ Portfolio 5 add-on structure
+- Replace the buttons loaded from the social networks with plain share links (no third-party script, no tracking)
+- Remove the Google +1 button (the service was closed)
+
 Change logs of Social addon version 1.0.1
 
 - Fix error link for social

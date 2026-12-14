@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<extension version="3.0" type="tz_portfolio_plus-plugin" group="content" method="upgrade">
+<extension version="4.1" type="tz_portfolio-addon" group="content" method="upgrade">
 	<name>plg_content_social</name>
 	<author>DuongTVTemPlaza</author>
 	<creationDate>Aug, 09th 2012</creationDate>
@@ -7,18 +7,21 @@
 	<license>GNU General Public License version 2 or later; see LICENSE.txt</license>
 	<authorEmail>support@templaza.com</authorEmail>
 	<authorUrl>www.templaza.com</authorUrl>
-	<version>1.0.1</version>
+	<version>1.1.0</version>
 	<description>PLG_CONTENT_SOCIAL_XML_DESCRIPTION</description>
 
+	<tpTargetPlatforms>
+		<tpTargetPlatform name="com_tz_portfolio" version="4.*"/>
+	</tpTargetPlatforms>
+	<namespace path="src/">TemPlaza\Component\TZ_Portfolio\AddOn\Content\Social</namespace>
 	<files>
-		<filename plugin="social">social.php</filename>
-		<filename>controller.php</filename>
-		<filename>index.html</filename>
+		<folder addon="social">services</folder>
 		<folder>admin</folder>
 		<folder>css</folder>
 		<folder>language</folder>
-		<folder>models</folder>
-		<folder>views</folder>
+		<folder>src</folder>
+		<folder>tmpl</folder>
+		<filename>index.html</filename>
 	</files>
 
 	<config>
@@ -27,7 +30,7 @@
 				<!-- Start article options -->
 				<field type="spacer" name="spacer_article_name"
 					   class="alert alert-warning btn-block"
-					   label="COM_TZ_PORTFOLIO_PLUS_ATTRIBS_FIELDSET_LABEL"/>
+					   label="PLG_CONTENT_SOCIAL_OPTIONS_LABEL"/>
 				<field name="show_twitter_button"
 					   type="radio" class="btn-group switch"
 					   default="1"
@@ -41,14 +44,6 @@
 					   default="1"
 					   label="PLG_CONTENT_SOCIAL_SHOW_FACEBOOK_BUTTON_LABEL"
 					   description="PLG_CONTENT_SOCIAL_SHOW_FACEBOOK_BUTTON_DESC">
-					<option value="0">JHIDE</option>
-					<option value="1">JSHOW</option>
-				</field>
-				<field name="show_google_button"
-					   type="radio" class="btn-group switch"
-					   default="1"
-					   label="PLG_CONTENT_SOCIAL_SHOW_GOOGLE_BUTTON_LABEL"
-					   description="PLG_CONTENT_SOCIAL_SHOW_GOOGLE_BUTTON_DESC">
 					<option value="0">JHIDE</option>
 					<option value="1">JSHOW</option>
 				</field>
