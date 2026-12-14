@@ -24,17 +24,28 @@
 // No direct access.
 defined('_JEXEC') or die;
 
-if(isset($item) && $item){
-    if(isset($quote) && $quote){
-        ?>
-    <div class="TzQuote uk-card-body">
-        <blockquote cite="#">
-            <?php if($params -> get('show_quote_text',1)):?>
-                <p class="uk-margin-small-bottom"><?php echo $quote -> text;?></p>
-            <?php endif;?>
-            <?php if($params -> get('show_quote_author',1)):?>
-                <footer><?php echo $quote -> author;?></footer>
-            <?php endif;?>
-        </blockquote>
-    </div>
-<?php } } ?>
+$quote  = isset($item, $quote) && $item ? $quote : null;
+
+if(!$quote){
+    return;
+}
+
+$text   = isset($quote -> text) ? trim((string) $quote -> text) : '';
+$author = isset($quote -> author) ? trim((string) $quote -> author) : '';
+$showText   = $text !== '' && $params -> get('show_quote_text', 1);
+$showAuthor = $author !== '' && $params -> get('show_quote_author', 1);
+
+if(!$showText && !$showAuthor){
+    return;
+}
+?>
+<div class="TzQuote">
+    <figure class="mb-0">
+        <?php if($showText): // Editor text, filtered by Joomla's text filters when the article is saved ?>
+        <blockquote class="blockquote"><?php echo $text; ?></blockquote>
+        <?php endif; ?>
+        <?php if($showAuthor): ?>
+        <figcaption class="blockquote-footer mb-0"><?php echo htmlspecialchars($author, ENT_QUOTES, 'UTF-8'); ?></figcaption>
+        <?php endif; ?>
+    </figure>
+</div>
