@@ -28,7 +28,8 @@ use Joomla\CMS\Language\Text;
 
 $count  = count($this -> songs);
 
-if(!$this -> item || empty($this -> item -> id)){
+// An article without songs shows no count
+if(!$this -> item || empty($this -> item -> id) || !$count){
     return;
 }
 ?>
