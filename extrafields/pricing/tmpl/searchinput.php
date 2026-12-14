@@ -1,114 +1,99 @@
 <?php
 /*------------------------------------------------------------------------
 
-# Pricing Add-on
+# TZ Portfolio Extension
 
 # ------------------------------------------------------------------------
 
-# author    TuanNATemPlaza
+# Author:    DuongTVTemPlaza
 
-# copyright Copyright (C) 2015 templaza.com. All Rights Reserved.
+# Copyright: Copyright (C) 2011-2024 TZ Portfolio.com. All Rights Reserved.
 
-# @license - http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL
+# @License - http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL
 
-# Websites: http://www.templaza.com
+# Website: http://www.tzportfolio.com
 
-# Technical Support:  Forum - http://templaza.com/Forum
+# Technical Support:  Forum - https://www.tzportfolio.com/help/forum.html
+
+# Family website: http://www.templaza.com
+
+# Family Support: Forum - https://www.templaza.com/Forums.html
 
 -------------------------------------------------------------------------*/
 
-//no direct access
-defined('_JEXEC') or die('Restricted access');
+// No direct access
+defined('_JEXEC') or die;
 
-$params = $this->params;
+use Joomla\CMS\Language\Text;
 
-$thousands_separator = '';
-if ($params->get('thousands_separator', '0') == '0') {
-    $thousands_separator = '';
-} elseif ($params->get('thousands_separator', '0') == 'space') {
-    $thousands_separator = ' ';
-} elseif ($params->get('thousands_separator', '0') == 'dot') {
-    $thousands_separator = '.';
-} elseif ($params->get('thousands_separator', '0') == 'comma') {
-    $thousands_separator = ',';
-}
-$decimal_point = '';
-if ($params->get('decimal_point', '0') == 'dot') {
-    $decimal_point = '.';
-} elseif ($params->get('decimal_point', '0') == 'comma') {
-    $decimal_point = ',';
-}
-?>
-<?php if ($params->get('tztype', 1) == 1) {
-    if ($params->get('show_label', 1)) { ?>
-    <label class="group-label"><?php echo $this->getTitle(); ?></label>
-    <?php }
-    echo JHtml::_('select.genericlist', $options_min, $this->getSearchName(), $this->getAttribute(null, null, "search"), 'value', 'text', $value_min, $this->getSearchId());
-    echo JHtml::_('select.genericlist', $options_max, $this->getSearchName(), $this->getAttribute(null, null, "search"), 'value', 'text', $value_max, $this->getSearchId());
-} else{
-    $doc = JFactory::getDocument();
-    $doc->addScript(TZ_Portfolio_PlusUri::base(true).'/addons/extrafields/pricing/libraries/jquery-ui.js');
-    $doc->addStyleSheet(TZ_Portfolio_PlusUri::base(true). '/addons/extrafields/pricing/libraries/jquery-ui.css');
-    $doc->addStyleSheet(TZ_Portfolio_PlusUri::base(true). '/addons/extrafields/pricing/css/style.css');
-    $numberFormat   = ($params -> get('decimal_point', 0) && $params -> get('decimal_digit', 2)) || $params -> get('thousands_separator', 'comma')?true:false;
-    if($numberFormat){
-        $doc -> addScript(TZ_Portfolio_PlusUri::base(true).'/addons/extrafields/pricing/libraries/jquery.number.min.js');
-    }
+$esc        = static function($value){
+    return htmlspecialchars(is_scalar($value) ? (string) $value : '', ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+};
+$id         = $this -> getSearchId();
+$name       = $this -> getSearchName();
+$title      = (string) $this -> getTitle();
+$showLabel  = (bool) (int) $this -> params -> get('show_label', 1);
 
-    $doc -> addScriptDeclaration('
-    (function($){
-        "use strict";
-        $(document).ready(function () {
-            var $slider_range = $(".slider-range'.$this->id.'");
-            $slider_range.each(function () {
-                var $parent = $(this).parent(".pricing-addon");
-                $(this).slider({
-                    range: true,
-                    min: '.((int) $params->get('min_value', 0)).',
-                    max: '.((int) $params->get('max_value', 0)).',
-                    values: ['.$value_min.', '.$value_max.'],
-                    slide: function (event, ui) {
-                        '.(($params->get('symbol_placement', 'before') == 'before')?'
-                        $parent.find(".pricing_amount").text("'
-                        .$params->get('symbol_text').'" + '.($numberFormat?'$.number(ui.values[0],'
-                        .$params -> get('decimal_digit', 2).',"'.$decimal_point.'","'.$thousands_separator.'")'
-                        :'ui.values[0]').' + " - '
-                        .$params->get('symbol_text').'" + '.($numberFormat?'$.number(ui.values[1],'
-                        .$params -> get('decimal_digit', 2).',"'.$decimal_point.'","'.$thousands_separator.'")'
-                        :'ui.values[1]').');':'
-                        $parent.find(".pricing_amount").text('.($numberFormat?'$.number(ui.values[0],'
-                        .$params -> get('decimal_digit', 2).',"'.$decimal_point.'","'.$thousands_separator.'")'
-                        :'ui.values[0]').' + "'
-                        .$params->get('symbol_text').'" + " - " + '.($numberFormat?'$.number(ui.values[1],'
-                        .$params -> get('decimal_digit', 2).',"'.$decimal_point.'","'.$thousands_separator.'")'
-                        :'ui.values[1]').' + "'.$params->get('symbol_text').'");')
-                        .'$parent.find(".min_value").val(ui.values[0]);
-                        $parent.find(".max_value").val(ui.values[1]);
-                    }
-                });
-            });
-        });
-    })(jQuery);', 'text/javascript');
+if(!$slider){
+    $select = function($options, $selected, $suffix, $first) use ($esc, $id, $name, $title){
+        $html   = '<select name="' . $esc($name) . '" id="' . $esc($id . '_' . $suffix) . '" class="form-select" aria-label="'
+            . $esc($title . ': ' . Text::_($first)) . '">'
+            . '<option value="">' . $esc(Text::_($first)) . '</option>';
+
+        foreach($options as $option){
+            $html  .= '<option value="' . $esc($option) . '"' . ($selected !== null && (float) $selected == (float) $option ? ' selected' : '')
+                . '>' . $esc($this -> format($option)) . '</option>';
+        }
+
+        return $html . '</select>';
+    };
     ?>
-    <div class="pricing-addon">
-        <?php if ($params->get('show_label', 1)) { ?>
-        <label class="group-label btn-block"><?php echo $this->getTitle();
-            ?><span class="pull-right pricing_amount"><?php
-                if($params->get('symbol_placement', 'before') == 'before') {
-                    echo $params->get('symbol_text').number_format($value_min, $params -> get('decimal_digit', 2)
-                            , $decimal_point, $thousands_separator) . ' - '.$params->get('symbol_text')
-                        .number_format($value_max, $params -> get('decimal_digit', 2)
-                            , $decimal_point, $thousands_separator);
-                }else{
-                    echo number_format($value_min, $params -> get('decimal_digit', 2)
-                            , $decimal_point, $thousands_separator) .$params->get('symbol_text'). ' - '
-                        .number_format($value_max, $params -> get('decimal_digit', 2)
-                            , $decimal_point, $thousands_separator).$params->get('symbol_text');
-                }
-                ?></span></label>
-        <?php } ?>
-        <div class="slider-range<?php echo $this->id; ?>"></div>
-        <input type="hidden" class="min_value" name="fields[<?php echo $this->id; ?>][0]" value="<?php echo $value_min;?>">
-        <input type="hidden" class="max_value" name="fields[<?php echo $this->id; ?>][1]" value="<?php echo $value_max;?>">
+<div class="tz-pricing-search tz-pricing-search--lists" role="group" aria-label="<?php echo $esc($title); ?>">
+    <?php if($showLabel){ ?>
+    <span class="form-label group-label"><?php echo $esc($title); ?></span>
+    <?php } ?>
+    <div class="tz-pricing-search__lists">
+        <?php echo $select($options_min, $value_min, 'min', 'PLG_EXTRAFIELDS_PRICING_SELECT_VALUE_MIN'); ?>
+        <?php echo $select($options_max, $value_max, 'max', 'PLG_EXTRAFIELDS_PRICING_SELECT_VALUE_MAX'); ?>
     </div>
-<?php } ?>
+</div>
+    <?php
+    return;
+}
+
+if($high <= $low){
+    return;
+}
+
+list($point, $thousands)    = $this -> separators();
+
+$decimals   = $this -> decimals();
+$step       = $decimals > 0 ? pow(10, -$decimals) : 1;
+$format     = array(
+    'decimals'  => $decimals,
+    'point'     => $point,
+    'thousands' => $thousands,
+    'symbol'    => (string) $this -> params -> get('symbol_text', ''),
+    'before'    => $this -> params -> get('symbol_placement', 'before') == 'before',
+);
+?>
+<div class="tz-pricing-search tz-pricing-search--range pricing-addon" role="group" aria-label="<?php echo $esc($title); ?>"
+     data-tz-pricing="<?php echo $esc(json_encode($format, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP)); ?>">
+    <div class="tz-pricing-search__head">
+        <?php if($showLabel){ ?>
+        <span class="form-label group-label"><?php echo $esc($title); ?></span>
+        <?php } ?>
+        <output class="tz-pricing-search__amount pricing_amount" for="<?php echo $esc($id . '_min ' . $id . '_max'); ?>"><?php
+            echo $esc($this -> format($value_min) . ' - ' . $this -> format($value_max)); ?></output>
+    </div>
+    <div class="tz-pricing-search__track">
+        <input type="range" class="tz-pricing-search__input tz-pricing-search__input--min min_value" id="<?php echo $esc($id . '_min'); ?>"
+               name="<?php echo $esc($name); ?>" min="<?php echo $esc($low); ?>" max="<?php echo $esc($high); ?>"
+               step="<?php echo $esc($step); ?>" value="<?php echo $esc($value_min); ?>"
+               aria-label="<?php echo $esc($title . ': ' . Text::_('PLG_EXTRAFIELDS_PRICING_MIN_VALUE_LABEL')); ?>">
+        <input type="range" class="tz-pricing-search__input tz-pricing-search__input--max max_value" id="<?php echo $esc($id . '_max'); ?>"
+               name="<?php echo $esc($name); ?>" min="<?php echo $esc($low); ?>" max="<?php echo $esc($high); ?>"
+               step="<?php echo $esc($step); ?>" value="<?php echo $esc($value_max); ?>"
+               aria-label="<?php echo $esc($title . ': ' . Text::_('PLG_EXTRAFIELDS_PRICING_MAX_VALUE_LABEL')); ?>">
+    </div>
+</div>

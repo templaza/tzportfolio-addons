@@ -23,8 +23,7 @@
 
             <field type="number" name="min_value"
                    default="0" showon="tztype:2"
-                   label="PLG_EXTRAFIELDS_PRICING_MIN_VALUE_LABEL"
-                   description="PLG_EXTRAFIELDS_PRICING_MIN_VALUE_DESC"/>
+                   label="PLG_EXTRAFIELDS_PRICING_MIN_VALUE_LABEL"/>
 
             <field type="number" name="max_value"
                    default="0" showon="tztype:2"
@@ -53,8 +52,8 @@
                 <option value="dot">PLG_EXTRAFIELDS_PRICING_DOT</option>
                 <option value="comma">PLG_EXTRAFIELDS_PRICING_COMMA</option>
             </field>
-            <field type="text" name="decimal_digit"
-                   default="2"
+            <field type="number" name="decimal_digit" min="0" max="6" step="1"
+                   default="2" showon="decimal_point!:0"
                    label="PLG_EXTRAFIELDS_PRICING_DIGITS_DECIMAL_LABEL"/>
 
             <field type="list" name="thousands_separator"
