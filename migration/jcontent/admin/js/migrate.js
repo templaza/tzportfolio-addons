@@ -1,159 +1,194 @@
-(function ($, window) {
-    "use strict";
+/**
+ * TZ Portfolio - Joomla Content migration add-on.
+ * Runs the migration in small requests, and the buttons of the history.
+ */
+(function () {
+    'use strict';
 
-    $.addOnMigrationMigrate = function(el, options){
-        var $migrate    = $(el),
-            settings    = $.extend({}, $.addOnMigrationMigrate.defaults, options);
+    function migrate(form) {
+        var texts = {},
+            start = form.querySelector('[data-tz-jcontent-start]'),
+            label = form.querySelector('[data-tz-jcontent-button]'),
+            log = form.querySelector('[data-tz-jcontent-log]'),
+            summary = form.querySelector('[data-tz-jcontent-summary]'),
+            running = false,
+            totals, skip;
 
-        // Migrate button click trigger
-        $migrate.find(settings.button).on("click", function(e){
-            e.preventDefault();
+        try {
+            texts = JSON.parse(form.getAttribute('data-tz-jcontent-migrate')) || {};
+        } catch (e) {
+            texts = {};
+        }
 
-            if($(this).hasClass("disabled")){
-                return false;
+        if (!start || !log || !summary) {
+            return;
+        }
+
+        function line(text, error) {
+            var row = document.createElement('div');
+
+            row.textContent = text;
+            if (error) {
+                row.className = 'text-danger';
+            }
+            log.appendChild(row);
+            log.scrollTop = log.scrollHeight;
+        }
+
+        function show(remaining, end) {
+            var parts = [
+                texts.articles + ': ' + totals.articles,
+                texts.categories + ': ' + totals.categories,
+                texts.tags + ': ' + totals.tags
+            ];
+
+            if (skip.length) {
+                parts.push(texts.failed + ': ' + skip.length);
+            }
+            if (remaining !== null) {
+                parts.push(texts.remaining + ': ' + remaining);
             }
 
-            var form = $(this).parents("form").first();
-            var ajaxSettings = $.extend({}, $.addOnMigrationMigrate.defaults.ajaxSettings, settings.ajaxSettings);
+            summary.textContent = (end ? end + ' ' : '') + parts.join(' · ');
+        }
 
-            // Get form object
-            if(settings.form){
-                if(typeof settings.form === "string"){
-                    form    = $migrate.find(settings.form);
-                }else{
-                    form    = settings.form;
+        function stop(text, error) {
+            running = false;
+            start.disabled = false;
+            Array.prototype.forEach.call(form.querySelectorAll('select'), function (select) {
+                select.disabled = false;
+            });
+            label.textContent = texts.start;
+            if (text) {
+                line(text, error);
+            }
+        }
+
+        function step(data) {
+            var body = new FormData();
+
+            data.forEach(function (pair) {
+                body.append(pair[0], pair[1]);
+            });
+            skip.forEach(function (id) {
+                body.append('jform[skip][]', id);
+            });
+            body.append('addon_task', 'migrate.run');
+
+            fetch(form.getAttribute('action'), {
+                method: 'POST',
+                body: body,
+                credentials: 'same-origin',
+                headers: {'X-Requested-With': 'XMLHttpRequest'}
+            }).then(function (response) {
+                return response.text().then(function (text) {
+                    var json = null;
+
+                    try {
+                        json = JSON.parse(text);
+                    } catch (e) {
+                        json = null;
+                    }
+
+                    if (!json || json.success === false || !json.data) {
+                        throw new Error(json && json.message ? json.message : texts.error + ' (' + response.status + ')');
+                    }
+
+                    return json.data;
+                });
+            }).then(function (result) {
+                var failed = result.failed || [];
+
+                (result.messages || []).forEach(function (message) {
+                    line(message, false);
+                });
+
+                totals.articles += result.articles || 0;
+                totals.categories += result.categories || 0;
+                totals.tags += result.tags || 0;
+                skip = skip.concat(failed);
+
+                // A request that did nothing must not be repeated for ever
+                if (result.more && ((result.articles || 0) + failed.length) > 0) {
+                    show(result.remaining, null);
+                    step(data);
+                    return;
                 }
+
+                show(result.more ? result.remaining : 0, result.more ? texts.stopped : texts.finished);
+                stop(null, false);
+            }).catch(function (error) {
+                show(null, texts.stopped);
+                stop(error && error.message ? error.message : texts.error, true);
+            });
+        }
+
+        start.addEventListener('click', function () {
+            var data = [];
+
+            if (running) {
+                return;
             }
 
-            // // Ensure that the progress is always reset to empty just in case the user runs it twice.
-            $migrate.find(settings.status).html("");
+            // The values are read before the lists are disabled
+            new FormData(form).forEach(function (value, key) {
+                if (key !== 'task' && key !== 'addon_task') {
+                    data.push([key, value]);
+                }
+            });
 
-            // clear the stats.
-            $migrate.find(settings.statistic).html("");
+            running = true;
+            totals = {articles: 0, categories: 0, tags: 0};
+            skip = [];
+            log.textContent = '';
+            start.disabled = true;
+            Array.prototype.forEach.call(form.querySelectorAll('select'), function (select) {
+                select.disabled = true;
+            });
+            label.textContent = texts.running;
+            show(null, null);
+            step(data);
+        });
+    }
 
-            //
-            $(this).html(settings.loadingTemplate).addClass("disabled");
-
-            //show the loading icon
-            $(settings.loading).removeClass("hide");
-
-            migrate(form, ajaxSettings);
+    function history(form) {
+        Array.prototype.forEach.call(form.querySelectorAll('[data-tz-jcontent-submit]'), function (field) {
+            field.addEventListener('change', function () {
+                if (form.elements.limitstart) {
+                    form.elements.limitstart.value = 0;
+                }
+                form.submit();
+            });
         });
 
-        // Prepare ajax data
-        function serializeToJSON(ajaxData){
-            var _ajaxData    = {};
-            $.each(ajaxData, function(index, value){
-                if(typeof value === "object") {
-                    _ajaxData[value.name] = value.value;
-                }else{
-                    _ajaxData[index]    = value;
+        Array.prototype.forEach.call(form.querySelectorAll('[data-tz-jcontent-purge]'), function (button) {
+            button.addEventListener('click', function () {
+                var all = button.getAttribute('data-tz-jcontent-purge') === 'all';
+
+                if (!all && !form.querySelector('input[name="cid[]"]:checked')) {
+                    window.alert(form.getAttribute('data-select'));
+                    return;
                 }
-            });
 
-            return _ajaxData;
-        }
-
-        function appendStat(selector, message){
-            $(selector).append(message);
-        }
-
-        function migrate(form, ajaxSettings){
-
-            // //show the loading icon
-            // $migrate.find(settings.loading).removeClass("hide");
-
-            // Convert data to json object
-            ajaxSettings.data = serializeToJSON(form.serializeArray());
-
-            // Set addon_task if config is null
-            if(ajaxSettings.data.addon_task === undefined || (ajaxSettings.data.addon_task !== undefined
-                    && !ajaxSettings.data.addon_task.length)) {
-                ajaxSettings.data.addon_task = settings.addon_task;
-            }
-
-            // Call ajax function
-            $.ajax(ajaxSettings)
-                .done(function (result) {
-                    if(result && result.length){
-                        $.each(result, function(index, obj){
-                            //show the loading icon
-                            $migrate.find(settings.loading).addClass("hide");
-
-                            if(obj.type == "append"){
-                                appendStat(obj.data[0], obj.data[1]);
-                            }
-                            if(obj.type == "html"){
-                                $migrate.find(settings.status).html("");
-                                $migrate.find(settings.status).html(obj.data[0]);
-                            }
-                            if(obj.type == "resolve" && obj.data.length && obj.data[0] == true){
-                                migrate(form, ajaxSettings);
-                                return;
-                            }
-                            if(obj.type == "resolve" && obj.data.length && obj.data[0] == false){
-                                $migrate.find(settings.button).removeClass("disabled").html(settings.basicTemplate);
-                                return;
-                            }
-                            if(obj.type == "redirect" && obj.data){
-                                window.location.href = obj.data[0];
-                            }
-                        });
-                    }
-                })
-                .fail(function(jqXHR, textStatus){
-                    // var errorText   = settings.errorRequest + textStatus;
-                    var errorText   = "";
-
-                    if(jqXHR.status == 200){
-                        errorText   += jqXHR.responseText;
-                    }else{
-                        errorText   += jqXHR.statusText;
-                    }
-
-                    $migrate.find(settings.status).html(errorText)
-                        .end()
-                        .find(settings.loading).addClass("hide")
-                        .end()
-                        .find(settings.button).removeClass("disabled")
-                        .html(settings.basicTemplate);
-                });
-        }
-
-        // Store data of plugin
-        $.data(el, "addOnMigrationMigrate", $migrate);
-
-    };
-
-    $.addOnMigrationMigrate.defaults = {
-        ajaxSettings: {
-            url: "",
-            data: {},
-            type: "POST",
-            dataType: "json"
-        },
-        form            : "",
-        button          : "[data-migrate-button]",
-        status          : "[data-progress-status]",
-        loading         : "[data-progress-loading]",
-        statistic       : "[data-progress-stat]",
-        component       : "",
-        addon_task      : "migrate.migrate",
-        basicTemplate   : "<span class=\"icon-power-cord\"></span> Migrate Now",
-        loadingTemplate : "<span class=\"icon-support tpp-spiner\"></span> Migrate..."
-    };
-
-    $.fn.addOnMigrationMigrate = function(options){
-        if(options === undefined) options   = {};
-        if(typeof options === 'object'){
-            // Call function
-            return this.each(function() {
-                var $this   = $(this);
-                if ($this.data('addOnMigrationMigrate') === undefined) {
-                    // Call function
-                    new $.addOnMigrationMigrate(this, options);
+                if (!window.confirm(form.getAttribute('data-confirm'))) {
+                    return;
                 }
+
+                form.elements.purge_all.value = all ? '1' : '0';
+                form.elements.addon_task.value = 'dashboard.purge';
+                form.submit();
             });
-        }
-    };
-})(jQuery, window);
+        });
+    }
+
+    function start() {
+        Array.prototype.forEach.call(document.querySelectorAll('[data-tz-jcontent-migrate]'), migrate);
+        Array.prototype.forEach.call(document.querySelectorAll('[data-tz-jcontent-history]'), history);
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', start);
+    } else {
+        start();
+    }
+})();
