@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form>
+    <!-- Form's field for article's create or edit view -->
+    <fieldset addfieldpath="/administrator/components/com_tz_portfolio_plus/models/fields" name="basic">
+        <!-- FIELDS FOR IMAGES -->
+        <field type="text" name="title"
+               label="COM_TZ_PORTFOLIO_PLUS_LABEL_TITLE"/>
+        <field name="value" type="number" label="TZPORTFOLIO_ADDON_VALUE" min="0" max="100" step="1"/>
+        <field type="list" name="background_color" default=""
+               label="TZPORTFOLIO_ADDON_BACKGROUND_COLOR">
+            <option value="">Default</option>
+            <option value="bg-success">Success</option>
+            <option value="bg-info">Info</option>
+            <option value="bg-warning">Warning</option>
+            <option value="bg-danger">Danger</option>
+        </field>
+    </fieldset>
+    <!-- End form's field for article's create or edit view -->
+</form>

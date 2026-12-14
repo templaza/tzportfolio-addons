@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form>
+    <!-- Form's field for article's create or edit view -->
+    <fieldset addfieldpath="/administrator/components/com_tz_portfolio_plus/models/fields" name="basic">
+        <field type="text" name="button_text"
+               label="COM_TZ_PORTFOLIO_PLUS_LABEL_BUTTON_TEXT"/>
+        <field name="button_content_button_options_note_description" type="note" description="TZPORTFOLIO_ADDON_BUTTON_NOTE_DESC" />
+        <field name="button_url" type="url" default="" label="COM_TZ_PORTFOLIO_PLUS_LABEL_BUTTON_URL" showon="button_text!:" />
+        <field type="tzfont" name="button_font" default="" showon="button_text!:"
+               label="TZPORTFOLIO_ADDON_CONTENT_FONT">
+        </field>
+        <field type="color" name="button_color" default="" format="rgba" showon="button_text!:"
+               label="TZPORTFOLIO_ADDON_TEXT_COLOR">
+        </field>
+        <field type="color" name="button_color_hover" default="" format="rgba" showon="button_text!:"
+               label="TZPORTFOLIO_ADDON_TEXT_COLOR_HOVER">
+        </field>
+        <field type="color" name="button_background" default="" format="rgba" showon="button_text!:"
+               label="TZPORTFOLIO_ADDON_BACKGROUND">
+        </field>
+        <field type="color" name="button_background_hover" default="" format="rgba" showon="button_text!:"
+               label="TZPORTFOLIO_ADDON_BACKGROUND_HOVER">
+        </field>
+        <field type="text" name="button_border_radius" showon="button_text!:"
+               label="TZPORTFOLIO_ADDON_BORDER_RADIUS"/>
+        <field type="tzpadding" name="button_padding" default="" showon="button_text!:"
+               label="TZPORTFOLIO_ADDON_PADDING">
+        </field>
+        <field type="tzmargin" name="button_margin" default="" showon="button_text!:"
+               label="TZPORTFOLIO_ADDON_MARGIN">
+        </field>
+        <field type="text" name="button_class" showon="button_text!:"
+               label="TZPORTFOLIO_ADDON_CONTENT_CLASS"/>
+        <field type="text" name="extra_attr" showon="button_text!:"
+               label="TZPORTFOLIO_ADDON_CONTENT_EXTRA_ATTR"/>
+    </fieldset>
+    <!-- End form's field for article's create or edit view -->
+</form>

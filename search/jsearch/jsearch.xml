@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension version="3.0" type="tz_portfolio_plus-plugin" group="search" method="upgrade">
+    <name>plg_search_jsearch</name>
+    <author>DuongTVTemPlaza</author>
+    <creationDate>November 13rd 2017</creationDate>
+    <copyright>Copyright (C) 2011-2017 TemPlaza. All rights reserved.</copyright>
+    <license>GNU/GPL v2 or later http://www.gnu.org/licenses/gpl-2.0.html</license>
+    <authorEmail>support@templaza.com</authorEmail>
+    <authorUrl>www.templaza.com/</authorUrl>
+    <version>1.0.0</version>
+    <description>PLG_SEARCH_JSEARCH_XML_DESCRIPTION</description>
+    <files>
+        <filename plugin="jsearch">jsearch.php</filename>
+        <filename>index.html</filename>
+        <folder>language</folder>
+    </files>
+
+    <config>
+        <fields name="params">
+            <fieldset name="basic">
+            <field type="text" name="search_limit"
+                   default="50"
+                   size="5"
+                   label="PLG_SEARCH_JSEARCH_FIELD_SEARCHLIMIT_LABEL"
+                   description="PLG_SEARCH_JSEARCH_FIELD_SEARCHLIMIT_DESC" />
+            </fieldset>
+        </fields>
+    </config>
+</extension>

@@ -1,0 +1,3 @@
+Change logs of Social addon version 1.0.1
+
+- Fix error link for social

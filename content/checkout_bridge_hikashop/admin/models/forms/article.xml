@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form>
+    <!-- Parameters for article's create or edit view -->
+    <fields name="attribs">
+        <fieldset name="purchase_option" label="PLG_CONTENT_PURCHASE_OPTIONS_LABEL"
+                  addfieldpath="/components/com_tz_portfolio_plus/addons/content/checkout_bridge_hikashop/admin/models">
+            <!--<field type="spacer" name="spacer_purchase_hr" hr="true"/>-->
+            <!--<field type="spacer" name="spacer_purchase_name"-->
+            <!--class="alert alert-warning btn-block"-->
+            <!--label="PLG_CONTENT_PURCHASE_OPTIONS_LABEL"/>-->
+            <field type="selectproduct" name="purchase_choose_product"
+                   label="PLG_CONTENT_PURCHASE_CHOOSE_PRODUCT_LABEL">
+            </field>
+            <field type="text" label="PLG_CONTENT_PURCHASE_TEXT_BUTTON_LABEL" name="text_button" default="Add to cart"/>
+            <field type="spacer" name="spacer_purchase_hr1" hr="true"/>
+            <field type="list" label="PLG_CONTENT_PURCHASE_SHOW_DISCOUNT_LABEL" name="show_discount" default="">
+                <option value="">JINHERIT_FROM_CATEGORY</option>
+                <option value="0">JNO</option>
+                <option value="1">DISPLAY_DISCOUNT_AMOUNT</option>
+                <option value="2">DISPLAY_PRICE_BEFORE_DISCOUNT</option>
+            </field>
+            <field type="list" label="PLG_CONTENT_PURCHASE_SHOW_DISCOUNT_LABEL" name="price_with_tax" default="">
+                <option value="">JINHERIT_FROM_CATEGORY</option>
+                <option value="0">NO_TAX</option>
+                <option value="1">WITH_TAX</option>
+                <option value="2">DISPLAY_BOTH</option>
+            </field>
+            <field type="list" label="PLG_CONTENT_PURCHASE_SHOW_ORIGINAL_PRICE_LABEL" name="show_original_price" default="">
+                <option value="">JINHERIT_FROM_CATEGORY</option>
+                <option value="0">JNO</option>
+                <option value="1">JYES</option>
+            </field>
+            <field type="list" label="PLG_CONTENT_PURCHASE_SHOW_DIMENSION_LABEL" name="show_dimension" default="">
+                <option value="">JINHERIT_FROM_CATEGORY</option>
+                <option value="0">JNO</option>
+                <option value="1">JYES</option>
+            </field>
+            <field type="list" label="PLG_CONTENT_PURCHASE_SHOW_BRAND_LABEL" name="show_brand" default="">
+                <option value="">JINHERIT_FROM_CATEGORY</option>
+                <option value="0">JNO</option>
+                <option value="1">JYES</option>
+            </field>
+            <field type="list" label="PLG_CONTENT_PURCHASE_SHOW_STOCK_LABEL" name="show_stock" default="">
+                <option value="">JINHERIT_FROM_CATEGORY</option>
+                <option value="0">JNO</option>
+                <option value="1">JYES</option>
+            </field>
+
+        </fieldset>
+    </fields>
+    <!-- End parameters for article's create or edit view -->
+</form>

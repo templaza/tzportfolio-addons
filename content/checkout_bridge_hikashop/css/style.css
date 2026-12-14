@@ -1,0 +1,15 @@
+.tpHikashopCheckout {
+    margin-top: 15px;
+    border: 1px solid #ebebeb;
+    padding: 15px;
+    border-radius: 3px;
+    display: table;
+    width: 100%;
+}
+.tpHikashopCheckout .tpHikashopInfo {
+    display: inline-block;
+}
+.tpHikashopCheckout .tpCell {
+    display: table-cell;
+    vertical-align: middle;
+}

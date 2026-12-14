@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form addfieldprefix="\TemPlaza\Component\TZ_Portfolio\Administrator\Field">
+    <!-- Parameters for article's create or edit view -->
+    <fields name="attribs">
+        <!-- Start article options in category listings -->
+        <fieldset name="article_category_listing">
+            <field type="spacer" name="spacer_charity_hr" hr="true"/>
+            <field type="spacer" name="spacer_charity_name"
+                   class="alert alert-warning btn-block"
+                   label="PLG_CONTENT_CHARITY_OPTIONS_LABEL"/>
+            <field type="list" name="show_cat_donate"
+                   label="JGLOBAL_SHOW_DONATE_LABEL">
+                <option value="">COM_TZ_PORTFOLIO_PLUS_OPTION_INHERIT_FROM_CATEGORY</option>
+                <option value="0">JHIDE</option>
+                <option value="1">JSHOW</option>
+            </field>
+            <field type="list" name="show_cat_events"
+                   label="JGLOBAL_SHOW_EVENTS_LABEL">
+                <option value="">COM_TZ_PORTFOLIO_PLUS_OPTION_INHERIT_FROM_CATEGORY</option>
+                <option value="0">JHIDE</option>
+                <option value="1">JSHOW</option>
+            </field>
+        </fieldset>
+        <!-- End article options in category listings -->
+        <fieldset name="article">
+            <field type="spacer" name="spacer_charity_hr" hr="true"/>
+            <field type="spacer" name="spacer_charity_name"
+                   class="alert alert-warning btn-block"
+                   label="PLG_CONTENT_CHARITY_OPTIONS_LABEL"/>
+            <field type="list" name="show_article_donate"
+                   label="JGLOBAL_SHOW_DONATE_LABEL">
+                <option value="">JGLOBAL_USE_GLOBAL</option>
+                <option value="0">JHIDE</option>
+                <option value="1">JSHOW</option>
+            </field>
+            <field type="list" name="show_article_events"
+                   label="JGLOBAL_SHOW_EVENTS_LABEL">
+                <option value="">JGLOBAL_USE_GLOBAL</option>
+                <option value="0">JHIDE</option>
+                <option value="1">JSHOW</option>
+            </field>
+        </fieldset>
+        <fieldset name="tz_crt_article"
+                  label="ADDON_CHARITY_ARTICLE" addfieldpath="/components/com_tz_portfolio/addons/content/charity/admin/fields">
+            <field type="list" name="tz_crt_donated_status" label="ADDON_NONPROFIT_ARTICLE_DONATED_STATUS">
+                <option value="">JGLOBAL_USE_GLOBAL</option>
+                <option value="0">NPF_ONGOING</option>
+                <option value="1">NPF_FINISHED</option>
+                <option value="2">NPF_PAUSED</option>
+            </field>
+
+            <field type="number" name="tz_crt_goal_money" label="ADDON_NONPROFIT_ARTICLE_GOAL_MONEY" default="100" />
+
+            <field name="tz_crt_amounts" type="crtamounts" label="ADDON_NONPROFIT_ARTICLE_AMOUNTS" />
+
+            <field type="list" name="tz_crt_ct_amounts" label="ADDON_NONPROFIT_ARTICLE_AMOUNTS_CUSTOM">
+                <option value="">JGLOBAL_USE_GLOBAL</option>
+                <option value="0">JNO</option>
+                <option value="1">JYES</option>
+            </field>
+
+            <field type="spacer" name="spacer_event_hr" hr="true"/>
+            <field type="spacer" name="spacer_event_name"
+                   class="alert alert-warning btn-block"
+                   label="ADDON_CHARITY_EVENT"/>
+            <field name="crt_evt_start" label="ADDON_NONPROFIT_ARTICLE_EVENT_START" type="calendar" />
+            <field name="crt_evt_end" label="ADDON_NONPROFIT_ARTICLE_EVENT_END" type="calendar" />
+
+        </fieldset>
+    </fields>
+    <!-- End parameters for article's create or edit view -->
+</form>
