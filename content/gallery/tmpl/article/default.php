@@ -88,7 +88,7 @@ foreach (preg_split('/\s+/', isset($gallery->custom_class) ? (string) $gallery->
     }
 }
 
-$base           = 'images/tz_portfolio_plus/gallery/' . $itemId . '/';
+$base           = 'images/tz_portfolio/gallery/' . $itemId . '/';
 $galleryClass   = 'tz_portfolio_gallery tz_portfolio_plus_gallery ' . $gallerytype . '-container';
 ?>
 <div id="<?php echo $esc($galleryId); ?>" class="<?php echo $esc(implode(' ', $classes)); ?>">

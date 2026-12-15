@@ -183,14 +183,14 @@ namespace {
     }
     $box = $dom->query('//*[@data-tz-gallery-lightbox]')->item(0);
     check(json_decode($box->getAttribute('data-buttons')) === ['zoom', 'close'], 'Lightbox buttons are not passed to the script');
-    check($dom->query('//a[@href="/images/tz_portfolio_plus/gallery/42/image0.jpg"]')->length === 1, 'Full image link changed');
+    check($dom->query('//a[@href="/images/tz_portfolio/gallery/42/image0.jpg"]')->length === 1, 'Full image link changed');
 
     $dom = parse((new TestGallery(['mt_gallery_type' => 'bogus', 'mt_gallery_size' => 'm'], 2))->render());
     check($dom->query('//*[' . byClass('masonry-container') . ']')->length === 1, 'Unknown type must fall back to masonry');
-    check($dom->query('//img[@src="/images/tz_portfolio_plus/gallery/42/resize/image0_m.jpg"]')->length === 1, 'Resized image path changed');
+    check($dom->query('//img[@src="/images/tz_portfolio/gallery/42/resize/image0_m.jpg"]')->length === 1, 'Resized image path changed');
 
     $dom = parse((new TestGallery(['mt_gallery_size' => '../../x'], 2))->render());
-    check($dom->query('//img[@src="/images/tz_portfolio_plus/gallery/42/image0.jpg"]')->length === 1, 'Image size can leave the gallery folder');
+    check($dom->query('//img[@src="/images/tz_portfolio/gallery/42/image0.jpg"]')->length === 1, 'Image size can leave the gallery folder');
 
     // Everything an editor types is printed as text
     $evil = '"><img src=x onerror=alert(1)>';
@@ -205,7 +205,7 @@ namespace {
     check($dom->query('//*[@id="tz-portfolio-gallery-42-1"]')->item(0)->getAttribute('class') === 'tz-portfolio-gallery ok-class', 'Custom class is not filtered');
     check(!str_contains($html, '..') && !str_contains($html, 'configuration.php'), 'Only image files of the gallery folder are printed');
     $gallery->gallery->gallery_content->gallery_image[1] = '../../x/photo.PNG';
-    check(str_contains($gallery->render(), '"/images/tz_portfolio_plus/gallery/42/photo.PNG"'), 'Image name can leave the gallery folder');
+    check(str_contains($gallery->render(), '"/images/tz_portfolio/gallery/42/photo.PNG"'), 'Image name can leave the gallery folder');
 
     echo "Gallery template tests passed\n";
 }
