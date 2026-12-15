@@ -34,7 +34,7 @@ use TemPlaza\Component\TZ_Portfolio\Administrator\Library\AddOn\AddOnAdminModel;
 class GalleryModel extends AddOnAdminModel {
 
     /** Folder of the gallery images, below the site root. */
-    protected const IMAGE_FOLDER    = 'images/tz_portfolio_plus/gallery';
+    protected const IMAGE_FOLDER    = 'images/tz_portfolio/gallery';
 
     protected const IMAGE_TYPES     = array('bmp', 'gif', 'jpg', 'jpeg', 'png', 'webp');
 
