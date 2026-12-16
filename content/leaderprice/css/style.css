@@ -1,34 +1,46 @@
+/* Leader Price add-on. Change the look with the CSS variables below. */
 .tz-leaderprice{
+    --tz-leaderprice-accent: var(--bs-primary, #4f46e5);
+    --tz-leaderprice-text: var(--bs-emphasis-color, #1d1b2e);
+    --tz-leaderprice-border: var(--bs-border-color, #ecebf3);
+    --tz-leaderprice-bg: var(--bs-body-bg, #fff);
+    --tz-leaderprice-radius: 1.125rem;
     box-sizing: border-box;
-    padding: 30px;
+    padding: 2.25rem 2.5rem;
     border: 0 solid transparent;
+    border-radius: var(--tz-leaderprice-radius);
     transition: box-shadow .2s;
 }
 .tz-leaderprice--none{
     padding: 0;
+    border-radius: 0;
 }
 .tz-leaderprice--default{
-    background: #fff;
-    color: #555;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, .08);
+    border: 1px solid var(--tz-leaderprice-border);
+    background: var(--tz-leaderprice-bg);
+    color: var(--tz-leaderprice-text);
 }
 .tz-leaderprice--primary{
-    background: var(--bs-primary, #1e87f0);
+    --tz-leaderprice-accent: currentColor;
+    background: var(--bs-primary, #4f46e5);
     color: #fff;
 }
 .tz-leaderprice--secondary{
-    background: #222;
+    --tz-leaderprice-accent: currentColor;
+    background: #1d1b2e;
     color: #fff;
 }
 .tz-leaderprice--default:hover,
 .tz-leaderprice--primary:hover,
 .tz-leaderprice--secondary:hover,
 .tz-leaderprice--custom:hover{
-    box-shadow: 0 14px 25px rgba(0, 0, 0, .16);
+    box-shadow: 0 1rem 2.25rem -1.25rem rgba(29, 27, 46, .3);
 }
-.tz-leaderprice-title{
-    margin: 0 0 20px;
+.tz-leaderprice .tz-leaderprice-title{
+    margin: 0 0 1.375rem;
     color: inherit;
+    font-size: 1.375rem;
+    font-weight: 700;
 }
 .tz-leaderprice__list{
     margin: 0;
@@ -38,16 +50,18 @@
 .tz-leaderprice__item{
     display: flex;
     align-items: baseline;
-    gap: 10px;
+    gap: .75rem;
+    font-size: 1.0625rem;
 }
 .tz-leaderprice__item + .tz-leaderprice__item{
-    margin-top: 10px;
+    margin-top: .875rem;
 }
 .tz-leaderprice__dots{
     flex: 1 1 20px;
     min-width: 20px;
     border-bottom: 1px dotted currentColor;
-    opacity: .5;
+    opacity: .35;
+    transform: translateY(-.25em);
 }
 .tz-leader-title{
     min-width: 0;
@@ -55,5 +69,19 @@
 }
 .tz-leader-price{
     flex: none;
-    font-weight: 600;
+    color: var(--tz-leaderprice-accent);
+    font-weight: 700;
+}
+@media (max-width: 575.98px){
+    .tz-leaderprice{
+        padding: 1.5rem;
+    }
+    .tz-leaderprice--none{
+        padding: 0;
+    }
+}
+@media (prefers-reduced-motion: reduce){
+    .tz-leaderprice{
+        transition: none;
+    }
 }

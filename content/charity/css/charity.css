@@ -1,103 +1,211 @@
-/* Charity add-on: countdown, progress and donation dialog */
-.evens {
+/* Charity add-on: countdown, progress and donation dialog. Change the look with the CSS variables below. */
+.tz-charity,
+.tz-charity-dialog{
+    --tz-charity-accent: var(--bs-primary, #4f46e5);
+    --tz-charity-accent-soft: color-mix(in srgb, var(--tz-charity-accent) 9%, transparent);
+    --tz-charity-text: var(--bs-emphasis-color, #1d1b2e);
+    --tz-charity-muted: var(--bs-secondary-color, #6b6880);
+    --tz-charity-border: var(--bs-border-color, #ecebf3);
+    --tz-charity-bg: var(--bs-body-bg, #fff);
+}
+/* The cause on its article page is a card */
+.tz-charity.detail{
+    padding: 2rem 2.25rem;
+    border: 1px solid var(--tz-charity-border);
+    border-radius: 1.125rem;
+    background: var(--tz-charity-bg);
+}
+.evens{
     padding-bottom: 10px;
 }
-.tz-charity-countdown {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
+.tz-charity .tz-charity-heading{
+    margin: 0 0 .875rem;
+    color: var(--tz-charity-muted);
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
 }
-.tz-charity-countdown .dash {
-    min-width: 3.5rem;
+.tz-charity-countdown{
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 6rem));
+    gap: .625rem;
+}
+.tz-charity-countdown .dash{
+    min-width: 0;
+    padding: .875rem .5rem;
+    border-radius: .875rem;
+    background: var(--tz-charity-accent-soft, rgba(0, 0, 0, .05));
     text-align: center;
 }
-.tz-charity-countdown .time_number {
-    font-size: 1.5rem;
-    font-weight: 700;
-    line-height: 1.2;
+.tz-charity-countdown .time_number{
+    color: var(--tz-charity-text);
+    font-size: 1.75rem;
+    font-weight: 800;
+    line-height: 1.1;
     font-variant-numeric: tabular-nums;
 }
-.tz-charity-countdown .dash_title {
+.tz-charity-countdown .dash_title{
     display: block;
-    font-size: 0.75rem;
+    margin-top: .125rem;
+    color: var(--tz-charity-muted);
+    font-size: .6875rem;
+    letter-spacing: .1em;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
-    opacity: 0.7;
 }
-
-.donate-progress .item-progress {
-    height: 0.625rem;
+.tz-charity .charity{
+    margin-top: 1.75rem;
+}
+.donate-progress .item-progress{
+    height: .625rem;
     border-radius: 999px;
-    background: rgba(0, 0, 0, 0.1);
+    background: var(--tz-charity-accent-soft, rgba(0, 0, 0, .1));
     overflow: hidden;
 }
-.donate-progress .child-prgb {
+.donate-progress .child-prgb{
     height: 100%;
     max-width: 100%;
 }
-.donate-progress .tz-charity-bar {
+.donate-progress .tz-charity-bar{
     height: 100%;
     border-radius: inherit;
-    background: var(--bs-primary, #0d6efd);
+    background: var(--tz-charity-accent, var(--bs-primary, #0d6efd));
     transform-origin: left center;
-    animation: tz-charity-grow 0.8s ease-out both;
+    animation: tz-charity-grow .8s ease-out both;
 }
-[dir="rtl"] .donate-progress .tz-charity-bar {
+[dir="rtl"] .donate-progress .tz-charity-bar{
     transform-origin: right center;
 }
-@keyframes tz-charity-grow {
+@keyframes tz-charity-grow{
     from { transform: scaleX(0); }
     to { transform: scaleX(1); }
 }
-@media (prefers-reduced-motion: reduce) {
-    .donate-progress .tz-charity-bar {
-        animation: none;
-    }
-}
-.donate-progress .progress-label {
+.donate-progress .progress-label{
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    gap: 0.25rem 1rem;
-    margin: 0.5rem 0 1rem;
-    font-size: 0.875rem;
+    gap: .25rem 1rem;
+    margin: .75rem 0 1.5rem;
+    color: var(--tz-charity-muted);
+    font-size: .9rem;
 }
-.donate-progress .progress-label span {
+.donate-progress .progress-label span{
+    color: var(--tz-charity-text);
     font-weight: 700;
 }
-.tz-charity-status {
+.tz-charity-open{
+    padding: .75rem 1.75rem;
+    border-radius: 999px;
+    font-weight: 600;
+}
+.tz-charity-status{
     margin: 0;
     font-weight: 600;
 }
 
-.tz-charity-dialog {
-    width: min(32rem, calc(100vw - 2rem));
+.tz-charity-dialog{
+    width: min(30rem, calc(100vw - 2rem));
     max-height: calc(100vh - 2rem);
-    padding: 1.5rem;
+    padding: 2rem;
     border: 0;
-    border-radius: 0.5rem;
-    background: var(--bs-body-bg, #fff);
+    border-radius: 1.375rem;
+    background: var(--tz-charity-bg);
     color: var(--bs-body-color, inherit);
-    box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.3);
+    box-shadow: 0 1.875rem 5rem -1.875rem rgba(29, 27, 46, .45);
     overflow: auto;
 }
-.tz-charity-dialog::backdrop {
-    background: rgba(0, 0, 0, 0.5);
+.tz-charity-dialog::backdrop{
+    background: rgba(29, 27, 46, .45);
+    backdrop-filter: blur(2px);
 }
-.tz-charity-dialog-header {
+.tz-charity-dialog-header{
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
     gap: 1rem;
-    margin-bottom: 1rem;
+    margin-bottom: .75rem;
 }
-.tz-charity-dialog-title {
+.tz-charity-dialog .tz-charity-dialog-title{
     margin: 0;
-    font-size: 1.25rem;
+    color: var(--tz-charity-text);
+    font-size: 1.375rem;
 }
-.tz-charity-dialog .choose-item {
-    margin-bottom: 0.75rem;
+.tz-charity-dialog .desc-specify{
+    margin: 0 0 1.125rem;
+    color: var(--tz-charity-muted);
+    font-size: .95rem;
 }
-.tz-charity-error {
+/* Amounts are pill buttons */
+.tz-charity-dialog .choose-item{
+    display: flex;
+    flex-wrap: wrap;
+    gap: .625rem;
+    margin-bottom: .75rem;
+}
+.tz-charity-dialog .choose-item .form-check{
+    position: relative;
+    min-height: 0;
     margin: 0;
+    padding: 0;
+}
+.tz-charity-dialog .choose-item .form-check-input{
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+.tz-charity-dialog .choose-item .form-check-label{
+    display: block;
+    padding: .625rem 1.25rem;
+    border: 1px solid var(--tz-charity-border);
+    border-radius: 999px;
+    color: var(--tz-charity-text);
+    font-weight: 600;
+    transition: background-color .15s, border-color .15s, color .15s;
+}
+.tz-charity-dialog .choose-item .form-check-input:checked + .form-check-label{
+    border-color: var(--tz-charity-accent);
+    background: var(--tz-charity-accent);
+    color: #fff;
+}
+.tz-charity-dialog .choose-item .form-check-input:focus-visible + .form-check-label{
+    outline: 2px solid var(--tz-charity-accent);
+    outline-offset: 2px;
+}
+.tz-charity-dialog .choose-item > :not(.form-check){
+    flex: 1 1 100%;
+}
+.tz-charity-dialog .choose-item > :not(.form-check) input{
+    height: 2.875rem;
+    border-color: var(--tz-charity-border);
+    border-radius: .75rem;
+}
+.tz-charity-dialog [type="submit"]{
+    width: 100%;
+    margin-top: 1.125rem;
+    padding: .75rem;
+    border-radius: 999px;
+    font-weight: 600;
+}
+.tz-charity-error{
+    margin: 0;
+}
+@media (max-width: 575.98px){
+    .tz-charity.detail{
+        padding: 1.5rem;
+    }
+    .tz-charity-countdown .time_number{
+        font-size: 1.375rem;
+    }
+}
+@media (prefers-reduced-motion: reduce){
+    .donate-progress .tz-charity-bar{
+        animation: none;
+    }
+    .tz-charity-dialog .choose-item .form-check-label{
+        transition: none;
+    }
 }
