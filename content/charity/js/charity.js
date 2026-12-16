@@ -9,8 +9,38 @@
     }
 
     if (root && root.document) {
+        // Loaded again with items from "Load more": the first copy already watches the page
+        if (root.TZCharity) {
+            return;
+        }
+        root.TZCharity = api;
+
         var start = function () {
             api.init(root.document, root);
+
+            // Items added later (load more, infinite scroll, filters) get their countdown too
+            if (typeof root.MutationObserver === 'function' && root.document.body) {
+                var pending = false;
+
+                var selector = '[data-tz-charity-countdown], [data-tz-charity-open], [data-tz-charity-form]';
+
+                new root.MutationObserver(function (mutations) {
+                    var added = mutations.some(function (mutation) {
+                        return Array.prototype.some.call(mutation.addedNodes, function (node) {
+                            return node.nodeType === 1 && (node.matches(selector) || node.querySelector(selector) !== null);
+                        });
+                    });
+
+                    if (pending || !added) {
+                        return;
+                    }
+                    pending = true;
+                    root.setTimeout(function () {
+                        pending = false;
+                        api.init(root.document, root);
+                    }, 50);
+                }).observe(root.document.body, {childList: true, subtree: true});
+            }
         };
 
         if (root.document.readyState === 'loading') {
@@ -89,12 +119,24 @@
         timer = win.setInterval(tick, 1000);
     }
 
+    /** Elements not set up yet; each one is set up only once. */
+    function fresh(doc, selector) {
+        return Array.prototype.filter.call(doc.querySelectorAll(selector), function (element) {
+            if (element.hasAttribute('data-tz-charity-ready')) {
+                return false;
+            }
+            element.setAttribute('data-tz-charity-ready', '');
+
+            return true;
+        });
+    }
+
     function init(doc, win) {
-        Array.prototype.forEach.call(doc.querySelectorAll('[data-tz-charity-countdown]'), function (element) {
+        fresh(doc, '[data-tz-charity-countdown]').forEach(function (element) {
             countdown(element, win);
         });
 
-        Array.prototype.forEach.call(doc.querySelectorAll('[data-tz-charity-open]'), function (button) {
+        fresh(doc, '[data-tz-charity-open]').forEach(function (button) {
             var dialog = doc.getElementById(button.getAttribute('data-tz-charity-open'));
 
             if (!dialog) {
@@ -127,7 +169,7 @@
             });
         });
 
-        Array.prototype.forEach.call(doc.querySelectorAll('[data-tz-charity-form]'), function (form) {
+        fresh(doc, '[data-tz-charity-form]').forEach(function (form) {
             var custom = form.querySelector('[name="amount_custom"]');
             var error = form.querySelector('[data-tz-charity-error]');
             var radios = form.querySelectorAll('[name="amount_check"]');

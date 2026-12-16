@@ -23,18 +23,21 @@ $params = $this -> params;
 $status = (int) $params -> get('tz_crt_donated_status', 0);
 $goal   = $this -> goal;
 ?>
+<div class="tz-charity tz-charity--listing">
+    <?php echo CharityHelper::renderAjaxStyles($params); ?>
 <?php if($this -> showEvent): ?>
     <?php echo CharityHelper::renderCountdown($this -> event, 'h5'); ?>
 <?php endif; ?>
 <?php if($this -> showDonate): ?>
-<div class="charity">
-    <div class="donate-goal">
-        <?php echo CharityHelper::renderProgress($this -> donated, $goal, $this -> currency); ?>
-        <?php if($status == 1): ?>
-            <p class="tz-charity-status"><?php echo htmlspecialchars(Text::_('SITE_NPF_FINISHED'), ENT_QUOTES, 'UTF-8'); ?></p>
-        <?php elseif($status == 2): ?>
-            <p class="tz-charity-status"><?php echo htmlspecialchars(Text::_('SITE_NPF_PAUSE'), ENT_QUOTES, 'UTF-8'); ?></p>
-        <?php endif; ?>
+    <div class="charity">
+        <div class="donate-goal">
+            <?php echo CharityHelper::renderProgress($this -> donated, $goal, $this -> currency); ?>
+            <?php if($status == 1): ?>
+                <p class="tz-charity-status"><?php echo htmlspecialchars(Text::_('SITE_NPF_FINISHED'), ENT_QUOTES, 'UTF-8'); ?></p>
+            <?php elseif($status == 2): ?>
+                <p class="tz-charity-status"><?php echo htmlspecialchars(Text::_('SITE_NPF_PAUSE'), ENT_QUOTES, 'UTF-8'); ?></p>
+            <?php endif; ?>
+        </div>
     </div>
-</div>
 <?php endif; ?>
+</div>

@@ -159,15 +159,31 @@ class CharityHelper
         return $event;
     }
 
+    /**
+     * A version of an asset file that changes when the file changes, so browsers don't keep an old copy.
+     */
+    protected static function fileVersion($file){
+        $path   = defined('COM_TZ_PORTFOLIO_ADDON_PATH')
+            ? COM_TZ_PORTFOLIO_ADDON_PATH . '/content/charity/' . $file : '';
+
+        if($path && is_file($path)){
+            return (string) filemtime($path);
+        }
+
+        return 'auto';
+    }
+
     public static function useAssets($params, $script = false){
         $root   = TZ_PortfolioUri::root() . '/add-ons/content/charity';
         $wa     = Factory::getApplication() -> getDocument() -> getWebAssetManager();
 
         if(!$wa -> assetExists('style', 'tzportfolio.content.charity')){
-            $wa -> registerStyle('tzportfolio.content.charity', $root . '/css/charity.css', array('version' => 'auto'));
-            $wa -> registerStyle('tzportfolio.content.charity.style', $root . '/css/style.css', array('version' => 'auto'));
+            $wa -> registerStyle('tzportfolio.content.charity', $root . '/css/charity.css',
+                array('version' => static::fileVersion('css/charity.css')));
+            $wa -> registerStyle('tzportfolio.content.charity.style', $root . '/css/style.css',
+                array('version' => static::fileVersion('css/style.css')));
             $wa -> registerScript('tzportfolio.content.charity', $root . '/js/charity.js',
-                array('version' => 'auto'), array('defer' => true));
+                array('version' => static::fileVersion('js/charity.js')), array('defer' => true));
         }
 
         $wa -> useStyle('tzportfolio.content.charity');
@@ -177,6 +193,28 @@ class CharityHelper
         if($script){
             $wa -> useScript('tzportfolio.content.charity');
         }
+    }
+
+    /**
+     * Items loaded later by "Load more", infinite scroll or a filter come as HTML in a JSON answer,
+     * so styles added during that request never reach the page. Print the stylesheet with the item.
+     * The script is already on the page (Charity::onAlwaysLoadDocument) and sets up new items itself.
+     */
+    public static function renderAjaxStyles($params){
+        $task   = (string) Factory::getApplication() -> getInput() -> getCmd('task', '');
+
+        if(substr($task, -5) !== '.ajax' && $task !== 'ajax'){
+            return '';
+        }
+
+        $root   = TZ_PortfolioUri::root() . '/add-ons/content/charity';
+        $html   = '<link rel="stylesheet" href="' . htmlspecialchars($root . '/css/charity.css?' . static::fileVersion('css/charity.css'), ENT_QUOTES, 'UTF-8') . '">';
+
+        if($params && $params -> get('load_style', 0)){
+            $html   .= '<link rel="stylesheet" href="' . htmlspecialchars($root . '/css/style.css?' . static::fileVersion('css/style.css'), ENT_QUOTES, 'UTF-8') . '">';
+        }
+
+        return $html;
     }
 
     /**
