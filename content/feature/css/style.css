@@ -1,8 +1,54 @@
+/* Feature add-on. Change the look with the CSS variables below. */
+.tzportfolio-addon-feature-container{
+    --tz-feature-accent: var(--bs-primary, #4f46e5);
+    --tz-feature-accent-soft: color-mix(in srgb, var(--tz-feature-accent) 10%, transparent);
+    --tz-feature-text: var(--bs-emphasis-color, #1d1b2e);
+    --tz-feature-muted: var(--bs-secondary-color, #6b6880);
+    --tz-feature-border: var(--bs-border-color, #ecebf3);
+    --tz-feature-bg: var(--bs-body-bg, #fff);
+    --tz-feature-radius: 1.125rem;
+}
 .tzportfolio-addon-feature-container .tz-section-header {
     margin-bottom: 1.5rem;
 }
+.tzportfolio-addon-feature-container .tz-section-header > :not(.tz-addon-section-title) {
+    color: var(--tz-feature-muted);
+}
 .tzportfolio-addon-feature-container > .row {
     row-gap: 1.5rem;
+}
+/* Icon and image features are cards; the options of each feature still apply */
+.tz-addon-feature.tz-feature--icon,
+.tz-addon-feature.tz-feature--image {
+    height: 100%;
+    padding: 1.75rem;
+    border: 1px solid var(--tz-feature-border);
+    border-radius: var(--tz-feature-radius);
+    background: var(--tz-feature-bg);
+    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.tz-addon-feature.tz-feature--icon:hover,
+.tz-addon-feature.tz-feature--image:hover {
+    transform: translateY(-3px);
+    border-color: color-mix(in srgb, var(--tz-feature-accent) 30%, transparent);
+    box-shadow: 0 1rem 2.25rem -1.125rem rgba(29, 27, 46, .28);
+}
+.tz-addon-feature .tz-icon {
+    margin-bottom: 1.125rem;
+}
+.tz-addon-feature .tz-feature-box-title + .tz-icon {
+    margin-top: .75rem;
+}
+.tz-addon-feature .tz-feature-box-title {
+    margin: 0 0 .5rem;
+    color: var(--tz-feature-text);
+    font-size: 1.125rem;
+    font-weight: 700;
+}
+.tz-addon-feature .tz-addon-text {
+    color: var(--tz-feature-muted);
+    font-size: .95rem;
+    line-height: 1.65;
 }
 .tz-addon-feature .tz-btn {
     margin-top: 0.75rem;
@@ -15,7 +61,15 @@
     height: auto;
 }
 .tz-addon-feature .tz-icon-container {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 3rem;
+    min-height: 3rem;
+    padding: .75rem;
+    border-radius: .875rem;
+    background: var(--tz-feature-accent-soft);
+    color: var(--tz-feature-accent);
     text-align: center;
 }
 .tz-addon-feature .tz-icon-container > i {
@@ -56,7 +110,11 @@
     transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
 }
 @media (prefers-reduced-motion: reduce) {
+    .tz-addon-feature,
     .tz-addon-feature * {
         transition: none !important;
+    }
+    .tz-addon-feature:hover {
+        transform: none !important;
     }
 }

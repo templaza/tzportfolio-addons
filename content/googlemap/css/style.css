@@ -1,8 +1,17 @@
+/* Google Map add-on. Change the look with the CSS variables below. */
+.tp-googlemap,
+.tp-googlemap-title{
+    --tz-googlemap-accent: var(--bs-primary, #4f46e5);
+    --tz-googlemap-text: var(--bs-emphasis-color, #1d1b2e);
+    --tz-googlemap-radius: 1.125rem;
+}
 .tp-googlemap{
     position: relative;
     width: 100%;
     margin: 0 0 1rem;
+    border-radius: var(--tz-googlemap-radius);
     background: #e9ecef;
+    overflow: hidden;
 }
 .tp-googlemap__canvas{
     display: block;
@@ -13,8 +22,12 @@
 .tp-googlemap-title{
     display: inline-flex;
     align-items: center;
-    gap: .35em;
+    gap: .5em;
+    margin-bottom: .875rem;
+    color: var(--tz-googlemap-text);
+    font-weight: 600;
 }
 .tp-googlemap-title__icon{
     flex: none;
+    color: var(--tz-googlemap-accent);
 }

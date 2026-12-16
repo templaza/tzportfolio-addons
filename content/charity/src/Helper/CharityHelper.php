@@ -192,7 +192,7 @@ class CharityHelper
             'seconds'   => array($left % 60, 'ADDON_SECONDS'),
         );
 
-        $html   = '<div class="evens"><' . $heading . '>' . htmlspecialchars(Text::_('PLG_CHARITY_REMAINING_TIME'), ENT_QUOTES, 'UTF-8')
+        $html   = '<div class="evens"><' . $heading . ' class="tz-charity-heading">' . htmlspecialchars(Text::_('PLG_CHARITY_REMAINING_TIME'), ENT_QUOTES, 'UTF-8')
             . '</' . $heading . '><div class="tz-charity-countdown" data-tz-charity-countdown data-end="' . (int) $event['end'] . '">';
 
         foreach($parts as $name => $part){

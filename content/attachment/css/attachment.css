@@ -1,45 +1,79 @@
-.tz-attachments {
-    margin: 0 0 15px;
-    padding: 0;
+/* Attachment add-on. Change the look with the CSS variables below. */
+.tz-attachments{
+    --tz-attachments-accent: var(--bs-primary, #4f46e5);
+    --tz-attachments-accent-soft: color-mix(in srgb, var(--tz-attachments-accent) 10%, transparent);
+    --tz-attachments-text: var(--bs-emphasis-color, #1d1b2e);
+    --tz-attachments-muted: var(--bs-secondary-color, #6b6880);
+    --tz-attachments-border: var(--bs-border-color, #ecebf3);
+    --tz-attachments-bg: var(--bs-body-bg, #fff);
+    margin: 0 0 1rem;
+    padding: .5rem 1.5rem;
+    border: 1px solid var(--tz-attachments-border);
+    border-radius: 1.125rem;
+    background: var(--tz-attachments-bg);
     list-style: none;
 }
-.tz-attachments__item {
+.tz-attachments__item{
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
-    gap: 4px 12px;
-    padding: 8px 0;
-    border-bottom: 1px solid rgba(128, 128, 128, 0.2);
+    align-items: center;
+    gap: .375rem .875rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--tz-attachments-border);
 }
-.tz-attachments__item:last-child {
+.tz-attachments__item:last-child{
     border-bottom: 0;
 }
-.tz-attachments__link {
+.tz-attachments .tz-attachments__link{
     display: inline-flex;
-    align-items: baseline;
-    gap: 8px;
+    align-items: center;
+    gap: .875rem;
     min-width: 0;
+    color: var(--tz-attachments-text);
+    font-weight: 600;
     overflow-wrap: anywhere;
     text-decoration: none;
+    transition: color .15s;
+}
+.tz-attachments .tz-attachments__link:hover,
+.tz-attachments .tz-attachments__link:focus-visible{
+    color: var(--tz-attachments-accent);
 }
 .tz-attachments__link:hover .tz-attachments__title,
-.tz-attachments__link:focus-visible .tz-attachments__title {
+.tz-attachments__link:focus-visible .tz-attachments__title{
     text-decoration: underline;
 }
-.tz-attachments__type {
+.tz-attachments__type{
+    display: inline-flex;
     flex: 0 0 auto;
-    min-width: 2.75em;
-    padding: 2px 5px;
-    border: 1px solid currentColor;
-    border-radius: 3px;
-    font-size: 0.6875rem;
-    font-weight: 600;
-    line-height: 1.3;
-    letter-spacing: 0.03em;
-    text-align: center;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: .75rem;
+    background: var(--tz-attachments-accent-soft);
+    color: var(--tz-attachments-accent);
+    font-size: .6875rem;
+    font-weight: 700;
+    letter-spacing: .06em;
+    line-height: 1;
 }
-.tz-attachments__meta {
-    color: #6c757d;
-    font-size: 0.8125rem;
+.tz-attachments__meta{
+    margin-left: auto;
+    color: var(--tz-attachments-muted);
+    font-size: .8125rem;
     white-space: nowrap;
+}
+@media (max-width: 575.98px){
+    .tz-attachments{
+        padding-inline: 1rem;
+    }
+    .tz-attachments__meta{
+        margin-left: 3.625rem;
+    }
+}
+@media (prefers-reduced-motion: reduce){
+    .tz-attachments .tz-attachments__link{
+        transition: none;
+    }
 }
