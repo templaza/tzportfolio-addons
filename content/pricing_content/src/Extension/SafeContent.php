@@ -232,6 +232,25 @@ final class SafeContent
     /**
      * An element of the list allowed, or the default one.
      */
+    /**
+     * A link for the button: http(s), mailto, tel, a path or an anchor. Script links are dropped.
+     */
+    public static function url($value): string
+    {
+        $value = self::text($value);
+
+        if ($value === '' || preg_match('/[\s<>"\'`]/', $value) || preg_match('/^(?:javascript|data|vbscript):/i', $value)) {
+            return '';
+        }
+
+        // A scheme is allowed only when it is http, https, mailto or tel
+        if (preg_match('/^([a-z][a-z0-9+.-]*):/i', $value, $m) && !in_array(strtolower($m[1]), array('http', 'https', 'mailto', 'tel'), true)) {
+            return '';
+        }
+
+        return $value;
+    }
+
     public static function element($value, array $allowed, string $default): string
     {
         $value = is_scalar($value) ? strtolower(trim((string) $value)) : '';
@@ -294,10 +313,13 @@ final class SafeContent
                 'meta_element'          => self::element($item['meta_element'] ?? '', $blocks, 'div'),
                 'description'           => is_scalar($item['description'] ?? null)
                     ? trim(strip_tags(str_replace(array("\r\n", "\r"), "\n", (string) $item['description']))) : '',
+                'featured'              => is_scalar($item['featured'] ?? null) && (int) $item['featured'] === 1 ? 1 : 0,
+                'button_text'           => self::text($item['button_text'] ?? ''),
+                'button_link'           => self::url($item['button_link'] ?? ''),
             );
 
             if ($price['price'] === '' && $price['price_meta'] === '' && $price['title'] === ''
-                && $price['meta_text'] === '' && $price['description'] === '') {
+                && $price['meta_text'] === '' && $price['description'] === '' && $price['button_text'] === '') {
                 continue;
             }
 

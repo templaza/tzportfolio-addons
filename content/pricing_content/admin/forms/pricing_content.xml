@@ -65,7 +65,21 @@
                         <field type="spacer" name="spacer_addon_meta_hr" hr="true"/>
 
                         <field type="textarea" name="description"
-                               label="TZPORTFOLIO_ADDON_CONTENT_PRICING_CONTENT_DESCRIPTION" rows="5" />
+                               label="TZPORTFOLIO_ADDON_CONTENT_PRICING_CONTENT_DESCRIPTION"
+                               description="TZPORTFOLIO_ADDON_CONTENT_PRICING_CONTENT_DESCRIPTION_DESC" rows="5" />
+                        <field type="spacer" name="spacer_addon_description_hr" hr="true"/>
+
+                        <field type="text" name="button_text" default=""
+                               label="TZPORTFOLIO_ADDON_CONTENT_PRICING_CONTENT_BUTTON_TEXT"/>
+                        <field type="url" name="button_link" default="" filter="url" showon="button_text!:"
+                               label="TZPORTFOLIO_ADDON_CONTENT_PRICING_CONTENT_BUTTON_LINK"/>
+                        <field type="radio" name="featured" default="0"
+                               layout="joomla.form.field.radio.switcher"
+                               label="TZPORTFOLIO_ADDON_CONTENT_PRICING_CONTENT_FEATURED"
+                               description="TZPORTFOLIO_ADDON_CONTENT_PRICING_CONTENT_FEATURED_DESC">
+                            <option value="0">JNO</option>
+                            <option value="1">JYES</option>
+                        </field>
 
                     </form>
                 </field>

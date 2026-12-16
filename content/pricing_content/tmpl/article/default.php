@@ -46,20 +46,48 @@ $parts      = array(
 );
 ?>
 <div id="<?php echo SafeContent::escape($this -> blockId); ?>" class="<?php echo SafeContent::escape($class); ?>">
-    <div class="row gx-4">
-        <?php foreach($data['prices'] as $price): ?>
+    <div class="row gx-4 gy-4">
+        <?php foreach($data['prices'] as $price):
+            $featured   = !empty($price['featured']);
+            // One feature per line of the description
+            $features   = array_values(array_filter(array_map('trim', explode("\n", $price['description'])), 'strlen'));
+        ?>
         <div class="<?php echo $column; ?>">
-            <div class="pricing-content">
-                <?php foreach($parts as $part):
-                    if($price[$part[0]] === ''){
-                        continue;
-                    }
-                    $element    = $price[$part[1]];
-                ?>
-                <<?php echo $element; ?> class="<?php echo $part[2]; ?>"><?php echo SafeContent::escape($price[$part[0]]); ?></<?php echo $element; ?>>
-                <?php endforeach; ?>
-                <?php if($price['description'] !== ''): ?>
-                <div class="tz-pricing-content-description"><?php echo nl2br(SafeContent::escape($price['description']), false); ?></div>
+            <div class="pricing-content<?php echo $featured ? ' is-featured' : ''; ?>">
+                <?php if($price['title'] !== '' || $price['meta_text'] !== ''): ?>
+                <div class="tz-pricing-content-header">
+                    <?php foreach(array_slice($parts, 0, 2) as $part):
+                        if($price[$part[0]] === ''){
+                            continue;
+                        }
+                        $element    = $price[$part[1]];
+                    ?>
+                    <<?php echo $element; ?> class="<?php echo $part[2]; ?>"><?php echo SafeContent::escape($price[$part[0]]); ?></<?php echo $element; ?>>
+                    <?php endforeach; ?>
+                </div>
+                <?php endif; ?>
+                <?php if($price['price'] !== '' || $price['price_meta'] !== ''): ?>
+                <div class="tz-pricing-content-amount">
+                    <?php foreach(array_slice($parts, 2) as $part):
+                        if($price[$part[0]] === ''){
+                            continue;
+                        }
+                        $element    = $price[$part[1]];
+                    ?>
+                    <<?php echo $element; ?> class="<?php echo $part[2]; ?>"><?php echo SafeContent::escape($price[$part[0]]); ?></<?php echo $element; ?>>
+                    <?php endforeach; ?>
+                </div>
+                <?php endif; ?>
+                <?php if($features): ?>
+                <ul class="tz-pricing-content-description">
+                    <?php foreach($features as $feature): ?>
+                    <li><?php echo SafeContent::escape($feature); ?></li>
+                    <?php endforeach; ?>
+                </ul>
+                <?php endif; ?>
+                <?php if($price['button_text'] !== ''): ?>
+                <a class="tz-pricing-content-button" href="<?php echo SafeContent::escape($price['button_link'] !== '' ? $price['button_link'] : '#'); ?>"><?php
+                    echo SafeContent::escape($price['button_text']); ?></a>
                 <?php endif; ?>
             </div>
         </div>
