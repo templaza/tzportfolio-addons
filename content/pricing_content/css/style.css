@@ -1,5 +1,45 @@
+/* Pricing Content add-on: scoped styles, no dependency on the site's Bootstrap stylesheet.
+   Change the look with the custom properties, e.g.
+   .pricing-content-container { --tz-pricing-accent: #e11d48; } */
+.pricing-content-container{
+    --tz-pricing-accent: #4f46e5;
+    --tz-pricing-accent-soft: rgba(79, 70, 229, .08);
+    --tz-pricing-text: #1f2937;
+    --tz-pricing-muted: #6b7280;
+    --tz-pricing-border: #e5e7eb;
+    --tz-pricing-bg: #fff;
+    --tz-pricing-radius: 18px;
+    min-width: 0;
+    max-width: 100%;
+    color: var(--tz-pricing-text);
+}
+.pricing-content-container > .row{
+    align-items: stretch;
+}
 .pricing-content{
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
     margin-bottom: 1.5rem;
+    padding: 2rem 1.75rem;
+    border: 1px solid var(--tz-pricing-border);
+    border-radius: var(--tz-pricing-radius);
+    background: var(--tz-pricing-bg);
+    text-align: left;
+    transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+.pricing-content-container .row > * > .pricing-content{
+    margin-bottom: 0;
+}
+.pricing-content:hover{
+    border-color: color-mix(in srgb, var(--tz-pricing-accent) 40%, var(--tz-pricing-border));
+    box-shadow: 0 18px 40px -24px rgba(17, 24, 39, .35);
+    transform: translateY(-3px);
+}
+.pricing-content.is-featured{
+    border: 2px solid var(--tz-pricing-accent);
+    box-shadow: 0 24px 48px -28px color-mix(in srgb, var(--tz-pricing-accent) 70%, transparent);
 }
 .pricing-content > :first-child{
     margin-top: 0;
@@ -7,9 +47,154 @@
 .pricing-content > :last-child{
     margin-bottom: 0;
 }
-.pricing-content span[class^="tz-pricing-content-"]{
-    display: block;
+
+/* Header: plan name and meta */
+.tz-pricing-content-header{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem .75rem;
 }
-.tz-pricing-content-description{
+.pricing-content .tz-pricing-content-title{
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--tz-pricing-text);
+}
+.pricing-content .tz-pricing-content-meta{
+    margin: 0;
+    font-size: .8125rem;
+    line-height: 1.4;
+    color: var(--tz-pricing-muted);
+}
+.pricing-content.is-featured .tz-pricing-content-meta{
+    padding: .25rem .65rem;
+    border-radius: 999px;
+    background: var(--tz-pricing-accent);
+    color: #fff;
+    font-size: .75rem;
+    font-weight: 600;
+}
+
+/* Price and its unit on one line */
+.tz-pricing-content-amount{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .25rem .5rem;
+    margin: 1.5rem 0 0;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--tz-pricing-border);
+}
+.pricing-content .tz-pricing-content-price{
+    margin: 0;
+    font-size: clamp(2rem, 1.6rem + 1.2vw, 2.75rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -.03em;
+    color: var(--tz-pricing-text);
+}
+.pricing-content .tz-pricing-content-price-meta{
+    margin: 0;
+    font-size: .9375rem;
+    line-height: 1.4;
+    color: var(--tz-pricing-muted);
+}
+
+/* Features: one per line, with a check mark */
+.pricing-content .tz-pricing-content-description{
+    flex: 1 1 auto;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    list-style: none;
     overflow-wrap: anywhere;
+}
+.tz-pricing-content-description li{
+    position: relative;
+    margin: 0;
+    padding: 0 0 0 1.75rem;
+    font-size: .9375rem;
+    line-height: 1.6;
+}
+.tz-pricing-content-description li + li{
+    margin-top: .65rem;
+}
+.tz-pricing-content-description li::before{
+    content: "";
+    position: absolute;
+    left: 0;
+    top: .2em;
+    width: 1.125rem;
+    height: 1.125rem;
+    border-radius: 50%;
+    background: var(--tz-pricing-accent-soft);
+}
+.tz-pricing-content-description li::after{
+    content: "";
+    position: absolute;
+    left: .4rem;
+    top: calc(.2em + .27rem);
+    width: .32rem;
+    height: .55rem;
+    border: solid var(--tz-pricing-accent);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+.tz-pricing-content-description img{
+    max-width: 100%;
+    height: auto;
+}
+
+/* Button */
+.pricing-content .tz-pricing-content-button{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    margin-top: 1.75rem;
+    padding: .75rem 1.25rem;
+    border: 1.5px solid var(--tz-pricing-border);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--tz-pricing-text);
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    transition: background .2s ease, border-color .2s ease, color .2s ease;
+}
+.pricing-content .tz-pricing-content-button:hover,
+.pricing-content .tz-pricing-content-button:focus-visible{
+    border-color: var(--tz-pricing-accent);
+    color: var(--tz-pricing-accent);
+    text-decoration: none;
+}
+.pricing-content.is-featured .tz-pricing-content-button{
+    border-color: var(--tz-pricing-accent);
+    background: var(--tz-pricing-accent);
+    color: #fff;
+}
+.pricing-content.is-featured .tz-pricing-content-button:hover,
+.pricing-content.is-featured .tz-pricing-content-button:focus-visible{
+    background: color-mix(in srgb, var(--tz-pricing-accent) 85%, #000);
+    color: #fff;
+}
+.pricing-content .tz-pricing-content-button:focus-visible{
+    outline: 2px solid var(--tz-pricing-accent);
+    outline-offset: 2px;
+}
+
+/* Bootstrap gutters for sites that do not load Bootstrap */
+.pricing-content-container .row.gy-4{
+    row-gap: 1.5rem;
+}
+@media (prefers-reduced-motion: reduce){
+    .pricing-content{
+        transition: none;
+    }
+    .pricing-content:hover{
+        transform: none;
+    }
 }
