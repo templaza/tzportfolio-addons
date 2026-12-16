@@ -103,6 +103,44 @@
     font-weight: 600;
 }
 
+/* In a list of projects the block is compact */
+.tz-charity--listing{
+    margin: .75rem 0 .25rem;
+}
+.tz-charity--listing .evens{
+    padding-bottom: 0;
+}
+.tz-charity.tz-charity--listing .tz-charity-heading{
+    margin-bottom: .5rem;
+    font-size: .6875rem;
+}
+.tz-charity--listing .tz-charity-countdown{
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: .375rem;
+    max-width: 20rem;
+}
+.tz-charity--listing .tz-charity-countdown .dash{
+    padding: .5rem .25rem;
+    border-radius: .625rem;
+}
+.tz-charity--listing .tz-charity-countdown .time_number{
+    font-size: 1.125rem;
+}
+.tz-charity--listing .tz-charity-countdown .dash_title{
+    font-size: .5625rem;
+    letter-spacing: .08em;
+}
+.tz-charity.tz-charity--listing .charity{
+    margin-top: 1rem;
+}
+.tz-charity--listing .donate-progress .item-progress{
+    height: .375rem;
+}
+.tz-charity--listing .donate-progress .progress-label{
+    margin: .5rem 0 0;
+    font-size: .8125rem;
+}
+
 .tz-charity-dialog{
     width: min(30rem, calc(100vw - 2rem));
     max-height: calc(100vh - 2rem);
