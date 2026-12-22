@@ -35,7 +35,9 @@ use Joomla\CMS\Plugin\PluginHelper;
 use Joomla\CMS\Session\Session;
 use Joomla\CMS\Uri\Uri;
 use Joomla\Utilities\IpHelper;
+use TemPlaza\Component\TZ_Portfolio\AddOn\Content\Leads\Site\Helper\LeadsHelper;
 use TemPlaza\Component\TZ_Portfolio\Administrator\Library\AddOn\AddOnItemModel;
+use TemPlaza\Component\TZ_Portfolio\Administrator\Library\Helper\AddonHelper;
 
 class ArticleModel extends AddOnItemModel {
 
@@ -235,6 +237,8 @@ class ArticleModel extends AddOnItemModel {
                 $values[$name]  = $value;
             }
 
+            $this -> storeLead($form, $values);
+
             $config     = $app -> getConfig();
             $siteName   = (string) $config -> get('sitename');
 
@@ -341,5 +345,39 @@ class ArticleModel extends AddOnItemModel {
 
             return $result;
         }
+    }
+
+    /**
+     * Keeps the message in the add-on Leads, when it is there: the message is not lost if the e-mail fails.
+     */
+    protected function storeLead($form, array $values)
+    {
+        AddonHelper::importPlugin('content', 'leads');
+
+        if(!class_exists(LeadsHelper::class) || !LeadsHelper::addon() || !(int) LeadsHelper::params() -> get('leads_form_builder', 1)){
+            return;
+        }
+
+        $lead   = array('source' => 'form_builder', 'article' => (string) ($this -> article -> title ?? ''), 'fields' => array());
+
+        foreach($this -> getFields($form) as $name => $field){
+            $value  = $values[$name] ?? '';
+            $known  = $field -> type == 'phone' ? 'phone' : ($field -> type == 'textarea' ? 'message' : $name);
+            $known  = $field -> type == 'email' ? 'email' : $known;
+
+            // "your-name", "full_name"
+            $known  = $field -> type == 'text' && preg_match('/(^|[-_])name$/', $name) ? 'name' : $known;
+
+            // The first field of a kind fills the matching column of the list, the rest keep their label
+            if(in_array($known, array('name', 'email', 'phone', 'company', 'budget', 'message'), true) && empty($lead[$known])){
+                $lead[$known]   = $value;
+                continue;
+            }
+
+            $label  = trim(strip_tags((string) ($field -> field_label ?? ''))) ?: $name;
+            $lead['fields'][$label] = $value;
+        }
+
+        LeadsHelper::store($lead, (int) ($this -> article -> id ?? 0));
     }
 }

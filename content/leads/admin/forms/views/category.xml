@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form>
+    <fields name="params">
+        <fieldset name="article">
+            <field type="spacer" name="spacer_leads_hr" hr="true"/>
+            <field type="spacer" name="spacer_leads_name"
+                   class="alert alert-warning btn-block"
+                   label="PLG_CONTENT_LEADS_OPTIONS_LABEL"/>
+            <field type="list" name="leads_show"
+                   label="PLG_CONTENT_LEADS_SHOW_LABEL">
+                <option value="">JGLOBAL_USE_GLOBAL</option>
+                <option value="0">JHIDE</option>
+                <option value="1">JSHOW</option>
+            </field>
+            <field type="list" name="leads_display"
+                   label="PLG_CONTENT_LEADS_DISPLAY_LABEL"
+                   description="PLG_CONTENT_LEADS_DISPLAY_DESC">
+                <option value="">JGLOBAL_USE_GLOBAL</option>
+                <option value="button">PLG_CONTENT_LEADS_DISPLAY_BUTTON</option>
+                <option value="form">PLG_CONTENT_LEADS_DISPLAY_FORM</option>
+            </field>
+        </fieldset>
+    </fields>
+</form>

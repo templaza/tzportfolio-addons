@@ -1,0 +1,225 @@
+/* Leads add-on. Change the look with the CSS variables below. */
+:where(.tz-leads) {
+    --tz-leads-accent: var(--bs-primary, #2250ad);
+    --tz-leads-on-accent: #fff;
+    --tz-leads-text: #0f172a;
+    --tz-leads-muted: #5b6678;
+    --tz-leads-border: #cbd3df;
+    --tz-leads-surface: #fff;
+    --tz-leads-radius: 12px;
+}
+
+.tz-leads {
+    margin: 2rem 0;
+    color: var(--tz-leads-text);
+}
+
+.tz-leads__button {
+    min-height: 48px;
+    padding: 12px 28px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--tz-leads-accent);
+    color: var(--tz-leads-on-accent);
+    font: inherit;
+    font-weight: 600;
+    line-height: 1.4;
+    cursor: pointer;
+    transition: filter .15s;
+}
+
+.tz-leads__button:hover {
+    filter: brightness(.92);
+}
+
+.tz-leads__button:disabled {
+    cursor: progress;
+    opacity: .6;
+}
+
+.tz-leads__button:focus-visible,
+.tz-leads__close:focus-visible {
+    outline: 3px solid var(--tz-leads-accent);
+    outline-offset: 3px;
+}
+
+.tz-leads__form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 20px 24px;
+    margin: 0;
+    padding: clamp(20px, 4vw, 32px);
+    border: 1px solid #e3e8ef;
+    border-radius: calc(var(--tz-leads-radius) + 4px);
+    background: var(--tz-leads-surface);
+}
+
+.tz-leads__title,
+.tz-leads__intro,
+.tz-leads__field--wide,
+.tz-leads__consent,
+.tz-leads__actions,
+.tz-leads__status {
+    grid-column: 1 / -1;
+}
+
+.tz-leads__title {
+    font-size: 1.375rem;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.tz-leads__intro {
+    margin-top: -12px;
+    color: var(--tz-leads-muted);
+    line-height: 1.5;
+}
+
+.tz-leads__project {
+    display: block;
+}
+
+.tz-leads__project strong {
+    color: var(--tz-leads-text);
+}
+
+.tz-leads__field label {
+    display: block;
+    margin: 0 0 6px;
+    font-size: .9375rem;
+    font-weight: 600;
+}
+
+.tz-leads__optional {
+    color: var(--tz-leads-muted);
+    font-weight: 400;
+}
+
+.tz-leads__field input,
+.tz-leads__field select,
+.tz-leads__field textarea {
+    box-sizing: border-box;
+    display: block;
+    width: 100%;
+    max-width: none;
+    min-height: 46px;
+    margin: 0;
+    padding: 10px 14px;
+    border: 1px solid var(--tz-leads-border);
+    border-radius: calc(var(--tz-leads-radius) - 4px);
+    background-color: var(--tz-leads-surface);
+    color: inherit;
+    font: inherit;
+    font-size: 1rem;
+}
+
+.tz-leads__field textarea {
+    resize: vertical;
+}
+
+.tz-leads__field input:focus,
+.tz-leads__field select:focus,
+.tz-leads__field textarea:focus {
+    border-color: var(--tz-leads-accent);
+    outline: 2px solid var(--tz-leads-accent);
+    outline-offset: 0;
+}
+
+.tz-leads__trap {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+.tz-leads__consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 0;
+    font-size: .9375rem;
+    line-height: 1.5;
+}
+
+.tz-leads__consent input {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    margin: 2px 0 0;
+    accent-color: var(--tz-leads-accent);
+}
+
+.tz-leads__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.tz-leads__close {
+    min-height: 48px;
+    padding: 12px 20px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--tz-leads-muted);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.tz-leads__close:hover {
+    color: var(--tz-leads-text);
+}
+
+/* After sending only the answer stays */
+.tz-leads__form.is-sent > :not(.tz-leads__title, .tz-leads__status, .tz-leads__actions),
+.tz-leads__form.is-sent [type="submit"] {
+    display: none;
+}
+
+.tz-leads__form.is-sent .tz-leads__status {
+    order: 1;
+}
+
+.tz-leads__form.is-sent .tz-leads__actions {
+    order: 2;
+}
+
+.tz-leads__status:empty {
+    display: none;
+}
+
+.tz-leads__status {
+    padding: 12px 16px;
+    border-radius: 8px;
+    background: #fdecec;
+    color: #8f1d1d;
+    line-height: 1.5;
+}
+
+.tz-leads__status.is-success {
+    background: #e7f6ec;
+    color: #14532d;
+}
+
+.tz-leads__dialog {
+    width: min(680px, calc(100vw - 32px));
+    max-width: none;
+    max-height: calc(100dvh - 32px);
+    padding: 0;
+    border: 0;
+    border-radius: calc(var(--tz-leads-radius) + 4px);
+    background: var(--tz-leads-surface);
+    color: inherit;
+    box-shadow: 0 24px 64px rgb(15 23 42 / .3);
+}
+
+.tz-leads__dialog::backdrop {
+    background: rgb(15 23 42 / .55);
+}
+
+.tz-leads__dialog .tz-leads__form {
+    border: 0;
+}

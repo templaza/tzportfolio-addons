@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form>
+    <field type="hidden" name="id" default="0"/>
+    <field type="list" name="status" default="new"
+           label="JSTATUS">
+        <option value="new">PLG_CONTENT_LEADS_STATUS_NEW</option>
+        <option value="contacted">PLG_CONTENT_LEADS_STATUS_CONTACTED</option>
+        <option value="quoted">PLG_CONTENT_LEADS_STATUS_QUOTED</option>
+        <option value="won">PLG_CONTENT_LEADS_STATUS_WON</option>
+        <option value="lost">PLG_CONTENT_LEADS_STATUS_LOST</option>
+    </field>
+    <field type="textarea" name="note" rows="8" maxlength="10000"
+           label="PLG_CONTENT_LEADS_NOTE_LABEL"
+           description="PLG_CONTENT_LEADS_NOTE_DESC"/>
+</form>
