@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form>
+    <fields name="params">
+        <fieldset name="basic">
+            <field type="text" name="number_prefix"
+                   label="PLG_EXTRAFIELDS_NUMBER_PREFIX_LABEL"/>
+            <field type="text" name="number_suffix"
+                   label="PLG_EXTRAFIELDS_NUMBER_SUFFIX_LABEL"
+                   description="PLG_EXTRAFIELDS_NUMBER_SUFFIX_DESC"/>
+            <field type="number" name="number_decimals"
+                   min="0" max="6"
+                   label="PLG_EXTRAFIELDS_NUMBER_DECIMALS_LABEL"
+                   description="PLG_EXTRAFIELDS_NUMBER_DECIMALS_DESC"/>
+            <field type="list" name="number_group"
+                   label="PLG_EXTRAFIELDS_NUMBER_GROUP_LABEL"
+                   description="PLG_EXTRAFIELDS_NUMBER_GROUP_DESC">
+                <option value="">JGLOBAL_USE_GLOBAL</option>
+                <option value="0">JNO</option>
+                <option value="1">JYES</option>
+            </field>
+        </fieldset>
+    </fields>
+</form>

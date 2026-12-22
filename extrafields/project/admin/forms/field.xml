@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form>
+    <fields name="params">
+        <fieldset name="basic">
+            <field type="list" name="project_separator"
+                   label="PLG_EXTRAFIELDS_PROJECT_DISPLAY_LABEL">
+                <option value="">JGLOBAL_USE_GLOBAL</option>
+                <option value="list">PLG_EXTRAFIELDS_PROJECT_DISPLAY_LIST</option>
+                <option value="comma">PLG_EXTRAFIELDS_PROJECT_DISPLAY_COMMA</option>
+            </field>
+        </fieldset>
+    </fields>
+</form>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form>
+    <fields name="params">
+        <fieldset name="basic">
+            <field type="list" name="url_new_window"
+                   label="PLG_EXTRAFIELDS_URL_NEW_WINDOW_LABEL">
+                <option value="">JGLOBAL_USE_GLOBAL</option>
+                <option value="0">JNO</option>
+                <option value="1">JYES</option>
+            </field>
+            <field type="list" name="url_nofollow"
+                   label="PLG_EXTRAFIELDS_URL_NOFOLLOW_LABEL"
+                   description="PLG_EXTRAFIELDS_URL_NOFOLLOW_DESC">
+                <option value="">JGLOBAL_USE_GLOBAL</option>
+                <option value="0">JNO</option>
+                <option value="1">JYES</option>
+            </field>
+        </fieldset>
+    </fields>
+</form>
