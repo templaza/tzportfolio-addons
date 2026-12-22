@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form>
+    <fields name="content">
+        <fields name="before_after">
+            <fieldset name="basic">
+                <field type="subform" name="pairs" multiple="true"
+                       layout="joomla.form.field.subform.repeatable"
+                       label="PLG_CONTENT_BEFORE_AFTER_PAIRS_LABEL"
+                       description="PLG_CONTENT_BEFORE_AFTER_PAIRS_DESC">
+                    <form>
+                        <field type="media" name="before" types="images"
+                               label="PLG_CONTENT_BEFORE_AFTER_BEFORE_LABEL"/>
+                        <field type="media" name="after" types="images"
+                               label="PLG_CONTENT_BEFORE_AFTER_AFTER_LABEL"/>
+                        <field type="text" name="caption"
+                               label="PLG_CONTENT_BEFORE_AFTER_CAPTION_LABEL"/>
+                        <field type="text" name="before_label" hint="PLG_CONTENT_BEFORE_AFTER_BEFORE"
+                               label="PLG_CONTENT_BEFORE_AFTER_BEFORE_TEXT_LABEL"/>
+                        <field type="text" name="after_label" hint="PLG_CONTENT_BEFORE_AFTER_AFTER"
+                               label="PLG_CONTENT_BEFORE_AFTER_AFTER_TEXT_LABEL"/>
+                        <field type="number" name="start" min="0" max="100" default="50"
+                               label="PLG_CONTENT_BEFORE_AFTER_START_LABEL"
+                               description="PLG_CONTENT_BEFORE_AFTER_START_DESC"/>
+                    </form>
+                </field>
+            </fieldset>
+        </fields>
+    </fields>
+</form>

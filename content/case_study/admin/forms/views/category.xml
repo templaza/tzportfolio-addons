@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form>
+    <fields name="params">
+        <fieldset name="article">
+            <field type="spacer" name="spacer_case_study_hr" hr="true"/>
+            <field type="spacer" name="spacer_case_study_name"
+                   class="alert alert-warning btn-block"
+                   label="PLG_CONTENT_CASE_STUDY_OPTIONS_LABEL"/>
+            <field type="list" name="case_study_show"
+                   label="PLG_CONTENT_CASE_STUDY_SHOW_LABEL">
+                <option value="">JGLOBAL_USE_GLOBAL</option>
+                <option value="0">JHIDE</option>
+                <option value="1">JSHOW</option>
+            </field>
+            <field type="list" name="case_study_style"
+                   label="PLG_CONTENT_CASE_STUDY_STYLE_LABEL"
+                   description="PLG_CONTENT_CASE_STUDY_STYLE_DESC">
+                <option value="">JGLOBAL_USE_GLOBAL</option>
+                <option value="columns">PLG_CONTENT_CASE_STUDY_STYLE_COLUMNS</option>
+                <option value="steps">PLG_CONTENT_CASE_STUDY_STYLE_STEPS</option>
+                <option value="cards">PLG_CONTENT_CASE_STUDY_STYLE_CARDS</option>
+            </field>
+        </fieldset>
+    </fields>
+</form>

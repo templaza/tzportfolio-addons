@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form>
+    <fields name="params">
+        <fieldset name="article">
+            <field type="spacer" name="spacer_seo_schema_hr" hr="true"/>
+            <field type="spacer" name="spacer_seo_schema_name"
+                   class="alert alert-warning btn-block"
+                   label="PLG_CONTENT_SEO_SCHEMA_OPTIONS_LABEL"/>
+            <field type="list" name="seo_schema_type"
+                   label="PLG_CONTENT_SEO_SCHEMA_TYPE_LABEL">
+                <option value="">JGLOBAL_USE_GLOBAL</option>
+                <option value="CreativeWork">PLG_CONTENT_SEO_SCHEMA_TYPE_CREATIVEWORK</option>
+                <option value="VisualArtwork">PLG_CONTENT_SEO_SCHEMA_TYPE_VISUALARTWORK</option>
+                <option value="Photograph">PLG_CONTENT_SEO_SCHEMA_TYPE_PHOTOGRAPH</option>
+                <option value="SoftwareApplication">PLG_CONTENT_SEO_SCHEMA_TYPE_SOFTWARE</option>
+                <option value="Product">PLG_CONTENT_SEO_SCHEMA_TYPE_PRODUCT</option>
+                <option value="Article">PLG_CONTENT_SEO_SCHEMA_TYPE_ARTICLE</option>
+                <option value="none">JNONE</option>
+            </field>
+        </fieldset>
+    </fields>
+</form>

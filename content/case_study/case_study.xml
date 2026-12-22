@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension version="4.1" type="tz_portfolio-addon" group="content" method="upgrade">
+    <name>plg_content_case_study</name>
+    <author>TemPlaza</author>
+    <creationDate>December 2026</creationDate>
+    <copyright>Copyright (C) 2026 TZ Portfolio.com. All rights reserved.</copyright>
+    <license>GNU/GPL v2 or later http://www.gnu.org/licenses/gpl-2.0.html</license>
+    <authorEmail>support@templaza.com</authorEmail>
+    <authorUrl>https://tzportfolio.com</authorUrl>
+    <version>1.0.0</version>
+    <description>PLG_CONTENT_CASE_STUDY_XML_DESCRIPTION</description>
+
+    <tpTargetPlatforms>
+        <tpTargetPlatform name="com_tz_portfolio" version="4.*"/>
+    </tpTargetPlatforms>
+    <namespace path="src/">TemPlaza\Component\TZ_Portfolio\AddOn\Content\Case_study</namespace>
+    <files>
+        <folder addon="case_study">services</folder>
+        <folder>admin</folder>
+        <folder>css</folder>
+        <folder>language</folder>
+        <folder>src</folder>
+        <folder>tmpl</folder>
+        <filename>index.html</filename>
+    </files>
+
+    <config>
+        <fields name="params">
+            <fieldset name="front_end" label="PLG_CONTENT_CASE_STUDY_OPTIONS_LABEL">
+                <field type="radio" name="case_study_show" default="1"
+                       class="btn-group" layout="joomla.form.field.radio.switcher"
+                       label="PLG_CONTENT_CASE_STUDY_SHOW_LABEL">
+                    <option value="0">JHIDE</option>
+                    <option value="1">JSHOW</option>
+                </field>
+                <field type="list" name="case_study_style" default="columns"
+                       label="PLG_CONTENT_CASE_STUDY_STYLE_LABEL"
+                       description="PLG_CONTENT_CASE_STUDY_STYLE_DESC">
+                    <option value="columns">PLG_CONTENT_CASE_STUDY_STYLE_COLUMNS</option>
+                    <option value="steps">PLG_CONTENT_CASE_STUDY_STYLE_STEPS</option>
+                    <option value="cards">PLG_CONTENT_CASE_STUDY_STYLE_CARDS</option>
+                </field>
+            </fieldset>
+        </fields>
+    </config>
+</extension>

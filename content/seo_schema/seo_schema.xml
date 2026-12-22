@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension version="4.1" type="tz_portfolio-addon" group="content" method="upgrade">
+    <name>plg_content_seo_schema</name>
+    <author>TemPlaza</author>
+    <creationDate>December 2026</creationDate>
+    <copyright>Copyright (C) 2026 TZ Portfolio.com. All rights reserved.</copyright>
+    <license>GNU/GPL v2 or later http://www.gnu.org/licenses/gpl-2.0.html</license>
+    <authorEmail>support@templaza.com</authorEmail>
+    <authorUrl>https://tzportfolio.com</authorUrl>
+    <version>1.0.0</version>
+    <description>PLG_CONTENT_SEO_SCHEMA_XML_DESCRIPTION</description>
+
+    <tpTargetPlatforms>
+        <tpTargetPlatform name="com_tz_portfolio" version="4.*"/>
+    </tpTargetPlatforms>
+    <namespace path="src/">TemPlaza\Component\TZ_Portfolio\AddOn\Content\Seo_schema</namespace>
+    <files>
+        <folder addon="seo_schema">services</folder>
+        <folder>admin</folder>
+        <folder>language</folder>
+        <folder>src</folder>
+        <filename>index.html</filename>
+    </files>
+
+    <config>
+        <fields name="params">
+            <fieldset name="front_end" label="PLG_CONTENT_SEO_SCHEMA_OPTIONS_LABEL">
+                <field type="list" name="seo_schema_type" default="CreativeWork"
+                       label="PLG_CONTENT_SEO_SCHEMA_TYPE_LABEL"
+                       description="PLG_CONTENT_SEO_SCHEMA_TYPE_DESC">
+                    <option value="CreativeWork">PLG_CONTENT_SEO_SCHEMA_TYPE_CREATIVEWORK</option>
+                    <option value="VisualArtwork">PLG_CONTENT_SEO_SCHEMA_TYPE_VISUALARTWORK</option>
+                    <option value="Photograph">PLG_CONTENT_SEO_SCHEMA_TYPE_PHOTOGRAPH</option>
+                    <option value="SoftwareApplication">PLG_CONTENT_SEO_SCHEMA_TYPE_SOFTWARE</option>
+                    <option value="Product">PLG_CONTENT_SEO_SCHEMA_TYPE_PRODUCT</option>
+                    <option value="Article">PLG_CONTENT_SEO_SCHEMA_TYPE_ARTICLE</option>
+                    <option value="none">JNONE</option>
+                </field>
+                <field type="list" name="seo_schema_creator" default="organization"
+                       label="PLG_CONTENT_SEO_SCHEMA_CREATOR_LABEL"
+                       description="PLG_CONTENT_SEO_SCHEMA_CREATOR_DESC">
+                    <option value="organization">PLG_CONTENT_SEO_SCHEMA_CREATOR_ORGANIZATION</option>
+                    <option value="person">PLG_CONTENT_SEO_SCHEMA_CREATOR_PERSON</option>
+                </field>
+                <field type="text" name="seo_schema_organization"
+                       label="PLG_CONTENT_SEO_SCHEMA_ORGANIZATION_LABEL"
+                       description="PLG_CONTENT_SEO_SCHEMA_ORGANIZATION_DESC"/>
+                <field type="media" name="seo_schema_logo" types="images"
+                       label="PLG_CONTENT_SEO_SCHEMA_LOGO_LABEL"/>
+                <field type="radio" name="seo_schema_breadcrumb" default="1"
+                       class="btn-group" layout="joomla.form.field.radio.switcher"
+                       label="PLG_CONTENT_SEO_SCHEMA_BREADCRUMB_LABEL"
+                       description="PLG_CONTENT_SEO_SCHEMA_BREADCRUMB_DESC">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+            </fieldset>
+        </fields>
+    </config>
+</extension>

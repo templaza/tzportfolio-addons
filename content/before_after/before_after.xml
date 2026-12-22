@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension version="4.1" type="tz_portfolio-addon" group="content" method="upgrade">
+    <name>plg_content_before_after</name>
+    <author>TemPlaza</author>
+    <creationDate>December 2026</creationDate>
+    <copyright>Copyright (C) 2026 TZ Portfolio.com. All rights reserved.</copyright>
+    <license>GNU/GPL v2 or later http://www.gnu.org/licenses/gpl-2.0.html</license>
+    <authorEmail>support@templaza.com</authorEmail>
+    <authorUrl>https://tzportfolio.com</authorUrl>
+    <version>1.0.0</version>
+    <description>PLG_CONTENT_BEFORE_AFTER_XML_DESCRIPTION</description>
+
+    <tpTargetPlatforms>
+        <tpTargetPlatform name="com_tz_portfolio" version="4.*"/>
+    </tpTargetPlatforms>
+    <namespace path="src/">TemPlaza\Component\TZ_Portfolio\AddOn\Content\Before_after</namespace>
+    <files>
+        <folder addon="before_after">services</folder>
+        <folder>admin</folder>
+        <folder>css</folder>
+        <folder>js</folder>
+        <folder>language</folder>
+        <folder>src</folder>
+        <folder>tmpl</folder>
+        <filename>index.html</filename>
+    </files>
+
+    <config>
+        <fields name="params">
+            <fieldset name="front_end" label="PLG_CONTENT_BEFORE_AFTER_OPTIONS_LABEL">
+                <field type="radio" name="before_after_show" default="1"
+                       class="btn-group" layout="joomla.form.field.radio.switcher"
+                       label="PLG_CONTENT_BEFORE_AFTER_SHOW_LABEL">
+                    <option value="0">JHIDE</option>
+                    <option value="1">JSHOW</option>
+                </field>
+                <field type="list" name="before_after_direction" default="horizontal"
+                       label="PLG_CONTENT_BEFORE_AFTER_DIRECTION_LABEL"
+                       description="PLG_CONTENT_BEFORE_AFTER_DIRECTION_DESC">
+                    <option value="horizontal">PLG_CONTENT_BEFORE_AFTER_DIRECTION_HORIZONTAL</option>
+                    <option value="vertical">PLG_CONTENT_BEFORE_AFTER_DIRECTION_VERTICAL</option>
+                </field>
+                <field type="list" name="before_after_columns" default="1"
+                       label="PLG_CONTENT_BEFORE_AFTER_COLUMNS_LABEL">
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                </field>
+                <field type="radio" name="before_after_labels" default="1"
+                       class="btn-group" layout="joomla.form.field.radio.switcher"
+                       label="PLG_CONTENT_BEFORE_AFTER_SHOW_LABELS_LABEL">
+                    <option value="0">JHIDE</option>
+                    <option value="1">JSHOW</option>
+                </field>
+            </fieldset>
+        </fields>
+    </config>
+</extension>
