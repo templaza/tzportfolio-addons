@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension version="4.1" type="tz_portfolio-addon" group="content" method="upgrade">
+    <name>plg_content_client_proofing</name>
+    <author>TemPlaza</author>
+    <creationDate>December 2026</creationDate>
+    <copyright>Copyright (C) 2026 TZ Portfolio.com. All rights reserved.</copyright>
+    <license>GNU/GPL v2 or later http://www.gnu.org/licenses/gpl-2.0.html</license>
+    <authorEmail>support@templaza.com</authorEmail>
+    <authorUrl>https://tzportfolio.com</authorUrl>
+    <version>1.0.0</version>
+    <description>PLG_CONTENT_CLIENT_PROOFING_XML_DESCRIPTION</description>
+
+    <tpTargetPlatforms>
+        <tpTargetPlatform name="com_tz_portfolio" version="4.*"/>
+    </tpTargetPlatforms>
+    <namespace path="src/">TemPlaza\Component\TZ_Portfolio\AddOn\Content\Client_proofing</namespace>
+    <files>
+        <folder addon="client_proofing">services</folder>
+        <folder>admin</folder>
+        <folder>css</folder>
+        <folder>js</folder>
+        <folder>language</folder>
+        <folder>src</folder>
+        <folder>tmpl</folder>
+        <filename>index.html</filename>
+    </files>
+
+    <config>
+        <fields name="params">
+            <fieldset name="front_end" label="PLG_CONTENT_CLIENT_PROOFING_OPTIONS_LABEL">
+                <field type="list" name="proofing_theme" default="light"
+                       label="PLG_CONTENT_CLIENT_PROOFING_THEME_LABEL">
+                    <option value="light">PLG_CONTENT_CLIENT_PROOFING_THEME_LIGHT</option>
+                    <option value="dark">PLG_CONTENT_CLIENT_PROOFING_THEME_DARK</option>
+                </field>
+                <field type="media" name="proofing_logo"
+                       label="PLG_CONTENT_CLIENT_PROOFING_LOGO_LABEL"
+                       description="PLG_CONTENT_CLIENT_PROOFING_LOGO_DESC"/>
+                <field type="color" name="proofing_accent" default="#c2255c"
+                       label="PLG_CONTENT_CLIENT_PROOFING_ACCENT_LABEL"/>
+                <field type="list" name="proofing_mail" default="author"
+                       label="PLG_CONTENT_CLIENT_PROOFING_MAIL_LABEL"
+                       description="PLG_CONTENT_CLIENT_PROOFING_MAIL_DESC">
+                    <option value="author">PLG_CONTENT_CLIENT_PROOFING_MAIL_AUTHOR</option>
+                    <option value="site">PLG_CONTENT_CLIENT_PROOFING_MAIL_SITE</option>
+                    <option value="custom">PLG_CONTENT_CLIENT_PROOFING_MAIL_CUSTOM</option>
+                    <option value="none">PLG_CONTENT_CLIENT_PROOFING_MAIL_NONE</option>
+                </field>
+                <field type="text" name="proofing_mail_to" showon="proofing_mail:custom"
+                       label="PLG_CONTENT_CLIENT_PROOFING_MAIL_TO_LABEL"
+                       description="PLG_CONTENT_CLIENT_PROOFING_MAIL_TO_DESC"/>
+            </fieldset>
+        </fields>
+        <fieldset name="permissions"
+                  label="JCONFIG_PERMISSIONS_LABEL"
+                  description="JCONFIG_PERMISSIONS_DESC">
+            <field type="tzrules" name="rules"
+                   section="addon" filter="rules"
+                   class="inputbox" validate="rules"
+                   label="JCONFIG_PERMISSIONS_LABEL"/>
+        </fieldset>
+    </config>
+</extension>

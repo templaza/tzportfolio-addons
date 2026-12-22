@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form>
+    <field type="hidden" name="id" default="0"/>
+    <field type="text" name="title" required="true" maxlength="160"
+           label="PLG_CONTENT_CLIENT_PROOFING_TITLE_LABEL"
+           description="PLG_CONTENT_CLIENT_PROOFING_TITLE_DESC"/>
+    <field type="text" name="client" maxlength="160"
+           label="PLG_CONTENT_CLIENT_PROOFING_CLIENT_LABEL"/>
+    <field type="email" name="email" validate="email"
+           label="PLG_CONTENT_CLIENT_PROOFING_EMAIL_LABEL"
+           description="PLG_CONTENT_CLIENT_PROOFING_EMAIL_DESC"/>
+    <field type="textarea" name="message" rows="4" maxlength="5000"
+           label="PLG_CONTENT_CLIENT_PROOFING_MESSAGE_LABEL"
+           description="PLG_CONTENT_CLIENT_PROOFING_MESSAGE_DESC"/>
+    <field type="list" name="status" default="open"
+           label="PLG_CONTENT_CLIENT_PROOFING_STATUS_LABEL">
+        <option value="open">PLG_CONTENT_CLIENT_PROOFING_STATUS_OPEN</option>
+        <option value="submitted">PLG_CONTENT_CLIENT_PROOFING_STATUS_SUBMITTED</option>
+        <option value="closed">PLG_CONTENT_CLIENT_PROOFING_STATUS_CLOSED</option>
+    </field>
+    <field type="number" name="limit" default="0" min="0" max="1000" step="1"
+           label="PLG_CONTENT_CLIENT_PROOFING_LIMIT_LABEL"
+           description="PLG_CONTENT_CLIENT_PROOFING_LIMIT_DESC"/>
+    <field type="calendar" name="expires" format="%Y-%m-%d" translateformat="false" showtime="false" filter="none"
+           label="PLG_CONTENT_CLIENT_PROOFING_EXPIRES_LABEL"
+           description="PLG_CONTENT_CLIENT_PROOFING_EXPIRES_DESC"/>
+    <field type="radio" name="protected" default="0" class="btn-group" layout="joomla.form.field.radio.switcher"
+           label="PLG_CONTENT_CLIENT_PROOFING_PROTECTED_LABEL">
+        <option value="0">JNO</option>
+        <option value="1">JYES</option>
+    </field>
+    <field type="password" name="password" showon="protected:1" autocomplete="new-password" filter="raw" validate=""
+           label="PLG_CONTENT_CLIENT_PROOFING_PASSWORD_LABEL"
+           description="PLG_CONTENT_CLIENT_PROOFING_PASSWORD_DESC"/>
+    <field type="radio" name="watermark" default="1" class="btn-group" layout="joomla.form.field.radio.switcher"
+           label="PLG_CONTENT_CLIENT_PROOFING_WATERMARK_LABEL"
+           description="PLG_CONTENT_CLIENT_PROOFING_WATERMARK_DESC">
+        <option value="0">JNO</option>
+        <option value="1">JYES</option>
+    </field>
+    <field type="text" name="watermark_text" showon="watermark:1" maxlength="80"
+           label="PLG_CONTENT_CLIENT_PROOFING_WATERMARK_TEXT_LABEL"
+           description="PLG_CONTENT_CLIENT_PROOFING_WATERMARK_TEXT_DESC"/>
+    <field type="radio" name="new_link" default="0" class="btn-group" layout="joomla.form.field.radio.switcher"
+           label="PLG_CONTENT_CLIENT_PROOFING_NEW_LINK_LABEL"
+           description="PLG_CONTENT_CLIENT_PROOFING_NEW_LINK_DESC">
+        <option value="0">JNO</option>
+        <option value="1">JYES</option>
+    </field>
+</form>
