@@ -112,10 +112,11 @@
     min-width: 0;
 }
 
+/* !important: the rules for images in the text of an article have an id */
 .tz-team__person .tz-team__photo {
     width: 56px;
-    height: 56px;
-    border-radius: 50%;
+    height: 56px !important;
+    border-radius: 50% !important;
 }
 
 .tz-team__who,
