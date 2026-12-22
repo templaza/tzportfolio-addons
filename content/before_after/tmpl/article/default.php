@@ -41,7 +41,7 @@ $img = static function (string $image, string $alt, string $class): string {
         $after  = $pair['after_label'] !== '' ? $pair['after_label'] : Text::_('PLG_CONTENT_BEFORE_AFTER_AFTER');
         $name   = $pair['caption'] !== '' ? $pair['caption'] . ': ' : '';
     ?>
-    <figure class="tz-beforeafter__item">
+    <div class="tz-beforeafter__item">
         <div class="tz-beforeafter__frame<?php echo $this->vertical ? ' is-vertical' : ''; ?>" style="--tz-beforeafter-pos:<?php echo $pair['start']; ?>%">
             <?php echo $img($pair['after'], $name . $after, 'tz-beforeafter__after'); ?>
             <?php echo $img($pair['before'], $name . $before, 'tz-beforeafter__before'); ?>
@@ -57,8 +57,8 @@ $img = static function (string $image, string $alt, string $class): string {
             </span></span>
         </div>
         <?php if ($pair['caption'] !== '') { ?>
-        <figcaption class="tz-beforeafter__caption"><?php echo SafeContent::escape($pair['caption']); ?></figcaption>
+        <div class="tz-beforeafter__caption"><?php echo SafeContent::escape($pair['caption']); ?></div>
         <?php } ?>
-    </figure>
+    </div>
     <?php } ?>
 </div>
