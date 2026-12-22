@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form>
+    <fields name="params">
+        <fieldset name="basic">
+            <field type="list" name="date_format"
+                   label="PLG_EXTRAFIELDS_DATE_FORMAT_LABEL">
+                <option value="">JGLOBAL_USE_GLOBAL</option>
+                <option value="DATE_FORMAT_LC3">PLG_EXTRAFIELDS_DATE_FORMAT_LONG</option>
+                <option value="DATE_FORMAT_LC1">PLG_EXTRAFIELDS_DATE_FORMAT_FULL</option>
+                <option value="DATE_FORMAT_LC4">PLG_EXTRAFIELDS_DATE_FORMAT_SHORT</option>
+                <option value="F Y">PLG_EXTRAFIELDS_DATE_FORMAT_MONTH</option>
+                <option value="Y">PLG_EXTRAFIELDS_DATE_FORMAT_YEAR</option>
+                <option value="custom">PLG_EXTRAFIELDS_DATE_FORMAT_CUSTOM</option>
+            </field>
+            <field type="text" name="date_custom"
+                   label="PLG_EXTRAFIELDS_DATE_CUSTOM_LABEL"
+                   description="PLG_EXTRAFIELDS_DATE_CUSTOM_DESC"/>
+        </fieldset>
+    </fields>
+</form>

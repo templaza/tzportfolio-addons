@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension version="4.1" type="tz_portfolio-addon" group="extrafields" method="upgrade">
+    <name>plg_extrafields_date</name>
+    <author>TemPlaza</author>
+    <creationDate>December 2026</creationDate>
+    <copyright>Copyright (C) 2026 TZ Portfolio.com. All rights reserved.</copyright>
+    <license>GNU/GPL v2 or later http://www.gnu.org/licenses/gpl-2.0.html</license>
+    <authorEmail>support@templaza.com</authorEmail>
+    <authorUrl>https://tzportfolio.com</authorUrl>
+    <version>1.0.0</version>
+    <description>PLG_EXTRAFIELDS_DATE_XML_DESCRIPTION</description>
+
+    <tpTargetPlatforms>
+        <tpTargetPlatform name="com_tz_portfolio" version="4.*"/>
+    </tpTargetPlatforms>
+    <namespace path="src/">TemPlaza\Component\TZ_Portfolio\AddOn\Extrafields\Date</namespace>
+    <files>
+        <folder addon="date">services</folder>
+        <folder>admin</folder>
+        <folder>language</folder>
+        <folder>src</folder>
+        <folder>tmpl</folder>
+        <filename>index.html</filename>
+    </files>
+
+    <config>
+        <fields name="params">
+            <fieldset name="basic">
+                <field type="list" name="date_format" default="DATE_FORMAT_LC3"
+                       label="PLG_EXTRAFIELDS_DATE_FORMAT_LABEL">
+                    <option value="DATE_FORMAT_LC3">PLG_EXTRAFIELDS_DATE_FORMAT_LONG</option>
+                    <option value="DATE_FORMAT_LC1">PLG_EXTRAFIELDS_DATE_FORMAT_FULL</option>
+                    <option value="DATE_FORMAT_LC4">PLG_EXTRAFIELDS_DATE_FORMAT_SHORT</option>
+                    <option value="F Y">PLG_EXTRAFIELDS_DATE_FORMAT_MONTH</option>
+                    <option value="Y">PLG_EXTRAFIELDS_DATE_FORMAT_YEAR</option>
+                    <option value="custom">PLG_EXTRAFIELDS_DATE_FORMAT_CUSTOM</option>
+                </field>
+                <field type="text" name="date_custom" default=""
+                       label="PLG_EXTRAFIELDS_DATE_CUSTOM_LABEL"
+                       description="PLG_EXTRAFIELDS_DATE_CUSTOM_DESC"/>
+            </fieldset>
+        </fields>
+    </config>
+</extension>

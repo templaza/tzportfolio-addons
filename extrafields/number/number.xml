@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension version="4.1" type="tz_portfolio-addon" group="extrafields" method="upgrade">
+    <name>plg_extrafields_number</name>
+    <author>TemPlaza</author>
+    <creationDate>December 2026</creationDate>
+    <copyright>Copyright (C) 2026 TZ Portfolio.com. All rights reserved.</copyright>
+    <license>GNU/GPL v2 or later http://www.gnu.org/licenses/gpl-2.0.html</license>
+    <authorEmail>support@templaza.com</authorEmail>
+    <authorUrl>https://tzportfolio.com</authorUrl>
+    <version>1.0.0</version>
+    <description>PLG_EXTRAFIELDS_NUMBER_XML_DESCRIPTION</description>
+
+    <tpTargetPlatforms>
+        <tpTargetPlatform name="com_tz_portfolio" version="4.*"/>
+    </tpTargetPlatforms>
+    <namespace path="src/">TemPlaza\Component\TZ_Portfolio\AddOn\Extrafields\Number</namespace>
+    <files>
+        <folder addon="number">services</folder>
+        <folder>admin</folder>
+        <folder>language</folder>
+        <folder>src</folder>
+        <folder>tmpl</folder>
+        <filename>index.html</filename>
+    </files>
+
+    <config>
+        <fields name="params">
+            <fieldset name="basic">
+                <field type="text" name="number_prefix" default=""
+                       label="PLG_EXTRAFIELDS_NUMBER_PREFIX_LABEL"/>
+                <field type="text" name="number_suffix" default=""
+                       label="PLG_EXTRAFIELDS_NUMBER_SUFFIX_LABEL"
+                       description="PLG_EXTRAFIELDS_NUMBER_SUFFIX_DESC"/>
+                <field type="number" name="number_decimals" default=""
+                       min="0" max="6"
+                       label="PLG_EXTRAFIELDS_NUMBER_DECIMALS_LABEL"
+                       description="PLG_EXTRAFIELDS_NUMBER_DECIMALS_DESC"/>
+                <field type="radio" name="number_group" default="1"
+                       class="btn-group" layout="joomla.form.field.radio.switcher"
+                       label="PLG_EXTRAFIELDS_NUMBER_GROUP_LABEL"
+                       description="PLG_EXTRAFIELDS_NUMBER_GROUP_DESC">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+            </fieldset>
+        </fields>
+    </config>
+</extension>

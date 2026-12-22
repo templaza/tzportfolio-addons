@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form>
+    <fields name="params">
+        <fieldset name="basic">
+            <field type="list" name="file_details"
+                   label="PLG_EXTRAFIELDS_FILE_DETAILS_LABEL"
+                   description="PLG_EXTRAFIELDS_FILE_DETAILS_DESC">
+                <option value="">JGLOBAL_USE_GLOBAL</option>
+                <option value="0">JNO</option>
+                <option value="1">JYES</option>
+            </field>
+            <field type="list" name="file_download"
+                   label="PLG_EXTRAFIELDS_FILE_DOWNLOAD_LABEL"
+                   description="PLG_EXTRAFIELDS_FILE_DOWNLOAD_DESC">
+                <option value="">JGLOBAL_USE_GLOBAL</option>
+                <option value="0">JNO</option>
+                <option value="1">JYES</option>
+            </field>
+        </fieldset>
+    </fields>
+</form>

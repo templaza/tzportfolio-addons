@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form>
+    <fields name="params">
+        <fieldset name="basic">
+            <field type="list" name="location_link"
+                   label="PLG_EXTRAFIELDS_LOCATION_MAP_LINK_LABEL">
+                <option value="">JGLOBAL_USE_GLOBAL</option>
+                <option value="none">JNONE</option>
+                <option value="osm">PLG_EXTRAFIELDS_LOCATION_MAP_OSM</option>
+                <option value="google">PLG_EXTRAFIELDS_LOCATION_MAP_GOOGLE</option>
+            </field>
+        </fieldset>
+    </fields>
+</form>

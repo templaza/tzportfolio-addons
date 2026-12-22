@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension version="4.1" type="tz_portfolio-addon" group="extrafields" method="upgrade">
+    <name>plg_extrafields_project</name>
+    <author>TemPlaza</author>
+    <creationDate>December 2026</creationDate>
+    <copyright>Copyright (C) 2026 TZ Portfolio.com. All rights reserved.</copyright>
+    <license>GNU/GPL v2 or later http://www.gnu.org/licenses/gpl-2.0.html</license>
+    <authorEmail>support@templaza.com</authorEmail>
+    <authorUrl>https://tzportfolio.com</authorUrl>
+    <version>1.0.0</version>
+    <description>PLG_EXTRAFIELDS_PROJECT_XML_DESCRIPTION</description>
+
+    <tpTargetPlatforms>
+        <tpTargetPlatform name="com_tz_portfolio" version="4.*"/>
+    </tpTargetPlatforms>
+    <namespace path="src/">TemPlaza\Component\TZ_Portfolio\AddOn\Extrafields\Project</namespace>
+    <files>
+        <folder addon="project">services</folder>
+        <folder>admin</folder>
+        <folder>language</folder>
+        <folder>src</folder>
+        <folder>tmpl</folder>
+        <filename>index.html</filename>
+    </files>
+
+    <config>
+        <fields name="params">
+            <fieldset name="basic">
+                <field type="list" name="project_separator" default="list"
+                       label="PLG_EXTRAFIELDS_PROJECT_DISPLAY_LABEL">
+                    <option value="list">PLG_EXTRAFIELDS_PROJECT_DISPLAY_LIST</option>
+                    <option value="comma">PLG_EXTRAFIELDS_PROJECT_DISPLAY_COMMA</option>
+                </field>
+            </fieldset>
+        </fields>
+    </config>
+</extension>
