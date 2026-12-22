@@ -39,7 +39,7 @@
     line-height: 1.15;
 }
 
-.tz-team__name {
+.tz-team .tz-team__name {
     font-weight: 600;
     line-height: 1.35;
 }

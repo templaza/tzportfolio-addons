@@ -175,7 +175,7 @@
     object-fit: cover;
 }
 
-.tz-shortlist-page__name {
+.tz-shortlist-page .tz-shortlist-page__name {
     margin: 0 0 4px;
     font-size: 1.125rem;
     font-weight: 600;
