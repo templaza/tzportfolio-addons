@@ -34,4 +34,4 @@ $text     = $link['text'] !== '' ? $link['text'] : rtrim(preg_replace('#^(?:http
 ?>
 <a href="<?php echo static::escape($link['url']); ?>"<?php echo $external ? ' target="_blank"' : ''; ?><?php
     echo $rel ? ' rel="' . implode(' ', $rel) . '"' : ''; ?>><?php echo static::escape($text); ?><?php
-    if ($external) { ?><span class="visually-hidden"> <?php echo static::escape(Text::_('JBROWSERTARGET_NEW_WINDOW')); ?></span><?php } ?></a>
+    if ($external) { ?><span class="visually-hidden"> <?php echo static::escape(Text::_('JBROWSERTARGET_NEW')); ?></span><?php } ?></a>
