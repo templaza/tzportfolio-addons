@@ -1,0 +1,305 @@
+/* Shortlist add-on. Change the look with the CSS variables below. */
+:where(.tz-shortlist, .tz-shortlist-bar, .tz-shortlist-page) {
+    --tz-shortlist-accent: var(--bs-primary, #2250ad);
+    --tz-shortlist-on-accent: #fff;
+    --tz-shortlist-heart: #d6336c;
+    --tz-shortlist-text: #0f172a;
+    --tz-shortlist-muted: #5b6678;
+    --tz-shortlist-border: #cbd3df;
+    --tz-shortlist-surface: #fff;
+    --tz-shortlist-radius: 16px;
+}
+
+.tz-shortlist {
+    margin: 12px 0;
+}
+
+.tz-shortlist--article {
+    margin: 24px 0;
+}
+
+.tz-shortlist__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    margin: 0;
+    padding: 8px 18px;
+    border: 1px solid var(--tz-shortlist-border);
+    border-radius: 22px;
+    background: var(--tz-shortlist-surface);
+    color: var(--tz-shortlist-text);
+    font: inherit;
+    font-size: .9375rem;
+    font-weight: 600;
+    line-height: 1.3;
+    cursor: pointer;
+    transition: border-color .15s, color .15s, transform .15s;
+}
+
+.tz-shortlist__button[hidden],
+.tz-shortlist-bar[hidden],
+.tz-shortlist-page [hidden] {
+    display: none !important;
+}
+
+.tz-shortlist__button svg {
+    flex: none;
+    fill: transparent;
+    transition: fill .15s;
+}
+
+.tz-shortlist__button:hover {
+    border-color: var(--tz-shortlist-heart);
+    color: var(--tz-shortlist-heart);
+}
+
+.tz-shortlist__button.is-on svg {
+    fill: var(--tz-shortlist-heart);
+    color: var(--tz-shortlist-heart);
+}
+
+.tz-shortlist__button:focus-visible,
+.tz-shortlist-bar:focus-visible,
+.tz-shortlist-page__button:focus-visible,
+.tz-shortlist-page__undo:focus-visible {
+    outline: 3px solid var(--tz-shortlist-accent);
+    outline-offset: 3px;
+}
+
+/* A round button on the image of a card */
+.tz-shortlist--card {
+    position: absolute;
+    z-index: 3;
+    top: 12px;
+    inset-inline-end: 12px;
+    margin: 0;
+}
+
+.tz-shortlist--card .tz-shortlist__button {
+    width: 44px;
+    padding: 0;
+    border-color: transparent;
+    border-radius: 50%;
+    box-shadow: 0 2px 10px rgb(15 23 42 / .2);
+}
+
+.tz-shortlist--card .tz-shortlist__text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.tz-shortlist--card .tz-shortlist__button:hover {
+    transform: scale(1.08);
+}
+
+/* The button that opens the page */
+.tz-shortlist-bar {
+    position: fixed;
+    z-index: 1020;
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    left: 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 8px 12px 8px 18px;
+    border-radius: 24px;
+    background: var(--tz-shortlist-accent);
+    box-shadow: 0 8px 24px rgb(15 23 42 / .28);
+    color: var(--tz-shortlist-on-accent);
+    font-weight: 600;
+    line-height: 1.3;
+    text-decoration: none;
+}
+
+.tz-shortlist-bar--right {
+    right: 20px;
+    left: auto;
+}
+
+.tz-shortlist-bar:hover,
+.tz-shortlist-bar:focus {
+    color: var(--tz-shortlist-on-accent);
+    filter: brightness(.92);
+}
+
+.tz-shortlist-bar__count {
+    min-width: 28px;
+    padding: 4px 8px;
+    border-radius: 14px;
+    background: var(--tz-shortlist-on-accent);
+    color: var(--tz-shortlist-accent);
+    font-size: .875rem;
+    text-align: center;
+}
+
+/* The page */
+.tz-shortlist-page {
+    color: var(--tz-shortlist-text);
+}
+
+.tz-shortlist-page__title {
+    margin: 0 0 32px;
+    line-height: 1.15;
+}
+
+.tz-shortlist-page__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, max(240px, (100% - 64px) / 3)), 1fr));
+    gap: 32px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.tz-shortlist-page__item {
+    position: relative;
+    min-width: 0;
+}
+
+.tz-shortlist-page__image {
+    display: block;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    margin: 0 0 16px;
+    border-radius: var(--tz-shortlist-radius);
+    background: #eef1f5;
+    object-fit: cover;
+}
+
+.tz-shortlist-page__name {
+    margin: 0 0 4px;
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.tz-shortlist-page__link {
+    color: inherit;
+    text-decoration: none;
+}
+
+.tz-shortlist-page__link:hover {
+    color: var(--tz-shortlist-accent);
+}
+
+/* The whole card is the link */
+.tz-shortlist-page__link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+.tz-shortlist-page__link:focus-visible {
+    outline: 0;
+}
+
+.tz-shortlist-page__item:has(.tz-shortlist-page__link:focus-visible) {
+    border-radius: var(--tz-shortlist-radius);
+    outline: 3px solid var(--tz-shortlist-accent);
+    outline-offset: 6px;
+}
+
+.tz-shortlist-page__category {
+    color: var(--tz-shortlist-muted);
+    font-size: .9375rem;
+}
+
+.tz-shortlist-page__shared,
+.tz-shortlist-page__status {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    margin: 0 0 24px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: #f1f4f9;
+    line-height: 1.5;
+}
+
+.tz-shortlist-page__status:empty {
+    display: none;
+}
+
+.tz-shortlist-page__empty {
+    padding: clamp(32px, 8vw, 72px) 24px;
+    border: 1px dashed var(--tz-shortlist-border);
+    border-radius: var(--tz-shortlist-radius);
+    color: var(--tz-shortlist-muted);
+    text-align: center;
+}
+
+.tz-shortlist-page__empty p {
+    max-width: 48ch;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+.tz-shortlist-page__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 40px;
+}
+
+.tz-shortlist-page__actions .tz-leads {
+    margin: 0;
+}
+
+/* The form in the page, not in a dialog */
+.tz-shortlist-page__actions .tz-leads:has(> .tz-leads__panel) {
+    flex: 1 0 100%;
+}
+
+.tz-shortlist-page__button {
+    min-height: 48px;
+    margin: 0;
+    padding: 10px 22px;
+    border: 1px solid var(--tz-shortlist-border);
+    border-radius: 10px;
+    background: var(--tz-shortlist-surface);
+    color: inherit;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.tz-shortlist-page__shared .tz-shortlist-page__button {
+    min-height: 44px;
+    padding: 8px 18px;
+}
+
+.tz-shortlist-page__button:hover {
+    border-color: var(--tz-shortlist-accent);
+    color: var(--tz-shortlist-accent);
+}
+
+.tz-shortlist-page__undo {
+    min-height: 32px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--tz-shortlist-accent);
+    font: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tz-shortlist__button,
+    .tz-shortlist__button svg {
+        transition: none;
+    }
+}
