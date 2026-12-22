@@ -1,0 +1,197 @@
+/* Testimonials add-on. Change the look with the CSS variables below. */
+.tz-testimonials{
+    --tz-testimonials-accent: var(--bs-primary, #4f46e5);
+    --tz-testimonials-star: #f59e0b;
+    --tz-testimonials-text: var(--bs-emphasis-color, #1d1b2e);
+    --tz-testimonials-muted: var(--bs-secondary-color, #6b6880);
+    --tz-testimonials-border: var(--bs-border-color, #ecebf3);
+    --tz-testimonials-bg: var(--bs-body-bg, #fff);
+    --tz-testimonials-radius: 1rem;
+    --tz-testimonials-gap: 1.5rem;
+    --tz-testimonials-cols: 1;
+    container-type: inline-size;
+    margin: 0 0 2rem;
+}
+/* On the article page, below the other parts of the layout */
+.tp-row .tz-testimonials{
+    margin-top: 2rem;
+}
+.tz-testimonials .tz-testimonials__list{
+    display: grid;
+    grid-template-columns: repeat(var(--tz-testimonials-cols), minmax(0, 1fr));
+    gap: var(--tz-testimonials-gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.tz-testimonials .tz-testimonials__item{
+    display: flex;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+}
+.tz-testimonials .tz-testimonials__card{
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    width: 100%;
+    margin: 0;
+    padding: 1.5rem;
+    border: 1px solid var(--tz-testimonials-border);
+    border-radius: var(--tz-testimonials-radius);
+    background: var(--tz-testimonials-bg);
+}
+.tz-testimonials__rating{
+    display: flex;
+    gap: .125rem;
+    line-height: 0;
+}
+.tz-testimonials__star{
+    color: var(--tz-testimonials-border);
+}
+.tz-testimonials__star.is-on{
+    color: var(--tz-testimonials-star);
+}
+.tz-testimonials .tz-testimonials__quote{
+    flex: 1;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--tz-testimonials-text);
+    font-size: 1.0625rem;
+    font-style: normal;
+    line-height: 1.65;
+}
+.tz-testimonials .tz-testimonials__quote::before,
+.tz-testimonials .tz-testimonials__quote::after{
+    content: none;
+}
+.tz-testimonials .tz-testimonials__quote p{
+    margin: 0;
+}
+.tz-testimonials .tz-testimonials__author{
+    display: flex;
+    align-items: center;
+    gap: .875rem;
+    margin: 0;
+    font-size: .9375rem;
+    line-height: 1.45;
+}
+.tz-testimonials .tz-testimonials__photo{
+    flex: none;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    object-fit: cover;
+}
+.tz-testimonials__initials{
+    display: grid;
+    place-items: center;
+    background: color-mix(in srgb, var(--tz-testimonials-accent) 12%, transparent);
+    color: var(--tz-testimonials-accent);
+    font-size: 1rem;
+    font-weight: 700;
+}
+.tz-testimonials__who{
+    display: grid;
+    min-width: 0;
+}
+.tz-testimonials__name{
+    color: var(--tz-testimonials-text);
+    font-weight: 700;
+}
+.tz-testimonials__about{
+    color: var(--tz-testimonials-muted);
+    overflow-wrap: anywhere;
+}
+.tz-testimonials .tz-testimonials__project{
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--tz-testimonials-border);
+    color: var(--tz-testimonials-accent);
+    font-size: .9375rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+.tz-testimonials .tz-testimonials__project:hover{
+    text-decoration: underline;
+}
+
+/* Carousel: a row to swipe */
+.tz-testimonials--carousel .tz-testimonials__list{
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - (var(--tz-testimonials-cols) - 1) * var(--tz-testimonials-gap)) / var(--tz-testimonials-cols));
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+}
+.tz-testimonials--carousel .tz-testimonials__list::-webkit-scrollbar{
+    display: none;
+}
+.tz-testimonials--carousel .tz-testimonials__list:focus-visible{
+    border-radius: var(--tz-testimonials-radius);
+    outline: 2px solid var(--tz-testimonials-accent);
+    outline-offset: 4px;
+}
+.tz-testimonials--carousel .tz-testimonials__item{
+    scroll-snap-align: start;
+}
+.tz-testimonials__nav{
+    display: flex;
+    justify-content: flex-end;
+    gap: .5rem;
+    margin-top: 1rem;
+}
+.tz-testimonials__nav[hidden]{
+    display: none;
+}
+.tz-testimonials .tz-testimonials__button{
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 1px solid var(--tz-testimonials-border);
+    border-radius: 50%;
+    background: var(--tz-testimonials-bg);
+    color: var(--tz-testimonials-text);
+    cursor: pointer;
+    transition: border-color .2s ease, color .2s ease;
+}
+.tz-testimonials .tz-testimonials__button:hover:not(:disabled){
+    border-color: var(--tz-testimonials-accent);
+    color: var(--tz-testimonials-accent);
+}
+.tz-testimonials .tz-testimonials__button:focus-visible{
+    outline: 2px solid var(--tz-testimonials-accent);
+    outline-offset: 2px;
+}
+.tz-testimonials .tz-testimonials__button:disabled{
+    opacity: .4;
+    cursor: default;
+}
+[dir="rtl"] .tz-testimonials__button svg{
+    transform: scaleX(-1);
+}
+
+@container (min-width: 40rem){
+    .tz-testimonials--cols-2 .tz-testimonials__list,
+    .tz-testimonials--cols-3 .tz-testimonials__list{
+        --tz-testimonials-cols: 2;
+    }
+    .tz-testimonials .tz-testimonials__card{
+        padding: 2rem;
+    }
+}
+@container (min-width: 62rem){
+    .tz-testimonials--cols-3 .tz-testimonials__list{
+        --tz-testimonials-cols: 3;
+    }
+}
+@media (prefers-reduced-motion: reduce){
+    .tz-testimonials .tz-testimonials__button{
+        transition: none;
+    }
+}

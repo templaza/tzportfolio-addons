@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form>
+    <fields name="attribs">
+        <fieldset name="article">
+            <field type="spacer" name="spacer_testimonials_hr" hr="true"/>
+            <field type="spacer" name="spacer_testimonials_name"
+                   class="alert alert-warning btn-block"
+                   label="PLG_CONTENT_TESTIMONIALS_OPTIONS_LABEL"/>
+            <field type="list" name="testimonials_show"
+                   label="PLG_CONTENT_TESTIMONIALS_SHOW_LABEL">
+                <option value="">JGLOBAL_USE_GLOBAL</option>
+                <option value="0">JHIDE</option>
+                <option value="1">JSHOW</option>
+            </field>
+            <field type="list" name="testimonials_style"
+                   label="PLG_CONTENT_TESTIMONIALS_STYLE_LABEL">
+                <option value="">JGLOBAL_USE_GLOBAL</option>
+                <option value="grid">PLG_CONTENT_TESTIMONIALS_STYLE_GRID</option>
+                <option value="carousel">PLG_CONTENT_TESTIMONIALS_STYLE_CAROUSEL</option>
+            </field>
+            <field type="list" name="testimonials_columns"
+                   label="PLG_CONTENT_TESTIMONIALS_COLUMNS_LABEL"
+                   description="PLG_CONTENT_TESTIMONIALS_COLUMNS_DESC">
+                <option value="">JGLOBAL_USE_GLOBAL</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+            </field>
+            <field type="list" name="testimonials_rating"
+                   label="PLG_CONTENT_TESTIMONIALS_SHOW_RATING_LABEL">
+                <option value="">JGLOBAL_USE_GLOBAL</option>
+                <option value="0">JHIDE</option>
+                <option value="1">JSHOW</option>
+            </field>
+        </fieldset>
+    </fields>
+</form>

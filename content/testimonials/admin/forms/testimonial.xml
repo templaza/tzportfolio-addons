@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form>
+    <field type="text" name="id"
+           default="0" readonly="true" class="readonly"
+           label="JGLOBAL_FIELD_ID_LABEL"
+           description="JGLOBAL_FIELD_ID_DESC"/>
+    <field type="list" name="published"
+           class="form-select-color-state" default="1"
+           label="JSTATUS">
+        <option value="1">JPUBLISHED</option>
+        <option value="0">JUNPUBLISHED</option>
+    </field>
+    <field type="radio" name="featured"
+           class="btn-group" default="0" layout="joomla.form.field.radio.switcher"
+           label="JFEATURED"
+           description="PLG_CONTENT_TESTIMONIALS_FEATURED_DESC">
+        <option value="0">JNO</option>
+        <option value="1">JYES</option>
+    </field>
+    <field type="number" name="ordering" default="0" step="1"
+           label="JFIELD_ORDERING_LABEL"
+           description="PLG_CONTENT_TESTIMONIALS_ORDERING_DESC"/>
+    <field type="text" name="name" required="true"
+           label="PLG_CONTENT_TESTIMONIALS_NAME_LABEL"/>
+    <field type="text" name="role"
+           label="PLG_CONTENT_TESTIMONIALS_ROLE_LABEL"/>
+    <field type="text" name="company"
+           label="PLG_CONTENT_TESTIMONIALS_COMPANY_LABEL"/>
+    <field type="url" name="link" filter="url"
+           label="PLG_CONTENT_TESTIMONIALS_LINK_LABEL"/>
+    <field type="media" name="photo" types="images"
+           label="PLG_CONTENT_TESTIMONIALS_PHOTO_LABEL"
+           description="PLG_CONTENT_TESTIMONIALS_PHOTO_DESC"/>
+    <field type="textarea" name="quote" required="true" rows="6"
+           label="PLG_CONTENT_TESTIMONIALS_QUOTE_LABEL"/>
+    <field type="list" name="rating" default="0"
+           label="PLG_CONTENT_TESTIMONIALS_RATING_LABEL">
+        <option value="0">JNONE</option>
+        <option value="5">5</option>
+        <option value="4">4</option>
+        <option value="3">3</option>
+        <option value="2">2</option>
+        <option value="1">1</option>
+    </field>
+    <field type="sql" name="articles" multiple="true"
+           query="SELECT id AS value, title AS text FROM #__tz_portfolio_content WHERE state IN (0, 1) ORDER BY title"
+           key_field="value" value_field="text"
+           layout="joomla.form.field.list-fancy-select"
+           label="PLG_CONTENT_TESTIMONIALS_ARTICLES_LABEL"
+           description="PLG_CONTENT_TESTIMONIALS_ARTICLES_DESC"/>
+</form>
