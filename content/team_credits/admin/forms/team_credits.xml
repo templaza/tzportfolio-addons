@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form>
+    <fields name="content">
+        <fields name="team_credits">
+            <fieldset name="basic">
+                <field type="subform" name="credits" multiple="true"
+                       layout="joomla.form.field.subform.repeatable-table"
+                       label="PLG_CONTENT_TEAM_CREDITS_CREDITS_LABEL"
+                       description="PLG_CONTENT_TEAM_CREDITS_CREDITS_DESC">
+                    <form addfieldprefix="TemPlaza\Component\TZ_Portfolio\AddOn\Content\Team_credits\Administrator\Field">
+                        <field type="text" name="role" hint="PLG_CONTENT_TEAM_CREDITS_ROLE_HINT"
+                               label="PLG_CONTENT_TEAM_CREDITS_ROLE_LABEL"/>
+                        <field type="person" name="people" multiple="true"
+                               layout="joomla.form.field.list-fancy-select"
+                               label="PLG_CONTENT_TEAM_CREDITS_PEOPLE_LABEL"/>
+                        <field type="text" name="names" hint="PLG_CONTENT_TEAM_CREDITS_NAMES_HINT"
+                               label="PLG_CONTENT_TEAM_CREDITS_NAMES_LABEL"/>
+                    </form>
+                </field>
+            </fieldset>
+        </fields>
+    </fields>
+</form>

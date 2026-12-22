@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form>
+    <field type="text" name="id"
+           default="0" readonly="true" class="readonly"
+           label="JGLOBAL_FIELD_ID_LABEL"
+           description="JGLOBAL_FIELD_ID_DESC"/>
+    <field type="list" name="published"
+           class="form-select-color-state" default="1"
+           label="JSTATUS">
+        <option value="1">JPUBLISHED</option>
+        <option value="0">JUNPUBLISHED</option>
+    </field>
+    <field type="radio" name="listed"
+           class="btn-group" default="1" layout="joomla.form.field.radio.switcher"
+           label="PLG_CONTENT_TEAM_CREDITS_LISTED_LABEL"
+           description="PLG_CONTENT_TEAM_CREDITS_LISTED_DESC">
+        <option value="0">JNO</option>
+        <option value="1">JYES</option>
+    </field>
+    <field type="number" name="ordering" default="0" step="1"
+           label="JFIELD_ORDERING_LABEL"
+           description="PLG_CONTENT_TEAM_CREDITS_ORDERING_DESC"/>
+    <field type="text" name="name" required="true"
+           label="PLG_CONTENT_TEAM_CREDITS_NAME_LABEL"/>
+    <field type="text" name="job" hint="PLG_CONTENT_TEAM_CREDITS_JOB_HINT"
+           label="PLG_CONTENT_TEAM_CREDITS_JOB_LABEL"/>
+    <field type="media" name="photo" types="images"
+           label="PLG_CONTENT_TEAM_CREDITS_PHOTO_LABEL"
+           description="PLG_CONTENT_TEAM_CREDITS_PHOTO_DESC"/>
+    <field type="textarea" name="bio" rows="8"
+           label="PLG_CONTENT_TEAM_CREDITS_BIO_LABEL"
+           description="PLG_CONTENT_TEAM_CREDITS_BIO_DESC"/>
+    <field type="textarea" name="links" rows="4"
+           hint="https://www.instagram.com/example"
+           label="PLG_CONTENT_TEAM_CREDITS_LINKS_LABEL"
+           description="PLG_CONTENT_TEAM_CREDITS_LINKS_DESC"/>
+</form>
