@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form>
+    <fields name="content">
+        <fields name="case_study">
+            <fieldset name="basic">
+                <field type="text" name="client"
+                       label="PLG_CONTENT_CASE_STUDY_CLIENT_LABEL"/>
+                <field type="text" name="industry"
+                       label="PLG_CONTENT_CASE_STUDY_INDUSTRY_LABEL"/>
+                <field type="text" name="services"
+                       label="PLG_CONTENT_CASE_STUDY_SERVICES_LABEL"
+                       description="PLG_CONTENT_CASE_STUDY_SERVICES_DESC"/>
+                <field type="text" name="duration"
+                       label="PLG_CONTENT_CASE_STUDY_DURATION_LABEL"
+                       hint="PLG_CONTENT_CASE_STUDY_DURATION_HINT"/>
+                <field type="url" name="link"
+                       label="PLG_CONTENT_CASE_STUDY_LINK_LABEL"
+                       filter="url"/>
+                <field type="text" name="link_text"
+                       label="PLG_CONTENT_CASE_STUDY_LINK_TEXT_LABEL"
+                       hint="PLG_CONTENT_CASE_STUDY_VISIT"/>
+                <field type="editor" name="challenge"
+                       label="PLG_CONTENT_CASE_STUDY_CHALLENGE_LABEL"
+                       description="PLG_CONTENT_CASE_STUDY_CHALLENGE_DESC"
+                       filter="safehtml" buttons="false" height="180"/>
+                <field type="editor" name="solution"
+                       label="PLG_CONTENT_CASE_STUDY_SOLUTION_LABEL"
+                       description="PLG_CONTENT_CASE_STUDY_SOLUTION_DESC"
+                       filter="safehtml" buttons="false" height="180"/>
+                <field type="editor" name="results"
+                       label="PLG_CONTENT_CASE_STUDY_RESULTS_LABEL"
+                       description="PLG_CONTENT_CASE_STUDY_RESULTS_DESC"
+                       filter="safehtml" buttons="false" height="180"/>
+                <field type="subform" name="metrics" multiple="true" max="4"
+                       layout="joomla.form.field.subform.repeatable"
+                       label="PLG_CONTENT_CASE_STUDY_METRICS_LABEL"
+                       description="PLG_CONTENT_CASE_STUDY_METRICS_DESC">
+                    <form>
+                        <field type="text" name="value" hint="+45%"
+                               label="PLG_CONTENT_CASE_STUDY_METRIC_VALUE"/>
+                        <field type="text" name="label" hint="PLG_CONTENT_CASE_STUDY_METRIC_HINT"
+                               label="PLG_CONTENT_CASE_STUDY_METRIC_LABEL"/>
+                    </form>
+                </field>
+            </fieldset>
+        </fields>
+    </fields>
+</form>
