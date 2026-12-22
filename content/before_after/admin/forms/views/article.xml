@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form>
+    <fields name="attribs">
+        <fieldset name="article">
+            <field type="spacer" name="spacer_before_after_hr" hr="true"/>
+            <field type="spacer" name="spacer_before_after_name"
+                   class="alert alert-warning btn-block"
+                   label="PLG_CONTENT_BEFORE_AFTER_OPTIONS_LABEL"/>
+            <field type="list" name="before_after_show"
+                   label="PLG_CONTENT_BEFORE_AFTER_SHOW_LABEL">
+                <option value="">JGLOBAL_USE_GLOBAL</option>
+                <option value="0">JHIDE</option>
+                <option value="1">JSHOW</option>
+            </field>
+            <field type="list" name="before_after_direction"
+                   label="PLG_CONTENT_BEFORE_AFTER_DIRECTION_LABEL"
+                   description="PLG_CONTENT_BEFORE_AFTER_DIRECTION_DESC">
+                <option value="">JGLOBAL_USE_GLOBAL</option>
+                <option value="horizontal">PLG_CONTENT_BEFORE_AFTER_DIRECTION_HORIZONTAL</option>
+                <option value="vertical">PLG_CONTENT_BEFORE_AFTER_DIRECTION_VERTICAL</option>
+            </field>
+            <field type="list" name="before_after_columns"
+                   label="PLG_CONTENT_BEFORE_AFTER_COLUMNS_LABEL">
+                <option value="">JGLOBAL_USE_GLOBAL</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+            </field>
+            <field type="list" name="before_after_labels"
+                   label="PLG_CONTENT_BEFORE_AFTER_SHOW_LABELS_LABEL">
+                <option value="">JGLOBAL_USE_GLOBAL</option>
+                <option value="0">JHIDE</option>
+                <option value="1">JSHOW</option>
+            </field>
+        </fieldset>
+    </fields>
+</form>
