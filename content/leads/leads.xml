@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension version="4.1" type="tz_portfolio-addon" group="content" method="upgrade">
+    <name>plg_content_leads</name>
+    <author>TemPlaza</author>
+    <creationDate>December 2026</creationDate>
+    <copyright>Copyright (C) 2026 TZ Portfolio.com. All rights reserved.</copyright>
+    <license>GNU/GPL v2 or later http://www.gnu.org/licenses/gpl-2.0.html</license>
+    <authorEmail>support@templaza.com</authorEmail>
+    <authorUrl>https://tzportfolio.com</authorUrl>
+    <version>1.0.0</version>
+    <description>PLG_CONTENT_LEADS_XML_DESCRIPTION</description>
+
+    <tpTargetPlatforms>
+        <tpTargetPlatform name="com_tz_portfolio" version="4.*"/>
+    </tpTargetPlatforms>
+    <namespace path="src/">TemPlaza\Component\TZ_Portfolio\AddOn\Content\Leads</namespace>
+    <files>
+        <folder addon="leads">services</folder>
+        <folder>admin</folder>
+        <folder>css</folder>
+        <folder>js</folder>
+        <folder>language</folder>
+        <folder>src</folder>
+        <folder>tmpl</folder>
+        <filename>index.html</filename>
+    </files>
+
+    <config>
+        <fields name="params">
+            <fieldset name="front_end" label="PLG_CONTENT_LEADS_OPTIONS_LABEL">
+                <field type="radio" name="leads_show" default="1"
+                       class="btn-group" layout="joomla.form.field.radio.switcher"
+                       label="PLG_CONTENT_LEADS_SHOW_LABEL">
+                    <option value="0">JHIDE</option>
+                    <option value="1">JSHOW</option>
+                </field>
+                <field type="list" name="leads_display" default="button"
+                       label="PLG_CONTENT_LEADS_DISPLAY_LABEL"
+                       description="PLG_CONTENT_LEADS_DISPLAY_DESC">
+                    <option value="button">PLG_CONTENT_LEADS_DISPLAY_BUTTON</option>
+                    <option value="form">PLG_CONTENT_LEADS_DISPLAY_FORM</option>
+                </field>
+                <field type="text" name="leads_heading"
+                       label="PLG_CONTENT_LEADS_HEADING_LABEL"
+                       description="PLG_CONTENT_LEADS_HEADING_DESC"/>
+                <field type="textarea" name="leads_intro" rows="3" filter="string"
+                       label="PLG_CONTENT_LEADS_INTRO_LABEL"/>
+                <field type="list" name="leads_phone" default="1"
+                       label="PLG_CONTENT_LEADS_PHONE_LABEL">
+                    <option value="0">JHIDE</option>
+                    <option value="1">PLG_CONTENT_LEADS_OPTIONAL</option>
+                    <option value="2">PLG_CONTENT_LEADS_REQUIRED</option>
+                </field>
+                <field type="list" name="leads_company" default="0"
+                       label="PLG_CONTENT_LEADS_COMPANY_LABEL">
+                    <option value="0">JHIDE</option>
+                    <option value="1">PLG_CONTENT_LEADS_OPTIONAL</option>
+                    <option value="2">PLG_CONTENT_LEADS_REQUIRED</option>
+                </field>
+                <field type="list" name="leads_budget" default="1"
+                       label="PLG_CONTENT_LEADS_BUDGET_LABEL">
+                    <option value="0">JHIDE</option>
+                    <option value="1">PLG_CONTENT_LEADS_OPTIONAL</option>
+                    <option value="2">PLG_CONTENT_LEADS_REQUIRED</option>
+                </field>
+                <field type="textarea" name="leads_budgets" rows="5" filter="string"
+                       label="PLG_CONTENT_LEADS_BUDGETS_LABEL"
+                       description="PLG_CONTENT_LEADS_BUDGETS_DESC"/>
+                <field type="textarea" name="leads_consent" rows="3" filter="string"
+                       label="PLG_CONTENT_LEADS_CONSENT_LABEL"
+                       description="PLG_CONTENT_LEADS_CONSENT_DESC"/>
+            </fieldset>
+            <fieldset name="delivery" label="PLG_CONTENT_LEADS_DELIVERY_LABEL">
+                <field type="list" name="leads_mail" default="site"
+                       label="PLG_CONTENT_LEADS_MAIL_LABEL"
+                       description="PLG_CONTENT_LEADS_MAIL_DESC">
+                    <option value="site">PLG_CONTENT_LEADS_MAIL_SITE</option>
+                    <option value="author">PLG_CONTENT_LEADS_MAIL_AUTHOR</option>
+                    <option value="custom">PLG_CONTENT_LEADS_MAIL_CUSTOM</option>
+                    <option value="none">PLG_CONTENT_LEADS_MAIL_NONE</option>
+                </field>
+                <field type="text" name="leads_mail_to" showon="leads_mail:custom"
+                       label="PLG_CONTENT_LEADS_MAIL_TO_LABEL"
+                       description="PLG_CONTENT_LEADS_MAIL_TO_DESC"/>
+                <field type="radio" name="leads_captcha" default="1"
+                       class="btn-group" layout="joomla.form.field.radio.switcher"
+                       label="PLG_CONTENT_LEADS_CAPTCHA_LABEL"
+                       description="PLG_CONTENT_LEADS_CAPTCHA_DESC">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field type="radio" name="leads_form_builder" default="1"
+                       class="btn-group" layout="joomla.form.field.radio.switcher"
+                       label="PLG_CONTENT_LEADS_FORM_BUILDER_LABEL"
+                       description="PLG_CONTENT_LEADS_FORM_BUILDER_DESC">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+            </fieldset>
+        </fields>
+        <fieldset name="permissions"
+                  label="JCONFIG_PERMISSIONS_LABEL"
+                  description="JCONFIG_PERMISSIONS_DESC">
+            <field type="tzrules" name="rules"
+                   section="addon" filter="rules"
+                   class="inputbox" validate="rules"
+                   label="JCONFIG_PERMISSIONS_LABEL"/>
+        </fieldset>
+    </config>
+</extension>
