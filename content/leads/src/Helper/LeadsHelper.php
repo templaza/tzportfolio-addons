@@ -36,6 +36,7 @@ use TemPlaza\Component\TZ_Portfolio\Administrator\Library\Helper\AddonHelper;
 /**
  * Stores leads. Other add-ons may use it too:
  * AddonHelper::importPlugin('content', 'leads'), then LeadsHelper::store([...]) if the class exists.
+ * FormHelper shows and receives the request form about something else than an article.
  */
 class LeadsHelper
 {
@@ -100,7 +101,7 @@ class LeadsHelper
      *
      * @param   integer  $id       The lead
      * @param   object   $data     See SafeContent::data()
-     * @param   object   $article  The article
+     * @param   object   $article  What it is about: the article, or the subject of another add-on
      */
     public static function notify(int $id, object $data, object $article): void
     {
@@ -126,6 +127,10 @@ class LeadsHelper
             if ($data->$key !== '') {
                 $rows[] = Text::_('PLG_CONTENT_LEADS_' . strtoupper($key) . '_LABEL') . ': ' . ($key === 'message' ? "\n" : '') . $data->$key;
             }
+        }
+
+        foreach ($data->fields as $label => $text) {
+            $rows[] = $label . ': ' . (str_contains($text, "\n") ? "\n" : '') . $text;
         }
 
         $body = Text::sprintf('PLG_CONTENT_LEADS_MAIL_BODY', $data->article) . "\n\n" . implode("\n", $rows) . "\n\n"
