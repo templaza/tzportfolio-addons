@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension version="4.1" type="tz_portfolio-addon" group="mediatype" method="upgrade">
+    <name>plg_mediatype_viewer3d</name>
+    <author>TemPlaza</author>
+    <creationDate>December 2026</creationDate>
+    <copyright>Copyright (C) 2026 TZ Portfolio.com. All rights reserved.</copyright>
+    <license>GNU/GPL v2 or later http://www.gnu.org/licenses/gpl-2.0.html</license>
+    <authorEmail>support@templaza.com</authorEmail>
+    <authorUrl>https://tzportfolio.com</authorUrl>
+    <version>1.0.0</version>
+    <description>PLG_MEDIATYPE_VIEWER3D_XML_DESCRIPTION</description>
+
+    <tpTargetPlatforms>
+        <tpTargetPlatform name="com_tz_portfolio" version="4.*"/>
+    </tpTargetPlatforms>
+    <namespace path="src/">TemPlaza\Component\TZ_Portfolio\AddOn\Mediatype\Viewer3d</namespace>
+    <files>
+        <folder addon="viewer3d">services</folder>
+        <folder>admin</folder>
+        <folder>css</folder>
+        <folder>js</folder>
+        <folder>language</folder>
+        <folder>src</folder>
+        <folder>tmpl</folder>
+        <folder>vendor</folder>
+        <filename>index.html</filename>
+    </files>
+
+    <config>
+        <fields name="params">
+            <fieldset name="viewer3d" label="PLG_MEDIATYPE_VIEWER3D_OPTIONS_LABEL">
+                <field type="list" name="mt_viewer3d_start" default="click"
+                       label="PLG_MEDIATYPE_VIEWER3D_START_LABEL"
+                       description="PLG_MEDIATYPE_VIEWER3D_START_DESC">
+                    <option value="click">PLG_MEDIATYPE_VIEWER3D_START_CLICK</option>
+                    <option value="auto">PLG_MEDIATYPE_VIEWER3D_START_AUTO</option>
+                </field>
+                <field type="list" name="mt_viewer3d_ratio" default="16/9"
+                       label="PLG_MEDIATYPE_VIEWER3D_RATIO_LABEL"
+                       description="PLG_MEDIATYPE_VIEWER3D_RATIO_DESC">
+                    <option value="16/9">16:9</option>
+                    <option value="3/2">3:2</option>
+                    <option value="4/3">4:3</option>
+                    <option value="1/1">1:1</option>
+                    <option value="3/4">3:4</option>
+                    <option value="21/9">21:9</option>
+                </field>
+                <field type="list" name="mt_viewer3d_rotate" default="1"
+                       label="PLG_MEDIATYPE_VIEWER3D_ROTATE_LABEL"
+                       description="PLG_MEDIATYPE_VIEWER3D_ROTATE_DESC">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field type="list" name="mt_viewer3d_zoom" default="1"
+                       label="PLG_MEDIATYPE_VIEWER3D_ZOOM_LABEL"
+                       description="PLG_MEDIATYPE_VIEWER3D_ZOOM_DESC">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field type="list" name="mt_viewer3d_ar" default="1"
+                       label="PLG_MEDIATYPE_VIEWER3D_AR_LABEL"
+                       description="PLG_MEDIATYPE_VIEWER3D_AR_DESC">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field type="color" name="mt_viewer3d_background"
+                       label="PLG_MEDIATYPE_VIEWER3D_BACKGROUND_LABEL"
+                       description="PLG_MEDIATYPE_VIEWER3D_BACKGROUND_DESC"/>
+            </fieldset>
+        </fields>
+        <fieldset name="permissions"
+                  label="JCONFIG_PERMISSIONS_LABEL"
+                  description="JCONFIG_PERMISSIONS_DESC">
+            <field type="tzrules" name="rules"
+                   section="addon" filter="rules"
+                   class="inputbox" validate="rules"
+                   label="JCONFIG_PERMISSIONS_LABEL"/>
+        </fieldset>
+    </config>
+</extension>
