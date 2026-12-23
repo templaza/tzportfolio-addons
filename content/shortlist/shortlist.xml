@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension version="4.1" type="tz_portfolio-addon" group="content" method="upgrade">
+    <name>plg_content_shortlist</name>
+    <author>TemPlaza</author>
+    <creationDate>December 2026</creationDate>
+    <copyright>Copyright (C) 2026 TZ Portfolio.com. All rights reserved.</copyright>
+    <license>GNU/GPL v2 or later http://www.gnu.org/licenses/gpl-2.0.html</license>
+    <authorEmail>support@templaza.com</authorEmail>
+    <authorUrl>https://tzportfolio.com</authorUrl>
+    <version>1.0.0</version>
+    <description>PLG_CONTENT_SHORTLIST_XML_DESCRIPTION</description>
+
+    <tpTargetPlatforms>
+        <tpTargetPlatform name="com_tz_portfolio" version="4.*"/>
+    </tpTargetPlatforms>
+    <namespace path="src/">TemPlaza\Component\TZ_Portfolio\AddOn\Content\Shortlist</namespace>
+    <files>
+        <folder addon="shortlist">services</folder>
+        <folder>admin</folder>
+        <folder>css</folder>
+        <folder>js</folder>
+        <folder>language</folder>
+        <folder>src</folder>
+        <folder>tmpl</folder>
+        <filename>index.html</filename>
+        <filename>router.php</filename>
+    </files>
+
+    <config>
+        <fields name="params">
+            <fieldset name="front_end" label="PLG_CONTENT_SHORTLIST_OPTIONS_LABEL">
+                <field type="radio" name="shortlist_show" default="1"
+                       class="btn-group" layout="joomla.form.field.radio.switcher"
+                       label="PLG_CONTENT_SHORTLIST_SHOW_LABEL"
+                       description="PLG_CONTENT_SHORTLIST_SHOW_DESC">
+                    <option value="0">JHIDE</option>
+                    <option value="1">JSHOW</option>
+                </field>
+                <field type="list" name="shortlist_listing" default="image"
+                       label="PLG_CONTENT_SHORTLIST_LISTING_LABEL"
+                       description="PLG_CONTENT_SHORTLIST_LISTING_DESC">
+                    <option value="image">PLG_CONTENT_SHORTLIST_LISTING_IMAGE</option>
+                    <option value="text">PLG_CONTENT_SHORTLIST_LISTING_TEXT</option>
+                    <option value="0">JHIDE</option>
+                </field>
+                <field type="list" name="shortlist_floating" default="left"
+                       label="PLG_CONTENT_SHORTLIST_FLOATING_LABEL"
+                       description="PLG_CONTENT_SHORTLIST_FLOATING_DESC">
+                    <option value="left">PLG_CONTENT_SHORTLIST_FLOATING_LEFT</option>
+                    <option value="right">PLG_CONTENT_SHORTLIST_FLOATING_RIGHT</option>
+                    <option value="0">JHIDE</option>
+                </field>
+                <field type="radio" name="shortlist_request" default="1"
+                       class="btn-group" layout="joomla.form.field.radio.switcher"
+                       label="PLG_CONTENT_SHORTLIST_REQUEST_LABEL"
+                       description="PLG_CONTENT_SHORTLIST_REQUEST_DESC">
+                    <option value="0">JHIDE</option>
+                    <option value="1">JSHOW</option>
+                </field>
+            </fieldset>
+        </fields>
+        <fieldset name="permissions"
+                  label="JCONFIG_PERMISSIONS_LABEL"
+                  description="JCONFIG_PERMISSIONS_DESC">
+            <field type="tzrules" name="rules"
+                   section="addon" filter="rules"
+                   class="inputbox" validate="rules"
+                   label="JCONFIG_PERMISSIONS_LABEL"/>
+        </fieldset>
+    </config>
+</extension>

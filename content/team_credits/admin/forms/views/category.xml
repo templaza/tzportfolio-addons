@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form>
+    <fields name="params">
+        <fieldset name="article">
+            <field type="spacer" name="spacer_team_credits_hr" hr="true"/>
+            <field type="spacer" name="spacer_team_credits_name"
+                   class="alert alert-warning btn-block"
+                   label="PLG_CONTENT_TEAM_CREDITS_OPTIONS_LABEL"/>
+            <field type="list" name="team_credits_show"
+                   label="PLG_CONTENT_TEAM_CREDITS_SHOW_LABEL">
+                <option value="">JGLOBAL_USE_GLOBAL</option>
+                <option value="0">JHIDE</option>
+                <option value="1">JSHOW</option>
+            </field>
+            <field type="list" name="team_credits_style"
+                   label="PLG_CONTENT_TEAM_CREDITS_STYLE_LABEL"
+                   description="PLG_CONTENT_TEAM_CREDITS_STYLE_DESC">
+                <option value="">JGLOBAL_USE_GLOBAL</option>
+                <option value="cards">PLG_CONTENT_TEAM_CREDITS_STYLE_CARDS</option>
+                <option value="list">PLG_CONTENT_TEAM_CREDITS_STYLE_LIST</option>
+            </field>
+        </fieldset>
+    </fields>
+</form>

@@ -79,11 +79,12 @@
     font-size: .9375rem;
     line-height: 1.45;
 }
+/* !important: the rules for images in the text of an article have an id */
 .tz-testimonials .tz-testimonials__photo{
     flex: none;
     width: 3rem;
-    height: 3rem;
-    border-radius: 50%;
+    height: 3rem !important;
+    border-radius: 50% !important;
     object-fit: cover;
 }
 .tz-testimonials__initials{

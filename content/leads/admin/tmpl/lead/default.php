@@ -67,7 +67,7 @@ foreach ($item->fields as $label => $text) {
                         <?php } ?>
                         <tr>
                             <th scope="row"><?php echo Text::_('PLG_CONTENT_LEADS_SOURCE_LABEL'); ?></th>
-                            <td><?php echo Text::_($item->source === 'form_builder' ? 'PLG_CONTENT_LEADS_SOURCE_FORM_BUILDER' : 'PLG_CONTENT_LEADS_SOURCE_LEADS'); ?></td>
+                            <td><?php echo Text::_(['form_builder' => 'PLG_CONTENT_LEADS_SOURCE_FORM_BUILDER', 'shortlist' => 'PLG_CONTENT_LEADS_SOURCE_SHORTLIST'][$item->source] ?? 'PLG_CONTENT_LEADS_SOURCE_LEADS'); ?></td>
                         </tr>
                         <?php if ($item->consent) { ?>
                         <tr>

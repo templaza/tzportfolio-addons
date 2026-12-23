@@ -10,7 +10,7 @@ A **Request a quote** form on the page of a project. No request is lost when an 
 - Email to the site, the author of the article or other addresses
 - Search, filter by status, CSV export
 - Captcha of the site, a hidden input against robots, and a limit per visitor
-- Messages of the add-on Form Builder are stored too
+- Messages of the add-on Form Builder and requests of the add-on Shortlist are stored too
 
 # How to Use
 
