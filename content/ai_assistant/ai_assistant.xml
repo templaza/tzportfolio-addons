@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension version="4.1" type="tz_portfolio-addon" group="content" method="upgrade">
+    <name>plg_content_ai_assistant</name>
+    <author>TemPlaza</author>
+    <creationDate>December 2026</creationDate>
+    <copyright>Copyright (C) 2026 TZ Portfolio.com. All rights reserved.</copyright>
+    <license>GNU/GPL v2 or later http://www.gnu.org/licenses/gpl-2.0.html</license>
+    <authorEmail>support@templaza.com</authorEmail>
+    <authorUrl>https://tzportfolio.com</authorUrl>
+    <version>1.0.0</version>
+    <description>PLG_CONTENT_AI_ASSISTANT_XML_DESCRIPTION</description>
+
+    <tpTargetPlatforms>
+        <tpTargetPlatform name="com_tz_portfolio" version="4.*"/>
+    </tpTargetPlatforms>
+    <namespace path="src/">TemPlaza\Component\TZ_Portfolio\AddOn\Content\Ai_assistant</namespace>
+    <files>
+        <folder addon="ai_assistant">services</folder>
+        <folder>admin</folder>
+        <folder>language</folder>
+        <folder>src</folder>
+        <filename>index.html</filename>
+    </files>
+
+    <config>
+        <fields name="params" addfieldprefix="TemPlaza\Component\TZ_Portfolio\AddOn\Content\Ai_assistant\Administrator\Field">
+            <fieldset name="service" label="PLG_CONTENT_AI_ASSISTANT_OPTIONS_LABEL" description="PLG_CONTENT_AI_ASSISTANT_OPTIONS_DESC">
+                <field type="list" name="provider" default="claude"
+                       label="PLG_CONTENT_AI_ASSISTANT_PROVIDER_LABEL"
+                       description="PLG_CONTENT_AI_ASSISTANT_PROVIDER_DESC">
+                    <option value="claude">PLG_CONTENT_AI_ASSISTANT_PROVIDER_CLAUDE</option>
+                    <option value="other">PLG_CONTENT_AI_ASSISTANT_PROVIDER_OTHER</option>
+                </field>
+                <field type="apikey" name="claude_key" showon="provider:claude"
+                       label="PLG_CONTENT_AI_ASSISTANT_CLAUDE_KEY_LABEL"
+                       description="PLG_CONTENT_AI_ASSISTANT_CLAUDE_KEY_DESC"
+                       hint="sk-ant-…"/>
+                <field type="list" name="claude_model" default="claude-opus-5-6" showon="provider:claude"
+                       label="PLG_CONTENT_AI_ASSISTANT_MODEL_LABEL"
+                       description="PLG_CONTENT_AI_ASSISTANT_CLAUDE_MODEL_DESC">
+                    <option value="claude-opus-5-6">PLG_CONTENT_AI_ASSISTANT_MODEL_OPUS</option>
+                    <option value="claude-sonnet-5-6">PLG_CONTENT_AI_ASSISTANT_MODEL_SONNET</option>
+                    <option value="claude-haiku-5-5">PLG_CONTENT_AI_ASSISTANT_MODEL_HAIKU</option>
+                    <option value="custom">PLG_CONTENT_AI_ASSISTANT_MODEL_CUSTOM</option>
+                </field>
+                <field type="text" name="claude_custom" filter="string" showon="provider:claude[AND]claude_model:custom"
+                       label="PLG_CONTENT_AI_ASSISTANT_MODEL_ID_LABEL"
+                       description="PLG_CONTENT_AI_ASSISTANT_MODEL_ID_DESC"/>
+                <field type="url" name="other_url" filter="url" validate="url" showon="provider:other"
+                       label="PLG_CONTENT_AI_ASSISTANT_URL_LABEL"
+                       description="PLG_CONTENT_AI_ASSISTANT_URL_DESC"
+                       hint="https://api.openai.com/v1"/>
+                <field type="apikey" name="other_key" showon="provider:other"
+                       label="PLG_CONTENT_AI_ASSISTANT_OTHER_KEY_LABEL"
+                       description="PLG_CONTENT_AI_ASSISTANT_OTHER_KEY_DESC"/>
+                <field type="text" name="other_model" filter="string" showon="provider:other"
+                       label="PLG_CONTENT_AI_ASSISTANT_MODEL_LABEL"
+                       description="PLG_CONTENT_AI_ASSISTANT_OTHER_MODEL_DESC"/>
+            </fieldset>
+        </fields>
+        <fieldset name="permissions"
+                  label="JCONFIG_PERMISSIONS_LABEL"
+                  description="JCONFIG_PERMISSIONS_DESC">
+            <field type="tzrules" name="rules"
+                   section="addon" filter="rules"
+                   class="inputbox" validate="rules"
+                   label="JCONFIG_PERMISSIONS_LABEL"/>
+        </fieldset>
+    </config>
+</extension>
