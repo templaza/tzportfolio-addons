@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="plugin" group="astroid" method="upgrade">
+    <name>plg_astroid_tz_portfolio</name>
+    <author>TemPlaza</author>
+    <creationDate>December 2026</creationDate>
+    <copyright>Copyright (C) 2026 TZ Portfolio.com. All rights reserved.</copyright>
+    <license>GNU/GPL v2 or later http://www.gnu.org/licenses/gpl-2.0.html</license>
+    <authorEmail>support@templaza.com</authorEmail>
+    <authorUrl>https://tzportfolio.com</authorUrl>
+    <version>1.0.0</version>
+    <description>PLG_ASTROID_TZ_PORTFOLIO_XML_DESCRIPTION</description>
+    <namespace path="src">TemPlaza\Plugin\Astroid\TZ_Portfolio</namespace>
+
+    <files>
+        <folder>elements</folder>
+        <folder>language</folder>
+        <folder plugin="tz_portfolio">services</folder>
+        <folder>src</folder>
+    </files>
+</extension>

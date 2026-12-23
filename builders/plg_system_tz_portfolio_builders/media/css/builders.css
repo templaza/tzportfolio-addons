@@ -1,0 +1,357 @@
+/* TZ Portfolio in page builders. The colours come from the template. */
+.tz-builder,
+.tz-builder-one {
+    --tz-builder-accent: var(--bs-primary, #2f5bd7);
+    --tz-builder-muted: var(--bs-secondary-color, #5b6577);
+    --tz-builder-line: var(--bs-border-color, #dfe3ea);
+    --tz-builder-surface: var(--bs-tertiary-bg, #eef1f6);
+    --tz-builder-radius: 12px;
+    --tz-builder-ratio: 4 / 3;
+}
+
+.tz-builder--ratio-3-2 {
+    --tz-builder-ratio: 3 / 2;
+}
+
+.tz-builder--ratio-16-9 {
+    --tz-builder-ratio: 16 / 9;
+}
+
+.tz-builder--ratio-1-1 {
+    --tz-builder-ratio: 1 / 1;
+}
+
+.tz-builder--ratio-3-4 {
+    --tz-builder-ratio: 3 / 4;
+}
+
+ul.tz-builder {
+    display: grid;
+    grid-template-columns: repeat(var(--tz-builder-columns, 3), minmax(0, 1fr));
+    gap: calc(var(--tz-builder-gap, 24px) + 8px) var(--tz-builder-gap, 24px);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.tz-builder__item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+}
+
+.tz-builder__item::before {
+    content: none;
+}
+
+.tz-builder__media {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    aspect-ratio: var(--tz-builder-ratio);
+    border-radius: var(--tz-builder-radius);
+    background: var(--tz-builder-surface);
+    text-decoration: none;
+}
+
+.tz-builder__media img {
+    display: block;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    margin: 0;
+    object-fit: cover;
+    transition: transform .4s ease;
+}
+
+.tz-builder--ratio-none .tz-builder__media {
+    aspect-ratio: auto;
+}
+
+.tz-builder--ratio-none .tz-builder__media img {
+    height: auto;
+}
+
+.tz-builder__letter {
+    padding: 24px;
+    color: var(--tz-builder-accent);
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.tz-builder__item:hover .tz-builder__media img,
+a.tz-builder__media:hover img {
+    transform: scale(1.03);
+}
+
+.tz-builder__body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.tz-builder .tz-builder__body {
+    padding-top: 16px;
+}
+
+.tz-builder__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    color: var(--tz-builder-muted);
+    font-size: .875rem;
+    line-height: 1.5;
+}
+
+.tz-builder__meta a {
+    color: inherit;
+}
+
+.tz-builder .tz-builder__title {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.tz-builder-one .tz-builder-one__title {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.tz-builder__title a,
+.tz-builder-one__title a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.tz-builder__item:hover .tz-builder__title a,
+.tz-builder-one__title a:hover {
+    color: var(--tz-builder-accent);
+}
+
+/* The whole item can be clicked */
+.tz-builder__link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: var(--tz-builder-radius);
+}
+
+.tz-builder__link:focus-visible {
+    outline: none;
+}
+
+.tz-builder__link:focus-visible::after,
+.tz-builder-one a:focus-visible {
+    outline: 3px solid var(--tz-builder-accent);
+    outline-offset: 3px;
+}
+
+/* Links in the values of extra fields stay above it */
+.tz-builder__fields a {
+    position: relative;
+    z-index: 1;
+}
+
+.tz-builder__intro {
+    margin: 0;
+    color: var(--tz-builder-muted);
+    line-height: 1.6;
+}
+
+dl.tz-builder__fields {
+    margin: 4px 0 0;
+    padding: 0;
+    font-size: .9375rem;
+    line-height: 1.5;
+}
+
+.tz-builder__fields > div {
+    display: grid;
+    grid-template-columns: minmax(96px, 2fr) minmax(0, 3fr);
+    gap: 16px;
+    padding: 8px 0;
+    border-top: 1px solid var(--tz-builder-line);
+}
+
+.tz-builder__fields dt {
+    color: var(--tz-builder-muted);
+    font-weight: 400;
+}
+
+.tz-builder__fields dd {
+    min-width: 0;
+    margin: 0;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+.tz-builder__fields dd ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.tz-builder__more {
+    margin-top: 4px;
+    color: var(--tz-builder-accent);
+    font-weight: 600;
+}
+
+.tz-builder__item:hover .tz-builder__more {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+/* Text over the image */
+.tz-builder--overlay .tz-builder__item {
+    overflow: hidden;
+    border-radius: var(--tz-builder-radius);
+}
+
+.tz-builder--overlay .tz-builder__media {
+    flex: 1 0 auto;
+    min-height: 240px;
+    border-radius: 0;
+}
+
+.tz-builder--overlay .tz-builder__body {
+    position: absolute;
+    inset: auto 0 0;
+    gap: 4px;
+    padding: 72px 20px 20px;
+    background: linear-gradient(to top, rgb(0 0 0 / .82), rgb(0 0 0 / .55) 55%, transparent);
+    color: #fff;
+}
+
+.tz-builder--overlay .tz-builder__meta,
+.tz-builder--overlay .tz-builder__intro,
+.tz-builder--overlay .tz-builder__more,
+.tz-builder--overlay .tz-builder__title,
+.tz-builder--overlay .tz-builder__item:hover .tz-builder__title a,
+.tz-builder--overlay .tz-builder__fields dt,
+.tz-builder--overlay .tz-builder__fields dd,
+.tz-builder--overlay .tz-builder__fields a {
+    color: #fff;
+}
+
+.tz-builder--overlay .tz-builder__fields > div {
+    border-color: rgb(255 255 255 / .3);
+}
+
+.tz-builder--overlay .tz-builder__link:focus-visible::after {
+    outline-color: #fff;
+    outline-offset: -6px;
+}
+
+/* Image at the side */
+.tz-builder--list .tz-builder__item {
+    flex-direction: row;
+    gap: 24px;
+}
+
+.tz-builder--list .tz-builder__media {
+    flex: 0 0 40%;
+    align-self: flex-start;
+}
+
+.tz-builder--list .tz-builder__body {
+    flex: 1;
+    padding-top: 0;
+}
+
+/* One project */
+.tz-builder-one {
+    display: grid;
+    gap: 24px 40px;
+    align-items: center;
+}
+
+.tz-builder-one--left {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+}
+
+.tz-builder-one--right {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+}
+
+.tz-builder-one--right .tz-builder__media {
+    order: 2;
+}
+
+.tz-builder-one .tz-builder__body {
+    gap: 12px;
+}
+
+.tz-builder-one__button {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: 8px;
+    padding: 8px 24px;
+    border-radius: 8px;
+    background: var(--tz-builder-accent);
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.tz-builder-one__button:hover {
+    background: color-mix(in srgb, var(--tz-builder-accent) 88%, #000);
+    color: #fff;
+}
+
+.tz-builder__empty {
+    margin: 0;
+    padding: 16px;
+    border: 1px dashed currentcolor;
+    border-radius: 8px;
+    opacity: .75;
+}
+
+@media (max-width: 991.98px) {
+    ul.tz-builder {
+        grid-template-columns: repeat(var(--tz-builder-columns-tablet, 2), minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 767.98px) {
+    .tz-builder-one--left,
+    .tz-builder-one--right {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .tz-builder-one--right .tz-builder__media {
+        order: 0;
+    }
+}
+
+@media (max-width: 575.98px) {
+    ul.tz-builder {
+        grid-template-columns: repeat(var(--tz-builder-columns-phone, 1), minmax(0, 1fr));
+    }
+
+    .tz-builder--list .tz-builder__item {
+        gap: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tz-builder__media img {
+        transition: none;
+    }
+
+    .tz-builder__item:hover .tz-builder__media img,
+    a.tz-builder__media:hover img {
+        transform: none;
+    }
+}

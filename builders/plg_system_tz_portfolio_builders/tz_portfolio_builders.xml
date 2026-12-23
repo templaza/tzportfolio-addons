@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="plugin" group="system" method="upgrade">
+    <name>plg_system_tz_portfolio_builders</name>
+    <author>TemPlaza</author>
+    <creationDate>December 2026</creationDate>
+    <copyright>Copyright (C) 2026 TZ Portfolio.com. All rights reserved.</copyright>
+    <license>GNU/GPL v2 or later http://www.gnu.org/licenses/gpl-2.0.html</license>
+    <authorEmail>support@templaza.com</authorEmail>
+    <authorUrl>https://tzportfolio.com</authorUrl>
+    <version>1.0.0</version>
+    <description>PLG_SYSTEM_TZ_PORTFOLIO_BUILDERS_XML_DESCRIPTION</description>
+    <namespace path="src">TemPlaza\Plugin\System\TZ_Portfolio_Builders</namespace>
+
+    <files>
+        <folder>language</folder>
+        <folder plugin="tz_portfolio_builders">services</folder>
+        <folder>src</folder>
+        <folder>tmpl</folder>
+        <folder>yootheme</folder>
+    </files>
+
+    <media destination="plg_system_tz_portfolio_builders" folder="media">
+        <folder>css</folder>
+    </media>
+</extension>

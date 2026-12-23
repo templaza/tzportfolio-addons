@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<element>
+    <title>PLG_SYSTEM_TZ_PORTFOLIO_BUILDERS_PROJECT</title>
+    <description>PLG_SYSTEM_TZ_PORTFOLIO_BUILDERS_PROJECT_WIDGET_DESC</description>
+    <icon>fa-solid fa-image</icon>
+    <category>TZ Portfolio</category>
+    <element_type>widget</element_type>
+    <form>
+        <fields addfieldprefix="TemPlaza\Plugin\Astroid\TZ_Portfolio\Field">
+            <fieldset name="general-settings" label="TPL_ASTROID_GENERAL_SETTINGS_LABEL" addfieldprefix="Astroid\Field">
+                <field type="astroidgroup" name="tzp_projects_group" title="PLG_SYSTEM_TZ_PORTFOLIO_BUILDERS_GROUP_PROJECT"/>
+                <field astroidgroup="tzp_projects_group" type="tzportfolioproject" name="tzp_project" default="0" label="PLG_SYSTEM_TZ_PORTFOLIO_BUILDERS_PROJECT" description="PLG_SYSTEM_TZ_PORTFOLIO_BUILDERS_PROJECT_DESC">
+                    <option value="0">PLG_SYSTEM_TZ_PORTFOLIO_BUILDERS_THIS_PROJECT</option>
+                </field>
+                <field type="astroidgroup" name="tzp_layout_group" title="PLG_SYSTEM_TZ_PORTFOLIO_BUILDERS_GROUP_LAYOUT"/>
+                <field astroidgroup="tzp_layout_group" type="astroidradio" astroid-switch="true" name="tzp_show_image" default="1" label="PLG_SYSTEM_TZ_PORTFOLIO_BUILDERS_SHOW_IMAGE"/>
+                <field astroidgroup="tzp_layout_group" type="astroidlist" name="tzp_layout" default="left" label="PLG_SYSTEM_TZ_PORTFOLIO_BUILDERS_LAYOUT" ngShow="[tzp_show_image]==1">
+                    <option value="left">PLG_SYSTEM_TZ_PORTFOLIO_BUILDERS_LAYOUT_LEFT</option>
+                    <option value="right">PLG_SYSTEM_TZ_PORTFOLIO_BUILDERS_LAYOUT_RIGHT</option>
+                    <option value="top">PLG_SYSTEM_TZ_PORTFOLIO_BUILDERS_LAYOUT_TOP</option>
+                </field>
+                <field astroidgroup="tzp_layout_group" type="astroidlist" name="tzp_ratio" default="4-3" label="PLG_SYSTEM_TZ_PORTFOLIO_BUILDERS_RATIO" ngShow="[tzp_show_image]==1">
+                    <option value="4-3">4:3</option>
+                    <option value="3-2">3:2</option>
+                    <option value="16-9">16:9</option>
+                    <option value="1-1">1:1</option>
+                    <option value="3-4">3:4</option>
+                    <option value="none">PLG_SYSTEM_TZ_PORTFOLIO_BUILDERS_RATIO_NONE</option>
+                </field>
+                <field type="astroidgroup" name="tzp_content_group" title="PLG_SYSTEM_TZ_PORTFOLIO_BUILDERS_GROUP_CONTENT"/>
+                <field astroidgroup="tzp_content_group" type="astroidradio" astroid-switch="true" name="tzp_show_title" default="1" label="PLG_SYSTEM_TZ_PORTFOLIO_BUILDERS_SHOW_TITLE"/>
+                <field astroidgroup="tzp_content_group" type="astroidlist" name="tzp_heading" default="h2" label="PLG_SYSTEM_TZ_PORTFOLIO_BUILDERS_HEADING" description="PLG_SYSTEM_TZ_PORTFOLIO_BUILDERS_HEADING_DESC" ngShow="[tzp_show_title]==1">
+                    <option value="h2">H2</option>
+                    <option value="h3">H3</option>
+                    <option value="h4">H4</option>
+                    <option value="h5">H5</option>
+                    <option value="h6">H6</option>
+                    <option value="div">div</option>
+                </field>
+                <field astroidgroup="tzp_content_group" type="astroidradio" astroid-switch="true" name="tzp_show_category" default="1" label="PLG_SYSTEM_TZ_PORTFOLIO_BUILDERS_SHOW_CATEGORY"/>
+                <field astroidgroup="tzp_content_group" type="astroidradio" astroid-switch="true" name="tzp_show_date" default="0" label="PLG_SYSTEM_TZ_PORTFOLIO_BUILDERS_SHOW_DATE"/>
+                <field astroidgroup="tzp_content_group" type="astroidradio" astroid-switch="true" name="tzp_show_intro" default="1" label="PLG_SYSTEM_TZ_PORTFOLIO_BUILDERS_SHOW_INTRO"/>
+                <field astroidgroup="tzp_content_group" type="astroidrange" name="tzp_intro_words" min="0" max="200" step="1" default="0" label="PLG_SYSTEM_TZ_PORTFOLIO_BUILDERS_INTRO_WORDS" ngShow="[tzp_show_intro]==1"/>
+                <field astroidgroup="tzp_content_group" type="tzportfoliolist" source="fields" name="tzp_fields" default="[]" label="PLG_SYSTEM_TZ_PORTFOLIO_BUILDERS_SHOW_FIELDS" description="PLG_SYSTEM_TZ_PORTFOLIO_BUILDERS_SHOW_FIELDS_DESC"/>
+                <field astroidgroup="tzp_content_group" type="astroidtext" name="tzp_button" default="" label="PLG_SYSTEM_TZ_PORTFOLIO_BUILDERS_BUTTON" description="PLG_SYSTEM_TZ_PORTFOLIO_BUILDERS_BUTTON_DESC"/>
+            </fieldset>
+            <fieldset name="assignment-settings" label="TPL_ASTROID_ASSIGNMENT_SETTINGS_LABEL" addfieldprefix="Astroid\Field" articleData="false">
+                <field type="astroidlist" name="assignment_type" label="ASTROID_WIDGET_ASSIGN" list-type="assignment_types" default="1"/>
+                <field ngShow="[assignment_type]==2 || [assignment_type]==3" type="astroidassignment" label="ASTROID_ASSIGN_TO_MENU_ITEM" name="assignment"/>
+            </fieldset>
+        </fields>
+    </form>
+</element>
