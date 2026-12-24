@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="package" method="upgrade">
+    <name>PKG_TZ_PORTFOLIO_BUILDERS</name>
+    <packagename>tz_portfolio_builders</packagename>
+    <author>TemPlaza</author>
+    <creationDate>December 2026</creationDate>
+    <copyright>Copyright (C) 2026 TZ Portfolio.com. All rights reserved.</copyright>
+    <license>GNU/GPL v2 or later http://www.gnu.org/licenses/gpl-2.0.html</license>
+    <authorEmail>support@templaza.com</authorEmail>
+    <authorUrl>https://tzportfolio.com</authorUrl>
+    <version>1.0.0</version>
+    <description>PKG_TZ_PORTFOLIO_BUILDERS_XML_DESCRIPTION</description>
+    <scriptfile>script.php</scriptfile>
+
+    <files>
+        <folder type="plugin" id="tz_portfolio_builders" group="system">plg_system_tz_portfolio_builders</folder>
+        <folder type="plugin" id="tz_portfolio" group="astroid">plg_astroid_tz_portfolio</folder>
+        <folder type="plugin" id="tz_portfolio" group="sppagebuilder">plg_sppagebuilder_tz_portfolio</folder>
+    </files>
+
+    <languages folder="language">
+        <language tag="en-GB">en-GB/pkg_tz_portfolio_builders.sys.ini</language>
+    </languages>
+</extension>
