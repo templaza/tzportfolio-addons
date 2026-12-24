@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form>
+    <fields name="media">
+        <fields name="viewer3d">
+            <fieldset name="viewer3d">
+                <field type="list" name="type" default="model"
+                       label="PLG_MEDIATYPE_VIEWER3D_TYPE_LABEL">
+                    <option value="model">PLG_MEDIATYPE_VIEWER3D_TYPE_MODEL</option>
+                    <option value="panorama">PLG_MEDIATYPE_VIEWER3D_TYPE_PANORAMA</option>
+                    <option value="spin">PLG_MEDIATYPE_VIEWER3D_TYPE_SPIN</option>
+                </field>
+                <field type="file" name="model_file" accept=".glb" showon="type:model"
+                       label="PLG_MEDIATYPE_VIEWER3D_MODEL_FILE_LABEL"
+                       description="PLG_MEDIATYPE_VIEWER3D_MODEL_FILE_DESC"/>
+                <field type="text" name="model" showon="type:model" hint="images/…/model.glb"
+                       label="PLG_MEDIATYPE_VIEWER3D_MODEL_LABEL"
+                       description="PLG_MEDIATYPE_VIEWER3D_MODEL_DESC"/>
+                <field type="media" name="image" types="images" preview="false" showon="type:panorama,spin"
+                       label="PLG_MEDIATYPE_VIEWER3D_IMAGE_LABEL"
+                       description="PLG_MEDIATYPE_VIEWER3D_IMAGE_DESC"/>
+                <field type="text" name="title" filter="string"
+                       label="PLG_MEDIATYPE_VIEWER3D_TITLE_LABEL"
+                       description="PLG_MEDIATYPE_VIEWER3D_TITLE_DESC"/>
+                <field type="hidden" name="view"/>
+            </fieldset>
+        </fields>
+    </fields>
+</form>
