@@ -1,0 +1,166 @@
+/* AI Assistant add-on: the tab in the form of a project. Colors come from the template of the administrator. */
+.tp-ai {
+    --tp-ai-line: var(--border-color, var(--bs-border-color, #dee2e6));
+    display: grid;
+    gap: 24px;
+    max-width: 1100px;
+}
+
+.tp-ai [hidden] {
+    display: none !important;
+}
+
+.tp-ai h3 {
+    margin: 0;
+    font-size: 1.125rem;
+    line-height: 1.4;
+}
+
+.tp-ai h3:focus {
+    outline: 0;
+}
+
+.tp-ai p,
+.tp-ai .alert {
+    margin: 0;
+}
+
+.tp-ai-note {
+    max-width: 80ch;
+}
+
+.tp-ai-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.tp-ai label,
+.tp-ai legend {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.tp-ai .form-check-label,
+.tp-ai-images label {
+    font-weight: 400;
+}
+
+.tp-ai textarea {
+    max-width: none;
+}
+
+.tp-ai-tasks,
+.tp-ai-result {
+    border: 1px solid var(--tp-ai-line);
+    border-radius: 8px;
+}
+
+.tp-ai-task {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 16px 24px;
+    align-items: center;
+    padding: 16px 24px;
+}
+
+.tp-ai-task + .tp-ai-task {
+    border-top: 1px solid var(--tp-ai-line);
+}
+
+.tp-ai-task .form-check {
+    margin: 8px 0 0;
+}
+
+.tp-ai-result {
+    display: grid;
+    gap: 16px;
+    padding: 24px;
+}
+
+.tp-ai-result > .btn,
+.tp-ai-field > .btn {
+    justify-self: start;
+}
+
+.tp-ai-field {
+    display: grid;
+    gap: 8px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.tp-ai-field .tp-ai-head {
+    margin: 0;
+}
+
+.tp-ai-field legend {
+    float: none;
+    width: auto;
+    margin-bottom: 8px;
+    padding: 0;
+}
+
+.tp-ai-images {
+    display: grid;
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.tp-ai-images li {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr) auto;
+    gap: 16px;
+    align-items: start;
+}
+
+.tp-ai-images img {
+    width: 96px;
+    height: 72px;
+    border-radius: 4px;
+    object-fit: cover;
+}
+
+.tp-ai-images label {
+    padding-top: 8px;
+    white-space: nowrap;
+}
+
+.tp-ai-done {
+    color: var(--success, var(--bs-success, #2f7d32));
+    font-weight: 600;
+}
+
+@media (max-width: 575.98px) {
+    .tp-ai-task,
+    .tp-ai-result {
+        padding: 16px;
+    }
+
+    .tp-ai-task {
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: start;
+    }
+
+    .tp-ai-images li {
+        grid-template-columns: 72px minmax(0, 1fr);
+    }
+
+    .tp-ai-images img {
+        width: 72px;
+        height: 56px;
+    }
+
+    .tp-ai-images label {
+        grid-column: 2;
+        padding: 0;
+    }
+}
