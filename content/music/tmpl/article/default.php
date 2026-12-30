@@ -25,6 +25,8 @@
 defined('_JEXEC') or die;
 
 use Joomla\CMS\Language\Text;
+use TemPlaza\Component\TZ_Portfolio\AddOn\Content\Music\Site\Helper\LyricsHelper;
+use TemPlaza\Component\TZ_Portfolio\AddOn\Content\Music\Site\Helper\MusicHelper;
 
 if(!$this -> tracks){
     return;
@@ -32,7 +34,8 @@ if(!$this -> tracks){
 
 $options    = $this -> options;
 $tracks     = $this -> tracks;
-$first      = $tracks[0];
+$start      = isset($tracks[$this -> start]) ? $this -> start : 0;
+$first      = $tracks[$start];
 $single     = count($tracks) == 1;
 $video      = false;
 
@@ -77,15 +80,31 @@ $button     = static function($action, $label, $icons, $pressed = null, $other =
 };
 $config     = array(
     'autoplay'  => (bool) (int) $options -> get('music_auto_play', 0),
-    'volume'    => \TemPlaza\Component\TZ_Portfolio\AddOn\Content\Music\Site\Helper\MusicHelper::volume($options -> get('music_volume', 0.8)),
+    'volume'    => MusicHelper::volume($options -> get('music_volume', 0.8)),
+    'start'     => $start,
+    'book'      => (bool) $this -> book,
 );
+$lyrics     = array();
+
+// The words of the songs that have some
+if((int) $options -> get('music_show_lyrics', 1)){
+    $modes  = MusicHelper::lyricsOptions($options);
+
+    foreach($tracks as $i => $track){
+        $words  = $track['lyrics'] !== '' ? LyricsHelper::render($track['lyrics'], $modes) : '';
+
+        if($words !== ''){
+            $lyrics[$i] = $words;
+        }
+    }
+}
 $showTitle  = (bool) (int) $options -> get('music_show_title', 1);
 $showText   = (bool) (int) $options -> get('music_show_description', 1);
 $tag        = $video ? 'video' : 'audio';
 $cover      = !$first['video'] && $first['poster'] !== '';
 ?>
 <div id="<?php echo $esc($this -> blockId); ?>"
-     class="tz-music<?php echo $video ? ' tz-music--video' : ''; echo $single ? ' tz-music--single' : ''; ?>"
+     class="tz-music<?php echo $video ? ' tz-music--video' : ''; echo $single ? ' tz-music--single' : ''; echo $lyrics ? ' tz-music--words' : ''; echo $this -> book ? ' tz-music--book' : ''; ?>"
      data-tz-music="<?php echo $json($config); ?>">
     <div class="tz-music__stage"<?php echo !$first['video'] && !$cover ? ' data-empty="1"' : ''; ?>>
         <img class="tz-music__cover" src="<?php echo $cover ? $esc($first['poster']) : ''; ?>" alt=""<?php echo $cover ? '' : ' hidden'; ?>>
@@ -152,9 +171,9 @@ $cover      = !$first['video'] && $first['poster'] !== '';
     <ol class="tz-music__list"<?php echo $single ? ' hidden' : ''; ?>>
         <?php foreach($tracks as $i => $track){
             $data   = array('title' => $track['title'], 'poster' => $track['poster'], 'video' => $track['video'],
-                'sources' => $track['sources']); ?>
-        <li class="tz-music__item<?php echo $i == 0 ? ' is-current' : ''; ?>" data-tz-music-track="<?php echo $json($data); ?>">
-            <a class="tz-music__track" href="<?php echo $esc($track['sources'][0]['src']); ?>"<?php echo $i == 0 ? ' aria-current="true"' : ''; ?>>
+                'sources' => $track['sources'], 'alias' => $track['alias']); ?>
+        <li class="tz-music__item<?php echo $i == $start ? ' is-current' : ''; ?>" data-tz-music-track="<?php echo $json($data); ?>">
+            <a class="tz-music__track" href="<?php echo $esc($track['sources'][0]['src']); ?>"<?php echo $i == $start ? ' aria-current="true"' : ''; ?>>
                 <span class="tz-music__number" aria-hidden="true"><?php echo $i + 1; ?></span>
                 <span class="tz-music__name"><?php echo $esc($track['title']); ?></span>
             </a>
@@ -164,4 +183,17 @@ $cover      = !$first['video'] && $first['poster'] !== '';
         </li>
         <?php } ?>
     </ol>
+
+    <?php if($lyrics){ ?>
+    <div class="tz-music__words">
+        <?php foreach($lyrics as $i => $words){ ?>
+        <section class="tz-music__lyrics<?php echo $i == $start ? ' is-current' : ''; ?>" data-tz-music-lyrics="<?php echo $i; ?>" id="<?php echo $esc($this -> blockId . '-' . ($i + 1)); ?>">
+            <<?php echo $this -> book ? 'h2' : 'h3'; ?> class="tz-music__song"><?php echo $esc($tracks[$i]['title']); ?></<?php echo $this -> book ? 'h2' : 'h3'; ?>>
+            <?php
+            // Built and escaped by LyricsHelper::render()
+            echo $words; ?>
+        </section>
+        <?php } ?>
+    </div>
+    <?php } ?>
 </div>

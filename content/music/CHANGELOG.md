@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.3.0
+
+**Implemented enhancements:**
+
+- Lyrics: a field of the song. With time tags the line that is sung lights up, and a click on a line plays it
+- Chords in the lyrics, with shapes for guitar and ukulele, in any key
+- Fan chants in the lyrics
+- Singers with a color, and a chart that shows who sings what
+- New menu item "Songbook": every song with lyrics on one page, also for one category only. `?song=alias` opens it at a song. Songs of albums that the visitor may not open are left out
+- The lyrics can be printed
+
 ## 1.2.0
 
 **Implemented enhancements:**

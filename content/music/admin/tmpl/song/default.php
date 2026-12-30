@@ -90,6 +90,7 @@ $esc    = static function($value){
                         <?php } ?>
                     </div>
                 </div>
+                <?php echo $this -> form -> renderField('lyrics'); ?>
                 <?php echo $this -> form -> renderField('description'); ?>
             </div>
             <div class="col-lg-4">

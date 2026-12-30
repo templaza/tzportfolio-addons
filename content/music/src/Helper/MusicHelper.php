@@ -38,7 +38,7 @@ use TemPlaza\Component\TZ_Portfolio\Administrator\Library\Helper\AddonHelper;
  * The songs of the Music add-on.
  *
  * A song is a row in #__tz_portfolio_addon_data with the element "song" and the value
- * {"title","alias","thumbnail","description","file_names" (paths joined by |),"contentid" (article ids joined by ,)}.
+ * {"title","alias","thumbnail","description","lyrics","file_names" (paths joined by |),"contentid" (article ids joined by ,)}.
  * An article with songs is an album.
  */
 class MusicHelper
@@ -336,7 +336,7 @@ class MusicHelper
      *
      * @param   mixed  $value  The value of the row (JSON, object or array)
      *
-     * @return  object  title, alias, thumbnail, description, file_names (array), contentid (array)
+     * @return  object  title, alias, thumbnail, description, lyrics, file_names (array), contentid (array)
      */
     public static function value($value){
         if(is_string($value)){
@@ -354,6 +354,7 @@ class MusicHelper
             'alias'         => substr($alias, 0, 100),
             'thumbnail'     => self::image($value -> thumbnail ?? ''),
             'description'   => self::description($value -> description ?? ''),
+            'lyrics'        => LyricsHelper::clean($value -> lyrics ?? ''),
             'file_names'    => self::files($value -> file_names ?? array()),
             'contentid'     => self::ids($value -> contentid ?? array()),
         );
@@ -374,6 +375,7 @@ class MusicHelper
             'alias'         => $value -> alias,
             'thumbnail'     => $value -> thumbnail,
             'description'   => $value -> description,
+            'lyrics'        => $value -> lyrics,
             'file_names'    => implode('|', $value -> file_names),
             'contentid'     => implode(',', $value -> contentid),
         ));
@@ -485,6 +487,100 @@ class MusicHelper
     }
 
     /**
+     * The songs of a songbook: published, with a file and with words.
+     *
+     * @param   integer[]  $categories  Only songs of albums in these categories; empty: every song
+     * @param   string     $order       rdate, date, alpha, ralpha or order
+     *
+     * @return  object[]
+     */
+    public static function songbook(array $categories = array(), $order = 'alpha'){
+        $categories = self::ids($categories);
+        $albums     = null;
+        $songs      = array();
+
+        if($categories){
+            $db     = Factory::getContainer() -> get(DatabaseInterface::class);
+            $query  = $db -> getQuery(true)
+                -> select('DISTINCT ' . $db -> quoteName('m.contentid'))
+                -> from($db -> quoteName('#__tz_portfolio_content_category_map', 'm'))
+                -> join('INNER', $db -> quoteName('#__tz_portfolio_categories', 'c'), $db -> quoteName('c.id') . ' = ' . $db -> quoteName('m.catid'))
+                -> join('INNER', $db -> quoteName('#__tz_portfolio_categories', 'p'), $db -> quoteName('c.lft') . ' >= ' . $db -> quoteName('p.lft')
+                    . ' AND ' . $db -> quoteName('c.rgt') . ' <= ' . $db -> quoteName('p.rgt'))
+                -> whereIn($db -> quoteName('p.id'), $categories);
+            $albums = self::ids($db -> setQuery($query) -> loadColumn());
+        }
+
+        foreach(self::rows() as $row){
+            if($row -> published === 1 && $row -> value -> file_names && $row -> value -> lyrics !== ''
+                && ($albums === null || array_intersect($albums, $row -> value -> contentid))){
+                $songs[]    = $row;
+            }
+        }
+
+        // A song that belongs to albums is shown to those who may open one of them
+        $open   = self::openAlbums(array_merge(array(), ...array_map(static function($row){
+            return $row -> value -> contentid;
+        }, $songs)));
+        $songs  = array_values(array_filter($songs, static function($row) use ($open){
+            return !$row -> value -> contentid || array_intersect($open, $row -> value -> contentid);
+        }));
+
+        return self::sort($songs, in_array($order, self::ORDERS, true) ? $order : 'alpha');
+    }
+
+    /**
+     * Those of the articles that the visitor may open now.
+     *
+     * @param   integer[]  $ids  Article ids
+     *
+     * @return  integer[]
+     */
+    protected static function openAlbums(array $ids){
+        if(!$ids = self::ids($ids)){
+            return array();
+        }
+
+        $db     = Factory::getContainer() -> get(DatabaseInterface::class);
+        $levels = Factory::getApplication() -> getIdentity() -> getAuthorisedViewLevels();
+        $now    = Factory::getDate() -> toSql();
+        $query  = $db -> getQuery(true)
+            -> select('DISTINCT ' . $db -> quoteName('a.id'))
+            -> from($db -> quoteName('#__tz_portfolio_content', 'a'))
+            -> join('INNER', $db -> quoteName('#__tz_portfolio_content_category_map', 'm'), $db -> quoteName('m.contentid') . ' = ' . $db -> quoteName('a.id'))
+            -> join('INNER', $db -> quoteName('#__tz_portfolio_categories', 'c'), $db -> quoteName('c.id') . ' = ' . $db -> quoteName('m.catid'))
+            -> where($db -> quoteName('a.state') . ' = 1')
+            -> where($db -> quoteName('c.published') . ' = 1')
+            -> where('(' . $db -> quoteName('a.publish_up') . ' IS NULL OR ' . $db -> quoteName('a.publish_up') . ' <= :up)')
+            -> where('(' . $db -> quoteName('a.publish_down') . ' IS NULL OR ' . $db -> quoteName('a.publish_down') . ' = ' . $db -> quote($db -> getNullDate())
+                . ' OR ' . $db -> quoteName('a.publish_down') . ' >= :down)')
+            -> bind(':up', $now)
+            -> bind(':down', $now)
+            -> whereIn($db -> quoteName('a.id'), $ids)
+            -> whereIn($db -> quoteName('a.access'), $levels)
+            -> whereIn($db -> quoteName('c.access'), $levels);
+
+        return self::ids($db -> setQuery($query) -> loadColumn());
+    }
+
+    /**
+     * The options for the words of the songs.
+     *
+     * @param   Registry  $options  The options of the page
+     *
+     * @return  array  For LyricsHelper::render()
+     */
+    public static function lyricsOptions($options){
+        return array(
+            'singers'   => LyricsHelper::singers($options -> get('music_singers', '')),
+            'chords'    => (int) $options -> get('music_show_chords', 1),
+            'chants'    => (int) $options -> get('music_show_chants', 2),
+            'parts'     => (int) $options -> get('music_show_parts', 1),
+            'shapes'    => (string) $options -> get('music_chord_shapes', 'guitar'),
+        );
+    }
+
+    /**
      * The files of a song for the player.
      *
      * @param   string[]  $files  The stored paths
@@ -512,7 +608,7 @@ class MusicHelper
      *
      * @param   object[]  $songs  The songs
      *
-     * @return  array[]  title, description, poster, video, sources
+     * @return  array[]  title, alias, description, lyrics, poster, video, sources
      */
     public static function tracks(array $songs){
         $tracks = array();
@@ -532,7 +628,9 @@ class MusicHelper
 
             $tracks[]   = array(
                 'title'         => $song -> value -> title,
+                'alias'         => $song -> value -> alias,
                 'description'   => $song -> value -> description,
+                'lyrics'        => $song -> value -> lyrics,
                 'poster'        => self::imageUrl($song -> value -> thumbnail),
                 'video'         => $video,
                 'sources'       => $sources,

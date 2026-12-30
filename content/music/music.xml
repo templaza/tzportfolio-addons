@@ -7,7 +7,7 @@
     <license>GNU General Public License version 2 or later; see LICENSE.txt</license>
     <authorEmail>support@templaza.com</authorEmail>
     <authorUrl>www.tzportfolio.com</authorUrl>
-    <version>1.2.0</version>
+    <version>1.3.0</version>
     <description>PLG_CONTENT_MUSIC_XML_DESCRIPTION</description>
 
     <tpTargetPlatforms>
@@ -23,6 +23,7 @@
         <folder>src</folder>
         <folder>tmpl</folder>
         <filename>index.html</filename>
+        <filename>router.php</filename>
     </files>
 
     <config>
@@ -124,6 +125,47 @@
                        label="PLG_CONTENT_MUSIC_SHOW_IN_ARTICLE">
                     <option value="0">JHIDE</option>
                     <option value="1">JSHOW</option>
+                </field>
+                <field type="spacer" name="spacer_music_lyrics"
+                       class="alert alert-warning btn-block"
+                       label="PLG_CONTENT_MUSIC_LYRICS"/>
+                <field type="radio" name="music_show_lyrics"
+                       default="1" class="btn-group" layout="joomla.form.field.radio.switcher"
+                       label="PLG_CONTENT_MUSIC_SHOW_LYRICS">
+                    <option value="0">JHIDE</option>
+                    <option value="1">JSHOW</option>
+                </field>
+                <field type="textarea" name="music_singers" rows="6" filter="raw"
+                       hint="PLG_CONTENT_MUSIC_SINGERS_HINT"
+                       label="PLG_CONTENT_MUSIC_SINGERS"
+                       description="PLG_CONTENT_MUSIC_SINGERS_DESC"/>
+                <field type="list" name="music_show_chords"
+                       default="1"
+                       label="PLG_CONTENT_MUSIC_SHOW_CHORDS">
+                    <option value="0">JNO</option>
+                    <option value="1">PLG_CONTENT_MUSIC_ON_REQUEST</option>
+                    <option value="2">PLG_CONTENT_MUSIC_SHOWN</option>
+                </field>
+                <field type="list" name="music_show_chants"
+                       default="2"
+                       label="PLG_CONTENT_MUSIC_SHOW_CHANTS">
+                    <option value="0">JNO</option>
+                    <option value="1">PLG_CONTENT_MUSIC_ON_REQUEST</option>
+                    <option value="2">PLG_CONTENT_MUSIC_SHOWN</option>
+                </field>
+                <field type="list" name="music_show_parts"
+                       default="1"
+                       label="PLG_CONTENT_MUSIC_SHOW_PARTS">
+                    <option value="0">JNO</option>
+                    <option value="1">PLG_CONTENT_MUSIC_ON_REQUEST</option>
+                    <option value="2">PLG_CONTENT_MUSIC_SHOWN</option>
+                </field>
+                <field type="list" name="music_chord_shapes"
+                       default="guitar"
+                       label="PLG_CONTENT_MUSIC_CHORD_SHAPES">
+                    <option value="none">JNONE</option>
+                    <option value="guitar">PLG_CONTENT_MUSIC_GUITAR</option>
+                    <option value="ukulele">PLG_CONTENT_MUSIC_UKULELE</option>
                 </field>
             </fieldset>
             <!-- End parameters for front-end -->

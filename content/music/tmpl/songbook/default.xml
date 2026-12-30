@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<metadata>
+    <layout title="PLG_CONTENT_MUSIC_SONGBOOK">
+        <message>PLG_CONTENT_MUSIC_SONGBOOK_DESC</message>
+    </layout>
+    <fields name="params">
+        <fieldset name="basic" label="PLG_CONTENT_MUSIC_SONGBOOK">
+            <field type="sql" name="songbook_catid"
+                   multiple="true"
+                   query="SELECT id AS value, CONCAT(REPEAT('- ', GREATEST(level - 1, 0)), title) AS text FROM #__tz_portfolio_categories WHERE level &gt; 0 AND published = 1 ORDER BY lft"
+                   key_field="value" value_field="text"
+                   layout="joomla.form.field.list-fancy-select"
+                   label="JCATEGORY"
+                   description="PLG_CONTENT_MUSIC_SONGBOOK_CATEGORY_DESC"/>
+            <field type="textarea" name="songbook_text"
+                   rows="3" filter="string"
+                   label="JGLOBAL_DESCRIPTION"/>
+            <field type="list" name="music_order"
+                   default="alpha"
+                   label="PLG_CONTENT_MUSIC_ORDER_LABEL">
+                <option value="alpha">PLG_CONTENT_MUSIC_TITLE_ALPHABETICAL</option>
+                <option value="rdate">PLG_CONTENT_MUSIC_RECENT_FIRST</option>
+                <option value="date">PLG_CONTENT_MUSIC_OLDEST_FIRST</option>
+                <option value="order">JFIELD_ORDERING_LABEL</option>
+            </field>
+            <field type="list" name="music_show_chords"
+                   label="PLG_CONTENT_MUSIC_SHOW_CHORDS">
+                <option value="">JGLOBAL_USE_GLOBAL</option>
+                <option value="0">JNO</option>
+                <option value="1">PLG_CONTENT_MUSIC_ON_REQUEST</option>
+                <option value="2">PLG_CONTENT_MUSIC_SHOWN</option>
+            </field>
+            <field type="list" name="music_show_chants"
+                   label="PLG_CONTENT_MUSIC_SHOW_CHANTS">
+                <option value="">JGLOBAL_USE_GLOBAL</option>
+                <option value="0">JNO</option>
+                <option value="1">PLG_CONTENT_MUSIC_ON_REQUEST</option>
+                <option value="2">PLG_CONTENT_MUSIC_SHOWN</option>
+            </field>
+            <field type="list" name="music_show_parts"
+                   label="PLG_CONTENT_MUSIC_SHOW_PARTS">
+                <option value="">JGLOBAL_USE_GLOBAL</option>
+                <option value="0">JNO</option>
+                <option value="1">PLG_CONTENT_MUSIC_ON_REQUEST</option>
+                <option value="2">PLG_CONTENT_MUSIC_SHOWN</option>
+            </field>
+            <field type="list" name="music_chord_shapes"
+                   label="PLG_CONTENT_MUSIC_CHORD_SHAPES">
+                <option value="">JGLOBAL_USE_GLOBAL</option>
+                <option value="none">JNONE</option>
+                <option value="guitar">PLG_CONTENT_MUSIC_GUITAR</option>
+                <option value="ukulele">PLG_CONTENT_MUSIC_UKULELE</option>
+            </field>
+        </fieldset>
+    </fields>
+</metadata>

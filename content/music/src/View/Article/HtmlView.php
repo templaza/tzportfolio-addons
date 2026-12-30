@@ -47,6 +47,9 @@ class HtmlView extends BaseHtmlView
     protected $tracks   = array();
     protected $links    = array();
     protected $blockId  = '';
+    /** Whether this is the page with all songs, and the number of the song it opens at */
+    protected $book     = false;
+    protected $start    = 0;
 
     public function display($tpl = null){
         $this -> item       = $this -> get('Item');
@@ -75,6 +78,19 @@ class HtmlView extends BaseHtmlView
 
         $this -> blockId    = 'tz-music-' . (int) ($item -> id ?? 0) . '-' . ++self::$instance;
 
+        $this -> assets();
+        $this -> useAssets($this -> tracks || $layout == 'back',
+            $this -> tracks || $this -> links || $layout == 'back' || $layout == 'count' || $layout == 'countsong');
+
+        return $this -> render($tpl);
+    }
+
+    /**
+     * Makes the style and the script of the add-on known to the page.
+     *
+     * @return  void
+     */
+    protected function assets(){
         $wa     = Factory::getApplication() -> getDocument() -> getWebAssetManager();
         $base   = TZ_PortfolioUri::root() . '/add-ons/content/music';
 
@@ -83,14 +99,31 @@ class HtmlView extends BaseHtmlView
             $wa -> registerScript('tzportfolio.content.music', $base . '/js/music.js', array('version' => 'auto'),
                 array('defer' => true));
         }
+    }
 
-        if($this -> tracks || $this -> links || $layout == 'back' || $layout == 'count' || $layout == 'countsong'){
+    /**
+     * Loads them.
+     *
+     * @param   boolean  $script  The script
+     * @param   boolean  $style   The style; with the script when left out
+     *
+     * @return  void
+     */
+    protected function useAssets($script, $style = null){
+        $wa     = Factory::getApplication() -> getDocument() -> getWebAssetManager();
+
+        if($style ?? $script){
             $wa -> useStyle('tzportfolio.content.music');
         }
-        if($this -> tracks || $layout == 'back'){
+        if($script){
             $wa -> useScript('tzportfolio.content.music');
         }
+    }
 
-        parent::display($tpl);
+    /**
+     * Shows the layout.
+     */
+    protected function render($tpl = null){
+        return parent::display($tpl);
     }
 }
