@@ -36,6 +36,11 @@
            hint="PLG_CONTENT_MUSIC_ALBUM_LABEL"
            label="PLG_CONTENT_MUSIC_ALBUM"
            description="PLG_CONTENT_MUSIC_ALBUM_DESC"/>
+    <field type="textarea" name="lyrics"
+           filter="raw" rows="16" class="font-monospace"
+           hint="PLG_CONTENT_MUSIC_LYRICS_HINT"
+           label="PLG_CONTENT_MUSIC_LYRICS"
+           description="PLG_CONTENT_MUSIC_LYRICS_DESC"/>
     <field type="editor" name="description"
            filter="raw" buttons="false" height="250"
            label="JGLOBAL_DESCRIPTION"

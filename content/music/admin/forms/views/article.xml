@@ -81,6 +81,40 @@
                 <option value="ralpha">PLG_CONTENT_MUSIC_TITLE_REVERSE_ALPHABETICAL</option>
                 <option value="order">JFIELD_ORDERING_LABEL</option>
             </field>
+            <field type="list" name="music_show_lyrics"
+                   label="PLG_CONTENT_MUSIC_SHOW_LYRICS">
+                <option value="">JGLOBAL_USE_GLOBAL</option>
+                <option value="0">JHIDE</option>
+                <option value="1">JSHOW</option>
+            </field>
+            <field type="list" name="music_show_chords"
+                   label="PLG_CONTENT_MUSIC_SHOW_CHORDS">
+                <option value="">JGLOBAL_USE_GLOBAL</option>
+                <option value="0">JNO</option>
+                <option value="1">PLG_CONTENT_MUSIC_ON_REQUEST</option>
+                <option value="2">PLG_CONTENT_MUSIC_SHOWN</option>
+            </field>
+            <field type="list" name="music_show_chants"
+                   label="PLG_CONTENT_MUSIC_SHOW_CHANTS">
+                <option value="">JGLOBAL_USE_GLOBAL</option>
+                <option value="0">JNO</option>
+                <option value="1">PLG_CONTENT_MUSIC_ON_REQUEST</option>
+                <option value="2">PLG_CONTENT_MUSIC_SHOWN</option>
+            </field>
+            <field type="list" name="music_show_parts"
+                   label="PLG_CONTENT_MUSIC_SHOW_PARTS">
+                <option value="">JGLOBAL_USE_GLOBAL</option>
+                <option value="0">JNO</option>
+                <option value="1">PLG_CONTENT_MUSIC_ON_REQUEST</option>
+                <option value="2">PLG_CONTENT_MUSIC_SHOWN</option>
+            </field>
+            <field type="list" name="music_chord_shapes"
+                   label="PLG_CONTENT_MUSIC_CHORD_SHAPES">
+                <option value="">JGLOBAL_USE_GLOBAL</option>
+                <option value="none">JNONE</option>
+                <option value="guitar">PLG_CONTENT_MUSIC_GUITAR</option>
+                <option value="ukulele">PLG_CONTENT_MUSIC_UKULELE</option>
+            </field>
             <field type="tzmultiplefield" name="music_custom_link"
                    label="PLG_CONTENT_MUSIC_CUSTOM_LINK_LABEL"
                    description="PLG_CONTENT_MUSIC_CUSTOM_LINK_DESC">

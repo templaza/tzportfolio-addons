@@ -34,6 +34,7 @@ use Joomla\Filesystem\File;
 use Joomla\Filesystem\Folder;
 use TemPlaza\Component\TZ_Portfolio\Administrator\Library\AddOn\AddOnModel;
 use TemPlaza\Component\TZ_Portfolio\Administrator\Library\Helper\AddonHelper;
+use TemPlaza\Component\TZ_Portfolio\AddOn\Content\Music\Site\Helper\LyricsHelper;
 use TemPlaza\Component\TZ_Portfolio\AddOn\Content\Music\Site\Helper\MusicHelper;
 
 /**
@@ -103,6 +104,11 @@ class SongModel extends AddOnModel
         $value -> thumbnail     = MusicHelper::image($data['thumbnail'] ?? '');
         $value -> description   = MusicHelper::description($data['description'] ?? '');
         $value -> contentid     = MusicHelper::ids($data['contentid'] ?? array());
+
+        // A form without the field (an older override of the layout) keeps the words
+        if(isset($data['lyrics'])){
+            $value -> lyrics    = LyricsHelper::clean($data['lyrics']);
+        }
 
         // Only a file of this song can be taken from it
         $remove = array();
