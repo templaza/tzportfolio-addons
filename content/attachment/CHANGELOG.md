@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.1
+
+**Implemented enhancements:**
+
+- New default look. The colors follow the site and can be changed with CSS variables
+
 ## 1.1.0
 
 **Implemented enhancements:**
